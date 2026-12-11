@@ -24,8 +24,9 @@ Todo el contenido proviene de estos archivos. No se añadió nada más:
 | Estándar común | `C:\Users\PC 2026\OneDrive\Documents\IA\IA\Framework agnostico\01-estandar-comun.md` |
 | Skill de ejemplo (etapa análisis) | `C:\Users\PC 2026\OneDrive\Documents\IA\IA\Framework agnostico\SKILL.md` |
 | SQAF | `C:\Users\PC 2026\Skill-Quality-Assurance-Framework-SQAF\` |
+| Análisis del taller (mejoras de la capa agéntica) | `C:\Users\PC 2026\OneDrive\Documents\Carrer Center 2\analisis_y_mejoras_framework_qa_agentico.md` |
 
-Copias de esos archivos están dentro de este framework (`fuente\`, `01-estandar-comun.md` y `ejemplos\`).
+Copias de esos archivos están dentro de este framework (`fuente\`, `01-estandar-comun.md` y `ejemplos\`). El análisis del taller se usó únicamente para las mejoras de `agentes\contratos-y-permisos-agentes.md`; no altera las skills certificadas.
 
 ## Estructura
 
@@ -58,6 +59,10 @@ C:\Framework-Agnostico-QA\
 │   └── SKILL.md                             esqueleto que el agente copia y completa
 ├── ejemplos\
 │   └── qa-analisis-requerimientos\SKILL.md  skill de ejemplo (etapa análisis)
+├── agentes\                                 capa agéntica (despachantes delgados sobre las skills)
+│   ├── orquestador-ciclo-qa.md              valida, despacha, comprueba gates, reporta estado
+│   ├── contratos-y-permisos-agentes.md      contratos, permisos, escalamiento, falsos verdes, métricas
+│   └── sub-agentes\                         10 sub-agentes (uno por etapa)
 └── skills\                                  aquí se crearon las skills de cada etapa (patrón SQAF) + índice README.md
 ```
 
@@ -72,6 +77,7 @@ C:\Framework-Agnostico-QA\
 | `certificacion/plan-certificacion-sqaf.md` | Tú | Paso a paso para certificar cada skill con SQAF. |
 | `skill-plantilla/SKILL.md` | El agente | Esqueleto que el agente copia y completa. |
 | `ejemplos/qa-analisis-requerimientos/SKILL.md` | El agente | Ejemplo real de la etapa de análisis. |
+| `agentes/` | Tú y el agente | Capa agéntica: orquestador + 10 sub-agentes delgados. Sus contratos y permisos: `agentes/contratos-y-permisos-agentes.md`. |
 
 **Importante:** el agente escribe la skill, pero no decide si está bien. Tú verificas con los QA gates y con SQAF.
 
@@ -160,4 +166,4 @@ Reglas:
 - Skills de las etapas: **10 creadas** en `skills\`, cada una con su plantilla y esquema en `assets\`. Verificación mecánica sobre las 10: `name` igual a la carpeta, descripción ≤ 1024 caracteres, menos de 500 líneas y JSON de esquema válido (resultado: todo OK).
 - **Certificación SQAF: ejecutada (2 rondas).** Ronda 2 (`trace_id: trz-20261210-agnostico-v2`): 0 ERROR/CRITICAL en las 10 skills, APPROVED en 8 y APPROVED WITH IMPROVEMENTS en `qa-refinamiento` y `qa-diseno` (mejoras ya aplicadas); ronda 1 archivada en `framework-assessment-v1-precorrecciones\`.
 - **Piloto de ciclo completo (Sauce Demo, etapas 00–09): ejecutado y cerrado.** Ciclo 1: 5 etapas PASS y 5 detenidas por entradas obligatorias ausentes (sin suite de pruebas) — demostró que los gates frenan de verdad. Ciclo 2 con suite E2E real (Playwright, 15/15 PASS en Chromium/Firefox/WebKit): **10/10 etapas PASS**, +400 comprobaciones, 0 datos inventados. El piloto detectó 7 hallazgos en las skills, todos corregidos y re-validados (28/28). Ver `CIERRE-PROYECTO.md`.
-- Agentes principales y sub-agentes: pendientes (`No declarado`, ver `arquitectura\arquitectura-agnostica.md`, secciones 8 y 9).
+- Agentes principales y sub-agentes: **creados** (`agentes\`, orquestador + 10 sub-agentes) con contratos, permisos por mínimo privilegio, escalamiento humano, prevención de falsos verdes y métricas en `agentes\contratos-y-permisos-agentes.md` (según el análisis del taller). La arquitectura §8 los sigue marcando como `No declarado` en el material de origen.

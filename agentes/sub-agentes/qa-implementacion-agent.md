@@ -44,6 +44,15 @@ Validados contra `assets/implementacion-schema.json`.
 |---|---|---|
 | Recibir la herramienta como entrada. Usar solo datos sintéticos. Referenciar `ESC-nnn` y `CP-xxx` en toda prueba. Sustituir cualquier credencial o dato personal real por `[dato omitido]`. Ejecutar la checklist antes de guardar (máx. 2 ciclos de corrección). | Seguir las convenciones existentes de la suite. Mantener las pruebas independientes y repetibles. | Nombrar ni elegir una herramienta de automatización. Implementar escenarios que no estén aprobados. Usar credenciales reales. Ejecutar la suite. |
 
+## Prevención de falsos verdes (reglas aplicadas a este rol)
+
+- Las assertions deben verificar el **resultado observable de negocio**, no solo que un elemento exista en la página.
+- Espere condiciones observables; **nunca** sustituya la sincronización con pausas fijas.
+- Selectores estables (roles, labels, atributos); evite depender de contenedores genéricos.
+- Mantenga las pruebas **aisladas e idempotentes**: ninguna depende del estado dejado por otra.
+- Incluya pruebas negativas cuando el escenario lo pida: el sistema debe rechazar entradas inválidas.
+- Detalle completo: `C:\Framework-Agnostico-QA\agentes\contratos-y-permisos-agentes.md`, sección 5.
+
 ## Criterio de terminación (QA gate)
 
 - ambos artefactos de registro existen y el `.json` es válido;

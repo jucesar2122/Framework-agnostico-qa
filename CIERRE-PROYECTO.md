@@ -91,14 +91,24 @@ Ambos README enlazados entre sí y con la ficha de autor.
 
 ## 5. Pendientes declarados (no incluidos en este cierre)
 
-- **Agentes** (orquestador y sub-agentes): `No declarado` en el material — arquitectura §8.
+- **Agentes:** creados (`agentes\`, orquestador + 10 sub-agentes) y posteriormente formalizados con contratos, permisos, escalamiento y reglas anti-falso-verde según el análisis del taller (`agentes\contratos-y-permisos-agentes.md`). El material de origen no los definía: siguen siendo `No declarado` en la arquitectura §8.
 - **`check_skill.py` y rúbrica de autoevaluación:** descritos en el material de origen, no disponibles en la fuente.
 - **`eval.json`** (evaluación de ejecución SQAF): «etapa posterior» según el README del material.
 - **ACC-003 (retro):** acumular 2 ejecuciones más para que la etapa 09 aplique la regla de
   3 ejecuciones con historial real; ACC-001/002: responder preguntas de negocio e implementar
   CP-006/007 (cobertura 71.4 % → 100 %).
+- **Experimento comparativo con/sin capa agéntica** (§12 del análisis del taller): pendiente de ejecutar.
 
-## 6. Conclusión
+## 6. Mejora posterior al cierre (análisis del taller)
+
+Tras el cierre se aplicó el documento `C:\Users\PC 2026\OneDrive\Documents\Carrer Center 2\analisis_y_mejoras_framework_qa_agentico.md` a la **capa agéntica** (sin tocar las 10 skills certificadas, por lo que la certificación SQAF sigue vigente):
+
+- Nuevo `agentes\contratos-y-permisos-agentes.md`: contratos por agente (§14), permisos por mínimo privilegio (§7.1), escalamiento humano (§10), prevención de falsos verdes (§8), flujo proporcional al riesgo (§9), métricas (§11) y mapa riesgo→mitigación.
+- `arquitectura` §8/§9 corregidas: los agentes ya existían (inconsistencia detectada al revisar el análisis).
+- Orquestador: secciones nuevas de flujo proporcional al riesgo y escalamiento humano.
+- Agentes de implementación y ejecución: reglas anti-falso-verde.
+
+## 7. Conclusión
 
 El framework quedó **completo, certificado, probado de punta a punta con un proyecto real,
 corregido, auditado y publicado** — y el ciclo se cerró con **suite E2E funcionando en los tres

@@ -117,6 +117,32 @@ flowchart TD
 
 ---
 
+# Flujo proporcional al riesgo
+
+Antes de iniciar, clasifique el cambio junto con el usuario y recomiende el flujo (tabla en `C:\Framework-Agnostico-QA\agentes\contratos-y-permisos-agentes.md`, sección 6):
+
+| Tipo de cambio | Flujo sugerido |
+|---|---|
+| Cambio menor de texto o presentación | Validación focalizada y pruebas afectadas |
+| Cambio en una funcionalidad | Diseño focalizado, automatización y revisión |
+| Cambio en autenticación, pagos o datos críticos | Ciclo ampliado, pruebas negativas y aprobación humana |
+| Cambio transversal o de arquitectura | Evaluación integral, regresión y auditoría reforzada |
+
+**El ciclo completo 00–09 es el flujo por defecto** para producto nuevo o evaluación integral. Usted **recomienda** el nivel de revisión; las reglas de criticidad y las aprobaciones las define el equipo, no el agente.
+
+---
+
+# Escalamiento humano
+
+Resuelva cada situación según la sección 4 de `C:\Framework-Agnostico-QA\agentes\contratos-y-permisos-agentes.md`. Reglas fijas:
+
+- **Nunca** decida por el humano: Gate humano, veredicto `Requiere Aclaración del Negocio` y decisiones de liberación se escalan, no se resuelven.
+- Un fallo de infraestructura se clasifica `ERROR`, no `FAIL`.
+- Sin evidencia no hay resultado: `BLOCKED` con motivo o detención.
+- Reintentos limitados y registrados (`maximum_fix_attempts = 2`); repetir hasta obtener verde no es recuperación.
+
+---
+
 # Restricciones
 
 | Tipo | Regla |

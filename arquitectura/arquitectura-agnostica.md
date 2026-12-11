@@ -118,6 +118,8 @@ El usuario indicó que después se crearán los agentes principales y los sub ag
 - Sub-agentes: **No declarado**.
 - Referencia disponible para cuando se definan: el patrón de SQAF (`orchestrator.md` + `sub-agents\`: intent-reviewer, instruction-reviewer, qa-reviewer, eval-reviewer + la skill `assessment-summarizer`), que sirve de modelo, no de contenido.
 
+**Actualización (2026-12-11):** los agentes **sí se crearon** siguiendo ese hueco — `C:\Framework-Agnostico-QA\agentes\` (orquestador + 10 sub-agentes, uno por etapa, traducidos al español). Como el material no los define, su contenido operativo sigue sin ser material de origen; los contratos, permisos y escalamientos formalizados están en `C:\Framework-Agnostico-QA\agentes\contratos-y-permisos-agentes.md` (derivado del análisis del taller: `C:\Users\PC 2026\OneDrive\Documents\Carrer Center 2\analisis_y_mejoras_framework_qa_agentico.md`).
+
 ## 9. Pendientes de construcción
 
 - Detalle de las etapas Discovery, Refinamiento, Implementación, Ejecución, Reporte, Retro y Mantenimiento (hoy `No declarado` en sus fichas).
@@ -127,4 +129,5 @@ El usuario indicó que después se crearán los agentes principales y los sub ag
 - ~~Skills de cada etapa~~ — creadas: `C:\Framework-Agnostico-QA\skills\` (10 skills con el patrón de SQAF).
 - ~~Certificación SQAF de cada skill~~ — ejecutada (2 rondas; ronda 2 en `framework-assessment\`, ronda 1 archivada en `framework-assessment-v1-precorrecciones\`).
 - ~~Validación de punta a punta~~ — piloto completo del ciclo 00–09 con el proyecto Sauce Demo (`C:\Sauce-Demo`): ciclo 1 detenido en 05–09 por falta de suite (gates funcionando); ciclo 2 con suite E2E Playwright (15/15 PASS) → **10/10 etapas PASS**; 7 hallazgos de las skills corregidos tras el piloto. Detalle en `CIERRE-PROYECTO.md`.
-- Pendiente: crear los agentes (sección 8) y, si se desea desbloquear la etapa 09 en futuros ciclos, contar con una suite de pruebas real en el proyecto bajo prueba.
+- ~~Agentes principales y sub-agentes~~ — creados: `C:\Framework-Agnostico-QA\agentes\` (orquestador + 10 sub-agentes), con contratos y permisos en `agentes\contratos-y-permisos-agentes.md`.
+- Pendiente: experimento comparativo con/sin capa agéntica (§12 del análisis del taller) y creación de `herramientas\check_skill.py` y `rubrica-autoevaluacion.md` si el material vuelve a estar disponible.

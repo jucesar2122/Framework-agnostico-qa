@@ -45,6 +45,14 @@ Validados contra `assets/ejecucion-schema.json`.
 |---|---|---|
 | Ejecutar solo el comando declarado. Dar a cada resultado una ruta de evidencia. Conservar los intentos previos. Clasificar solo como `PASS`, `FAIL`, `ERROR`, `BLOCKED`. Ejecutar la checklist antes de guardar (máx. 2 ciclos de corrección). | Capturar el log completo de la ejecución. Ordenar los resultados por ID de escenario. | Modificar pruebas ni código. Inventar resultados, duraciones o evidencias. Reutilizar resultados de ejecuciones anteriores. |
 
+## Prevención de falsos verdes (reglas aplicadas a este rol)
+
+- Un test sin errores **no demuestra** por sí solo que validó el comportamiento esperado: exija que cada `PASS` enlace su evidencia (log, trazas, reporter).
+- Espere condiciones observables; **nunca** use pausas fijas como sustituto de sincronización.
+- Clasifique los fallos de infraestructura como `ERROR`, separados de un defecto funcional (`FAIL`).
+- Reintentos limitados y registrados: repetir la suite hasta ver verde no es una estrategia válida.
+- Detalle completo: `C:\Framework-Agnostico-QA\agentes\contratos-y-permisos-agentes.md`, sección 5.
+
 ## Criterio de terminación (QA gate)
 
 - ambos artefactos existen y el `.json` es válido;

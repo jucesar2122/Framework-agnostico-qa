@@ -4,6 +4,14 @@ Este framework define la arquitectura de un ciclo de QA automatizado: agnóstico
 
 No contiene datos de ningún proyecto concreto. Los datos entran como entrada.
 
+**Piloto completo (etapas 00–09) ejecutado con este framework:** [jucesar2122/SauceDemo-](https://github.com/jucesar2122/SauceDemo-)
+
+## Autor
+
+**Julio Delamar** — QA Engineer
+Taller de TesteandoYa LLC
+Especialidad: Automatización E2E, Shift-Left Testing & Playwright
+
 ## Fuente de la información
 
 Todo el contenido proviene de estos archivos. No se añadió nada más:

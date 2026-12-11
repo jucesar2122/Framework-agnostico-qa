@@ -1,0 +1,54 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-planificacion",
+    "report_timestamp": "2026-12-10T20:35:05Z",
+    "assessment_run_id": "trz-20261210-agnostico",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 87,
+    "execution_score": null,
+    "overall_score": 87,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    "[QA Reviewer | WARNING | OUTPUT_CONTRACT] La sección «Estrategia» de la plantilla no tiene contraparte en el esquema JSON, por lo que no puede verificarse la paridad `.md`/`.json` exigida por la checklist.",
+    "[QA Reviewer | WARNING | DETERMINISM] El «Enfoque» de la estrategia se presenta como menú libre («basado en riesgo, por flujos, otro») sin valor por defecto ni criterio de selección.",
+    "[QA Reviewer | WARNING | OUTPUT_CONTRACT] El esquema admite orígenes `RSK-xxx`/`AMB-xxx` en pendientes, pero el flujo solo registra gaps abiertos, dejando sin regla qué hacer con riesgos o ambigüedades sin resolver.",
+    "[Instruction Reviewer | WARNING | AMBIGUITY] La validación de entrada exige detectar «que no es un informe de análisis» sin definir criterios observables para distinguirlo.",
+    "[Instruction Reviewer | WARNING | DETERMINISM] La regla de prioridad no declara precedencia cuando un caso cumple simultáneamente los criterios de dos niveles.",
+    "[Intent Reviewer | WARNING | DESCRIPTION_CLARITY] La description no menciona el resumen `.json` que la skill genera además del plan `.md`."
+  ],
+  "recommended_actions": [
+    "Sincronizar la sección «Estrategia» de la plantilla con el esquema JSON.",
+    "Fijar un enfoque de estrategia por defecto para hacer determinista la redacción del plan.",
+    "Definir el tratamiento de riesgos y ambigüedades abiertos en pendientes (o restringir el patrón a `GAP-xxx`).",
+    "Definir criterio observable para reconocer un informe de análisis válido en la validación de entrada.",
+    "Declarar la precedencia de la regla de prioridad ante criterios de niveles distintos.",
+    "Mencionar en la description el resumen JSON como segundo entregable.",
+    "Añadir el campo opcional `license` al frontmatter."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-planificacion-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

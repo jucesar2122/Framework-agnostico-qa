@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Registro de implementación de automatización",
+  "type": "object",
+  "required": ["etapa", "origen", "herramienta", "suite", "fecha", "resumen", "mapeo", "no_implementados", "secretos", "datos_ausentes"],
+  "additionalProperties": false,
+  "properties": {
+    "etapa": { "const": "implementacion" },
+    "origen": { "type": "string", "minLength": 1, "description": "Ruta del archivo de escenarios aprobados." },
+    "herramienta": { "type": "string", "minLength": 1, "description": "Nombre y versión recibidos como entrada; la skill no la elige." },
+    "suite": { "type": "string", "minLength": 1, "description": "Ruta absoluta de la suite recibida como entrada." },
+    "fecha": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "resumen": {
+      "type": "object",
+      "required": ["aprobados", "implementados", "no_implementados", "secretos_sustituidos"],
+      "additionalProperties": false,
+      "properties": {
+        "aprobados": { "type": "integer", "minimum": 0 },
+        "implementados": { "type": "integer", "minimum": 0 },
+        "no_implementados": { "type": "integer", "minimum": 0 },
+        "secretos_sustituidos": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "mapeo": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["escenario", "casos_origen", "archivo", "identificador", "herramienta", "estado"],
+        "additionalProperties": false,
+        "properties": {
+          "escenario": { "type": "string", "pattern": "^ESC-[0-9]{3}$" },
+          "casos_origen": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^CP-[0-9]{3}$" }, "description": "Todos los CP-xxx de origen del escenario." },
+          "archivo": { "type": "string", "description": "Ruta del archivo de prueba o 'No declarado' si no se implementó." },
+          "identificador": { "type": "string", "description": "Identificador estable de la prueba o 'No declarado' si no se implementó." },
+          "herramienta": { "type": "string", "minLength": 1 },
+          "estado": { "enum": ["implementado", "no implementado"] },
+          "motivo": { "type": "string", "description": "Obligatorio si estado = 'no implementado'; 'No declarado' si no se informó." }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "estado": { "const": "no implementado" } }, "required": ["estado"] },
+            "then": { "required": ["motivo"] }
+          }
+        ]
+      }
+    },
+    "no_implementados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["escenario", "motivo"],
+        "additionalProperties": false,
+        "properties": {
+          "escenario": { "type": "string", "pattern": "^ESC-[0-9]{3}$" },
+          "motivo": { "type": "string", "description": "Motivo o 'No declarado'." }
+        }
+      }
+    },
+    "secretos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["archivo", "elemento", "accion"],
+        "additionalProperties": false,
+        "properties": {
+          "archivo": { "type": "string" },
+          "elemento": { "type": "string" },
+          "accion": { "const": "Sustituido por [dato omitido]" }
+        }
+      }
+    },
+    "convenciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["convencion", "evidencia"],
+        "additionalProperties": false,
+        "properties": {
+          "convencion": { "type": "string" },
+          "evidencia": { "type": "string", "description": "Archivo observado o 'No disponible'." }
+        }
+      }
+    },
+    "datos_ausentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dato", "valor"],
+        "additionalProperties": false,
+        "properties": {
+          "dato": { "type": "string" },
+          "valor": { "const": "No declarado" }
+        }
+      }
+    }
+  }
+}

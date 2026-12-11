@@ -1,0 +1,89 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-implementacion",
+    "report_timestamp": "2026-12-10T20:37:50Z",
+    "assessment_run_id": "trz-20261210-agnostico",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 82,
+    "execution_score": "NOT ASSESSED",
+    "overall_score": 82,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED WITH IMPROVEMENTS"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "Ambigüedad en la ubicación del motivo de no implementación: el paso 6 dice que cada escenario 'queda con ... estado (`implementado` o `no implementado` con motivo)', pero el arreglo de mapeo no admite un campo motivo (additionalProperties=false) y el motivo vive en el arreglo separado no_implementados.",
+      "evidence": "SKILL.md línea 56 ('estado (`implementado` o `no implementado` con motivo)') frente a assets/implementacion-schema.json líneas 26-38 (mapeo con additionalProperties=false y enum ['implementado','no implementado'], sin motivo) y líneas 40-51 (arreglo no_implementados con motivo)."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "MISSING_OPERATIONAL_GUIDANCE",
+      "message": "La plantilla incluye la sección 'Convenciones observadas en la suite' (y el esquema el arreglo opcional convenciones), pero ningún paso del flujo ni punto de la checklist indica cuándo ni cómo poblarla, a pesar de que el paso 3 inventaría las convenciones.",
+      "evidence": "assets/implementacion-template.md líneas 41-47 (sección 5 Convenciones) y assets/implementacion-schema.json líneas 65-76 (convenciones opcional) frente a SKILL.md líneas 48 (paso 3 'Inventariar la suite') y 75-86 (checklist sin mención a convenciones)."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "El paso 4 asume un único caso de origen CP-xxx por escenario, mientras que la etapa de Diseño permite que un escenario cite varios CP-xxx; ante un escenario multi-origen la instrucción no indica cómo combinar precondiciones, pasos y resultados esperados.",
+      "evidence": "SKILL.md línea 51 ('precondiciones y pasos del caso de origen `CP-xxx`' en singular) frente a assets/diseno-schema.json línea 42 (casos_origen: array minItems 1 de CP-xxx) y línea 56 de qa-diseno ('Cada escenario cita los IDs `CP-xxx` de origen')."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "Desalineación de contrato entre etapas: la entrada 'escenarios aprobados' puede traer escenarios con varios casos de origen, pero el mapeo de salida solo admite un 'caso_origen' con patrón CP-xxx, de modo que la trazabilidad escenario → casos se pierde para los escenarios multi-origen.",
+      "evidence": "assets/implementacion-schema.json líneas 29 y 32 ('caso_origen': string pattern '^CP-[0-9]{3}$') frente a assets/diseno-schema.json línea 42 ('casos_origen': array minItems 1) y SKILL.md línea 51 (trata un único 'caso de origen CP-xxx')."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La sección opcional 'convenciones' del contrato no tiene instrucciones de población en el flujo ni punto en la checklist, pese a que la plantilla la declara como sección obligatoria de orden; la verificación 'las secciones están presentes y en el orden de la plantilla' queda incompleta para esa sección.",
+      "evidence": "assets/implementacion-schema.json líneas 65-76 (convenciones opcional con evidencia 'Archivo observado o No disponible') y assets/implementacion-template.md líneas 41-47 frente a SKILL.md líneas 48 (inventario) y 75-77 (checklist sin esa sección)."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "El paso 6 exige que el estado 'no implementado' lleve motivo junto al mapeo, pero el arreglo mapeo no admite motivo (additionalProperties=false); sin una regla explícita de ubicación, la checklist 'todo escenario aprobado tiene prueba o un motivo' puede registrarse en campos incompatibles con el esquema.",
+      "evidence": "SKILL.md línea 56 ('estado (`implementado` o `no implementado` con motivo)') frente a assets/implementacion-schema.json líneas 26-38 (additionalProperties=false, sin motivo) y líneas 40-51 (motivo solo en no_implementados)."
+    }
+  ],
+  "recommended_actions": [
+    "Resolver la representación de escenarios multi-origen en el mapeo de salida (lista de casos de origen o CP primario documentado) para preservar la trazabilidad escenario → casos.",
+    "Especificar en el flujo y la checklist que el motivo de no implementación se registra exclusivamente en 'no_implementados'.",
+    "Añadir instrucción y punto de checklist para poblar la sección de convenciones observadas con su evidencia o 'No disponible'.",
+    "Ajustar la description: los datos sintéticos se declaran en las pruebas, no como un registro de salida independiente.",
+    "Hacer autocontenida la regla del framework agnóstico o referenciar el Estándar común con su condición de carga.",
+    "Mantener el diseño actual de reglas anti-alucinación, contrato estricto y criterios de terminación."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-implementacion-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "skill_name": "qa-retro",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Prepara la retrospectiva del ciclo a partir del reporte de QA en <ruta indicada por el usuario>, con el registro de ejecución y los comentarios del equipo si el usuario los aporta.",
+      "expected_output": "Los archivos retrospectiva_<nombre>_<AAAA-MM-DD>.md y .json con lo que funcionó, lo que no, causas y acciones de mejora.",
+      "files": [],
+      "assertions": [
+        "Se generaron los dos archivos de salida con el nombre y la fecha indicados en la sección 4 del SKILL.md",
+        "El archivo .json es JSON válido y cumple el contrato de assets/retro-schema.json",
+        "Todo punto de funcionó y no funcionó tiene evidencia citada",
+        "Toda causa tiene evidencia o figura como No declarado",
+        "Toda acción tiene ID ACC-nnn, descripción medible y evidencia_id",
+        "Responsable y fecha figuran como No declarado cuando el usuario no los informó: nunca asignados por la skill",
+        "Los conteos del resumen coinciden con las listas"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Prepara la retrospectiva sin proporcionar el reporte de QA.",
+      "expected_output": "La ejecución se detiene informando que se requiere el reporte de QA.",
+      "files": [],
+      "assertions": [
+        "No se generó ningún archivo de salida",
+        "Se informó la entrada obligatoria faltante",
+        "No se inventaron hallazgos ni acciones"
+      ]
+    }
+  ]
+}

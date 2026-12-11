@@ -1,0 +1,75 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "Instruction Reviewer",
+  "skill": "qa-planificacion",
+  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-planificacion/SKILL.md",
+  "assessment_status": "PASS",
+  "score": 87,
+  "risk_level": "LOW",
+  "agent_reviewer_name": {
+    "score_breakdown": {
+      "clarity": 88,
+      "completeness": 86,
+      "testability": 87
+    }
+  },
+  "findings": [
+    {
+      "severity": "WARNING",
+      "category": "AMBIGUITY",
+      "message": "La validación de entrada exige detectar «que no es un informe de análisis» sin definir criterios observables para distinguirlo.",
+      "evidence": "SKILL.md §2: «Si no hay, o el archivo no existe o no es un informe de análisis, detén la ejecución e informa qué se esperaba»; no se define ninguna marca, campo o estructura mínima (p. ej. `etapa: \"analisis\"` o el prefijo `analisis_requerimientos_*`) que identifique al archivo.",
+      "recommendations": [
+        "Definir el criterio comprobable de identificación (prefijo de nombre, campo `etapa` del JSON o secciones mínimas de la plantilla)."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "DETERMINISM",
+      "message": "La regla de prioridad no declara precedencia cuando un caso cumple simultáneamente los criterios de dos niveles.",
+      "evidence": "SKILL.md §3 paso 5: «Alta: el caso cubre un flujo principal declarado o deriva de un hallazgo de severidad Alta...» y «Media: cubre un flujo secundario declarado o deriva de un hallazgo de severidad Media»; un caso de flujo principal derivado de un hallazgo Media encaja en ambas filas sin orden de resolución.",
+      "recommendations": [
+        "Declarar la precedencia (p. ej. «aplica el nivel más alto entre flujo y hallazgo») para que la clasificación sea reproducible."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "INSTRUCTION_REDUNDANCY",
+      "message": "La §5 (lista de verificación) y la §9 (definición de terminación) repiten las mismas verificaciones.",
+      "evidence": "SKILL.md §5 (10 puntos: IDs, trazabilidad, prioridad, conteos, JSON válido, nombres de archivo) y §9 (5 puntos) vuelven a enunciar las mismas condiciones con redacción propia.",
+      "recommendations": [
+        "Derivar la §9 de la §5 para mantener una sola fuente de verdad de la verificación."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "DESCRIPTION_QUALITY",
+      "message": "La description es concisa, imperativa y delimita el alcance negativo.",
+      "evidence": "description de 577 caracteres (<1024) con «Usar cuando el usuario pida planificar pruebas, crear el plan de pruebas, derivar casos de prueba del análisis...» y «No diseña escenarios de automatización, no ejecuta pruebas ni modifica el informe de análisis».",
+      "recommendations": [
+        "Conservar la estructura qué hace + cuándo usarla + qué no hace."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "CLARITY",
+      "message": "El flujo de ejecución está numerado, en orden lógico y con motivo explícito en los puntos no obvios.",
+      "evidence": "SKILL.md §3 pasos 1-10 (validar → contexto → informe → alcance → priorizar → casos → pendientes → redactar → verificar → guardar) con «Motivo: una prioridad «a criterio» no se puede revisar dos veces con el mismo resultado» en el paso 5.",
+      "recommendations": [
+        "Mantener los «Motivo» en los pasos con reglas de decisión."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Definir criterio observable para reconocer un informe de análisis válido en la validación de entrada.",
+    "Declarar la precedencia de la regla de prioridad ante criterios de niveles distintos.",
+    "Unificar §5 y §9 en una sola lista de verificación."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-planificacion-assessment/instruction-review.json"
+}

@@ -1,0 +1,31 @@
+{
+  "skill_name": "qa-refinamiento",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Refina los casos de prueba del plan en <ruta indicada por el usuario>: consolida duplicados, ajusta resultados poco deterministas y registra cada cambio con motivo.",
+      "expected_output": "Los archivos refinamiento_casos_<nombre>_<AAAA-MM-DD>.md y .json con los casos refinados, el registro de cambios y los casos bloqueados.",
+      "files": [],
+      "assertions": [
+        "Se generaron los dos archivos de salida con el nombre y la fecha indicados en la sección 4 del SKILL.md",
+        "El archivo .json es JSON válido y cumple el contrato de assets/refinamiento-schema.json",
+        "Todo caso de entrada aparece en la salida con estado mantener, fusionar, ajustar o bloquear",
+        "Todo cambio tiene acción, motivo y origen",
+        "No se crearon casos nuevos: los IDs de salida son subconjunto de los de entrada",
+        "Los IDs fusionados quedaron listados en el registro de cambios",
+        "Los conteos del resumen coinciden con el registro de cambios"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Refina casos de prueba sin proporcionar el plan de origen.",
+      "expected_output": "La ejecución se detiene informando que se requiere el plan de pruebas.",
+      "files": [],
+      "assertions": [
+        "No se generó ningún archivo de salida",
+        "Se informó la entrada obligatoria faltante",
+        "No se inventaron casos"
+      ]
+    }
+  ]
+}

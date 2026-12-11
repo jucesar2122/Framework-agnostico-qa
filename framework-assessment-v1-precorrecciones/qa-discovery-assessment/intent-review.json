@@ -1,0 +1,75 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "Intent Reviewer",
+  "skill": "qa-discovery",
+  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-discovery/SKILL.md",
+  "assessment_status": "PASS",
+  "score": 87,
+  "risk_level": "LOW",
+  "agent_reviewer_name": {
+    "score_breakdown": {
+      "clarity": 88,
+      "completeness": 85,
+      "testability": 88
+    }
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "METADATA_COMPLETENESS",
+      "message": "El frontmatter no incluye el campo opcional `license`.",
+      "evidence": "SKILL.md frontmatter (líneas 1-9) declara name, description, metadata, compatibility y allowed-tools; la especificación de skills permite `license` como campo opcional.",
+      "recommendations": [
+        "Añadir `license` al frontmatter para completar los metadatos estándar de la especificación."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "DESCRIPTION_CLARITY",
+      "message": "La description declara «Solo lectura: no modifica archivos ni diseña casos de prueba», pero el cuerpo instruye crear el directorio de salida `qa-discovery/` y escribir dos archivos nuevos.",
+      "evidence": "description del frontmatter («Solo lectura: no modifica archivos») frente a SKILL.md §2 «Directorio de salida | Usa `qa-discovery/` ... y créalo si no existe» y §4 «Se generan dos archivos en el directorio de salida».",
+      "recommendations": [
+        "Aclarar en la description que la restricción de solo lectura aplica al directorio inventariado y que sí se crean archivos nuevos en el directorio de salida."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "SCOPE_DEFINITION",
+      "message": "El alcance menciona «subcarpetas declaradas» sin definir quién las declara ni mediante qué entrada.",
+      "evidence": "SKILL.md §1 «Inventariar archivos .md del directorio y de sus subcarpetas declaradas»; la tabla de entradas de la §2 no contempla ninguna entrada que declare subcarpetas.",
+      "recommendations": [
+        "Definir en la §2 qué entrada controla las subcarpetas incluidas o eliminar la referencia a «subcarpetas declaradas» del alcance."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "METADATA_CONSISTENCY",
+      "message": "El nombre coincide con el directorio y `metadata.stage` es consistente con el cuerpo de la skill.",
+      "evidence": "frontmatter `name: qa-discovery` coincide con el directorio `skills/qa-discovery/`; `metadata.stage: \"discovery\"` coincide con el título «QA-Discover (etapa 00 — Discovery)».",
+      "recommendations": [
+        "Mantener la correspondencia name/directorio y stage/título en futuras revisiones."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "SUCCESS_CRITERIA",
+      "message": "Los criterios de éxito están definidos y son verificables.",
+      "evidence": "SKILL.md §9 «Definición de terminación (QA gate de la etapa)»: informes `.md`/`.json` existentes y legibles, `.json` válido, rutas como evidencia, conteos coincidentes y nombres de archivo conformes.",
+      "recommendations": [
+        "Mantener la §9 como gate de salida verificable en futuras versiones."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Añadir el campo opcional `license` al frontmatter.",
+    "Aclarar en la description que la «solo lectura» se refiere al directorio inventariado y no a la creación del informe de salida.",
+    "Definir qué entrada controla las «subcarpetas declaradas» del alcance."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-discovery-assessment/intent-review.json"
+}

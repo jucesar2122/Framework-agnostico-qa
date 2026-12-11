@@ -1,0 +1,114 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-ejecucion",
+    "report_timestamp": "2026-12-10T20:38:14Z",
+    "assessment_run_id": "trz-20261210-agnostico",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 83,
+    "execution_score": "NOT ASSESSED",
+    "overall_score": 83,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED WITH IMPROVEMENTS"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    {
+      "reviewer": "Intent Reviewer",
+      "severity": "ERROR",
+      "category": "METADATA_CONSISTENCY",
+      "message": "El frontmatter declara `allowed-tools: Read Write Glob Grep`, pero el cuerpo de la skill exige lanzar el comando declarado por el usuario (sección 3, paso 3) y el propio campo `compatibility` declara que se requiere 'posibilidad de ejecutar el comando declarado por el usuario'. La definición de la skill es internamente inconsistente: la metadata contradice la acción central que la description promete.",
+      "evidence": "SKILL.md frontmatter: `allowed-tools: Read Write Glob Grep`; `compatibility: Requiere lectura y escritura de archivos locales y posibilidad de ejecutar el comando declarado por el usuario.`; sección 3, paso 3: 'Lanza el comando declarado y captura la salida completa en un archivo de evidencia'."
+    },
+    {
+      "reviewer": "Intent Reviewer",
+      "severity": "WARNING",
+      "category": "DESCRIPTION_QUALITY",
+      "message": "La description (633 caracteres, dentro del límite de 1024) es densa: mezcla propósito, disparadores, entradas obligatorias, alcance opcional y prohibiciones en un solo párrafo. Supera lo recomendado como descripción concisa y consume contexto en el arranque junto al resto de skills.",
+      "evidence": "SKILL.md línea 3, description con 633 caracteres según conteo; referencia `sub-agents/instruction-reviewer/reference/skill_description.md`: 'Keep it concise. A few sentences to a short paragraph is usually right'."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "INPUT_SPECIFICATION",
+      "message": "El flujo depende del 'mapeo de implementación' para resolver el alcance y clasificar los `ESC-nnn` sin prueba (paso 2), pero esa entrada no está declarada en la tabla de la sección 2, que solo lista ruta de la suite, comando/ejecutor, entorno, alcance y directorio de salida. Un ejecutor no sabe de dónde obtener el mapeo ni qué pasa si no existe.",
+      "evidence": "SKILL.md sección 3, paso 2: 'Si un `ESC-nnn` del alcance no tiene prueba en el mapeo de implementación, regístralo como `BLOCKED`'; sección 2 'Entradas' sin fila para el mapeo de implementación."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "DETERMINISM",
+      "message": "La nomenclatura de la sección 4 no es determinista: `<nombre>` se define como 'el nombre declarado de la suite o del alcance, sin normalizar', pero la suite se declara como ruta y, cuando el alcance no se declara (valor por defecto `todos`), no hay nombre de alcance. Dos ejecuciones idénticas pueden producir nombres de archivo distintos según la interpretación del ejecutor.",
+      "evidence": "SKILL.md sección 4: '`<nombre>` es el nombre declarado de la suite o del alcance, sin normalizar'; sección 2: 'Alcance ... No ... Si no se declara, se ejecuta todo'; la entrada de suite es 'Ruta de la suite implementada'."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "OPERATIONAL_GUIDANCE",
+      "message": "La descripción de la skill y el flujo asumen disparadores de activación basados en el usuario ('ejecutar la suite', 'correr las pruebas'), pero la description no menciona la dependencia de un comando o ejecutor declarado por el usuario como requisito de activación más allá de la frase 'Requiere ... el comando ... declarado por el usuario'. La instrucción es clara una vez dentro, pero el paso de entrada 'pídelo' no especifica el formato esperado de ese comando (p. ej. comando completo vs. binario), lo que deja un punto de ambigüedad operativa.",
+      "evidence": "SKILL.md sección 2, fila 'Comando o ejecutor de la suite': 'Si no se declara, pídelo. No lo infieras ni lo inventes'; no se define el formato mínimo esperado del comando declarado."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La fila 'Duración total' de `assets/ejecucion-template.md` tiene tres celdas (`<medida>` y `No declarado`) en una tabla de dos columnas, por lo que la fila resultante es inválida en Markdown y ambigua al verificar la sección 5 ('Las secciones están presentes y en el orden de la plantilla').",
+      "evidence": "assets/ejecucion-template.md línea 19: `| Duración total | `<medida>` | `No declarado` |` frente a la cabecera de la tabla `| Métrica | Valor |` (línea 12)."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El campo `log` no aparece en la lista `required` de `assets/ejecucion-schema.json`, aunque la plantilla exige 'Evidencia (log)' en la cabecera y el flujo afirma 'sin evidencia no hay resultado'. El contrato JSON no obliga a que el registro de ejecución incluya la ruta de la evidencia completa a nivel superior.",
+      "evidence": "assets/ejecucion-schema.json: `\"required\": [\"etapa\", \"suite\", \"entorno\", \"alcance\", \"intento\", \"fecha\", \"resumen\", \"resultados\", \"datos_ausentes\"]` (sin `log`), mientras `log` sí está en `properties` con descripción 'Ruta de la evidencia completa de la ejecución'."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "El flujo y la checklist solo exigen que 'el `.json` es JSON válido', sin instruir la validación contra `assets/ejecucion-schema.json`, definido explícitamente como 'contrato del registro `.json`'. La conformidad al contrato no queda como paso verificable, por lo que un registro puede pasar la checklist sin cumplir el schema.",
+      "evidence": "SKILL.md sección 3, paso 8 y sección 5 ('El `.json` es válido y coincide con el `.md`'); sección 10: '`assets/ejecucion-schema.json`: contrato del registro `.json`'."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "EXECUTION_DETERMINISM",
+      "message": "El paso 3 pide 'capturar la salida completa en un archivo de evidencia dentro del directorio de salida' sin especificar nombre, formato ni política ante salidas grandes. La ruta de la evidencia varía entre ejecuciones y la 'salida completa' puede perderse por truncamiento del entorno, afectando la reproducibilidad.",
+      "evidence": "SKILL.md sección 3, paso 3; plantilla `assets/ejecucion-template.md` solo declara `Evidencia (log): <ruta>` sin regla de nombrado; ninguna sección define límite o paginación de la evidencia."
+    }
+  ],
+  "recommended_actions": [
+    "Añadir la herramienta de ejecución (p. ej. Bash) a `allowed-tools` o eliminar la restricción si no pretende limitar el uso, y alinear `compatibility` con las herramientas declaradas.",
+    "Comprimir la description (633 caracteres) manteniendo disparadores y prohibiciones clave, moviendo detalles de entradas al cuerpo.",
+    "Declarar el mapeo de implementación en la tabla de entradas (sección 2) con su comportamiento cuando no existe.",
+    "Definir una única regla determinista para derivar `<nombre>` en los nombres de archivo, aplicable cuando el alcance no se declara.",
+    "Especificar el formato mínimo esperado del comando declarado por el usuario en la sección 2.",
+    "Unificar los criterios duplicados entre la sección 5 (checklist) y la sección 9 (terminación).",
+    "Corregir la fila 'Duración total' de `assets/ejecucion-template.md` a dos celdas para que la plantilla sea Markdown válido.",
+    "Alinear `log` entre el JSON Schema (`required`), la plantilla y el flujo: u obligatorio en los tres, u opcional declarado en los tres.",
+    "Instruir la validación del `.json` contra `assets/ejecucion-schema.json` en la checklist (sección 5) y en la definición de terminación (sección 9).",
+    "Definir convención de nombre de archivo de evidencia y política de truncamiento para salidas grandes."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-ejecucion-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

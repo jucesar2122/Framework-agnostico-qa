@@ -1,0 +1,74 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-mantenimiento",
+    "report_timestamp": "2026-12-10T21:11:48Z",
+    "assessment_run_id": "trz-20261210-agnostico-v2",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 88,
+    "execution_score": "NOT ASSESSED",
+    "overall_score": 88,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    {
+      "reviewer": "Intent Reviewer",
+      "severity": "WARNING",
+      "category": "DESCRIPTION_QUALITY",
+      "message": "La descripción es correcta pero densa (632 caracteres, cinco frases): concentra propósito, regla de detección, disparadores, entradas y límites en un solo párrafo, lo que puede diluir la señal de activación cuando compita con otras skills de la misma familia.",
+      "evidence": "SKILL.md, descripción (línea 3); reference/skill_description.md, 'Keep it concise'."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "EXECUTION_DETERMINISM",
+      "message": "La banda 'Alta' de la regla fija de priorización depende de un criterio de selección no definido: 'obsoleto que deja un flujo principal sin cobertura' no explica qué es un flujo principal ni cómo se determina desde las entradas documentadas; dos revisores pueden clasificar el mismo ítem obsoleto como Alta o Baja.",
+      "evidence": "SKILL.md sección 3 paso 7 (líneas 60-64) y sección 2 (líneas 36-37); assets/mantenimiento-schema.json items.properties.prioridad (línea 36)."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El contrato admite nota_prioridad ('No declarado: prioridad de origen') y el flujo la exige cuando la prioridad no está disponible, pero la plantilla de la sección 2 no tiene columna para esa nota; el checklist exige además que el .json 'coincida con el .md'.",
+      "evidence": "assets/mantenimiento-schema.json línea 37; assets/mantenimiento-template.md líneas 21-23; SKILL.md líneas 37, 64 y 93."
+    }
+  ],
+  "recommended_actions": [
+    "Añadir el campo opcional 'license' al frontmatter para completar la metadata de la skill. (Intent Reviewer, INFO)",
+    "Mantener la sección 9 como criterios de éxito: sus condiciones son objetivas y comprobables por un revisor externo. (Intent Reviewer, INFO)",
+    "Considerar dividir la descripción en una frase de propósito y una de disparadores/límites, manteniendo los términos de activación ('mantener', 'estabilizar', 'actualizar', 'limpiar la suite', 'flaky') y el límite de 1024 caracteres. (Intent Reviewer, WARNING)",
+    "Declarar literalmente en el paso 4 que, sin hash o identificador de versión en el historial, el periodo es el historial completo y no hay cambio declarado, para cerrar el único camino implícito que queda en la regla fija. (Instruction Reviewer, INFO)",
+    "Definir CP-xxx en la sección 2 (convención de identificadores de caso de prueba) para que la trazabilidad ESC → CP → requisito sea autoexplicativa. (Instruction Reviewer, INFO)",
+    "Mantener la regla de inestabilidad de tres condiciones acumulativas y la regla fija de prioridad: son las que hacen que dos revisores coincidan en el veredicto. (Instruction Reviewer, INFO)",
+    "Mantener el flujo numerado y la checklist de verificación previa al guardado. (Instruction Reviewer, INFO)",
+    "Definir en el paso 7 qué es un 'flujo principal' (por ejemplo, derivarlo de la prioridad Alta del escenario declarada en la sección 2), para que la banda Alta de la regla fija sea seleccionable sin inventar criterios. (QA Reviewer, WARNING)",
+    "Añadir a assets/mantenimiento-template.md una columna para nota_prioridad o indicar que la nota se escribe junto a la prioridad, de modo que el .json y el .md puedan coincidir según el checklist. (QA Reviewer, WARNING)",
+    "Declarar en el contrato que ejecuciones_evaluadas debe igualar la longitud de serie y que los resultados_observados son el conjunto derivado de ella, para eliminar la redundancia no verificada. (QA Reviewer, INFO)",
+    "Indicar si cada retirada genera un ítem 'obsoleto' con su MNT-nnn y si resumen.obsoletos cuenta items o retiradas. (QA Reviewer, INFO)",
+    "Añadir al checklist de la sección 5 la validación automática del .json contra assets/mantenimiento-schema.json, complementando el recorrido manual. (QA Reviewer, INFO)"
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-mantenimiento-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

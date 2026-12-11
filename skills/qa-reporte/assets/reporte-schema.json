@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Reporte de QA",
+  "type": "object",
+  "required": ["etapa", "fecha", "origen_ejecucion", "metricas", "cobertura", "hallazgos_abiertos", "recomendacion", "datos_ausentes"],
+  "additionalProperties": false,
+  "properties": {
+    "etapa": { "const": "reporte" },
+    "fecha": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "origen_ejecucion": { "type": "string", "minLength": 1 },
+    "origen_plan": { "type": "string", "description": "Ruta del plan o 'No declarado'." },
+    "origen_analisis": { "type": "string", "description": "Ruta del informe de análisis o 'No declarado'." },
+    "metricas": {
+      "type": "object",
+      "required": ["alcance_total", "pass", "fail", "error", "blocked", "porcentaje_pass", "duracion_total"],
+      "additionalProperties": false,
+      "properties": {
+        "alcance_total": { "type": "integer", "minimum": 0 },
+        "pass": { "type": "integer", "minimum": 0 },
+        "fail": { "type": "integer", "minimum": 0 },
+        "error": { "type": "integer", "minimum": 0 },
+        "blocked": { "type": "integer", "minimum": 0 },
+        "porcentaje_pass": { "type": ["number", "string"], "description": "pass × 100 / alcance_total, 1 decimal; 'No declarado' si alcance_total = 0." },
+        "duracion_total": { "type": "string", "description": "Valor medido o 'No declarado'." }
+      }
+    },
+    "cobertura": {
+      "type": "object",
+      "required": ["casos_plan", "casos_implementados", "porcentaje"],
+      "additionalProperties": false,
+      "properties": {
+        "casos_plan": { "type": ["integer", "string"], "description": "Entero o 'No declarado' si no hay plan." },
+        "casos_implementados": { "type": ["integer", "string"] },
+        "porcentaje": { "type": ["number", "string"] }
+      }
+    },
+    "hallazgos_abiertos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "tipo", "estado"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^(GAP|RSK|AMB)-[0-9]{3}$" },
+          "tipo": { "enum": ["gap", "riesgo", "ambiguedad"] },
+          "severidad_o_impacto": { "type": "string" },
+          "estado": { "type": "string" },
+          "veredicto_vigente": { "enum": ["Bloqueado por Gaps Críticos", "Requiere Aclaración del Negocio", "Listo para Desarrollo", "No declarado"] }
+        }
+      }
+    },
+    "recomendacion": {
+      "type": "object",
+      "required": ["valor", "regla_aplicada"],
+      "additionalProperties": false,
+      "properties": {
+        "valor": { "enum": ["Requiere aclaración del negocio", "Requiere desbloqueo", "Requiere corrección", "Apto para continuar"] },
+        "regla_aplicada": { "type": "integer", "minimum": 1, "maximum": 4, "description": "Número de la regla de precedencia aplicada (sección 3.6 del SKILL.md)." }
+      }
+    },
+    "detalle_escenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["escenario", "resultado", "evidencia"],
+        "additionalProperties": false,
+        "properties": {
+          "escenario": { "type": "string", "pattern": "^ESC-[0-9]{3}$" },
+          "resultado": { "enum": ["PASS", "FAIL", "ERROR", "BLOCKED"] },
+          "intento": { "type": "integer", "minimum": 1 },
+          "evidencia": { "type": "string" },
+          "nota": { "type": "string" }
+        }
+      }
+    },
+    "datos_ausentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dato", "valor"],
+        "additionalProperties": false,
+        "properties": {
+          "dato": { "type": "string" },
+          "valor": { "const": "No declarado" }
+        }
+      }
+    }
+  }
+}

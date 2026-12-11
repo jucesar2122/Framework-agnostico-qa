@@ -1,0 +1,62 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-diseno",
+    "report_timestamp": "2026-12-10T20:37:50Z",
+    "assessment_run_id": "trz-20261210-agnostico",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 78,
+    "execution_score": "NOT ASSESSED",
+    "overall_score": 78,
+    "risk_level": "HIGH",
+    "recommendation": "REQUIRES REVISION"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "ERROR",
+      "category": "INSTRUCTION_CONFLICT",
+      "message": "Instrucciones contradictorias en la fecha de decisión: el paso 7 ordena registrar 'No declarado' en el campo de fecha si el usuario no la informa, pero el contrato de salida exige que ese campo cumpla el patrón de fecha AAAA-MM-DD; el .json resultante no podrá validarse y el bucle de verificación (máximo 2 ciclos) terminará impidiendo el guardado.",
+      "evidence": "SKILL.md línea 59 ('Si el usuario no da nombre o fecha, registra `No declarado` en ese campo') frente a assets/diseno-schema.json línea 47 ('fecha_decision': { 'pattern': '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' }) y línea 81 (additionalProperties=false); SKILL.md línea 62 ('Si tras el segundo sigue fallando algo, no guardes nada')."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "ERROR",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El contrato de salida no admite el caso que la instrucción declara válido: 'fecha_decision' exige AAAA-MM-DD con additionalProperties=false, pero la skill ordena registrar 'No declarado' cuando falta la fecha, por lo que el JSON no puede validarse ni guardarse en ese escenario.",
+      "evidence": "assets/diseno-schema.json líneas 47 y 50-59 (patrón de fecha y condición required decisor+fecha_decision si estado='aprobado', additionalProperties=false) frente a SKILL.md línea 59 ('registra `No declarado` en ese campo') y línea 62 (máximo 2 ciclos y 'no guardes nada')."
+    }
+  ],
+  "recommended_actions": [
+    "Resolver la contradicción entre la instrucción de 'No declarado' en la fecha de decisión (paso 7) y el patrón de fecha del esquema (assets/diseno-schema.json): bloquea el guardado tras el bucle de corrección.",
+    "Definir el uso del estado 'propuesto' (transiciones de estado de los escenarios) o retirarlo del enum de salida.",
+    "Unificar el tratamiento de los casos bloqueados (no elegibles vs arreglo bloqueados) y completar el resumen con su contador (o declarar su inclusión en no_elegibles) para que la verificación de conteos sea reproducible.",
+    "Hacer verificable la regla de cumplimiento del gate humano mediante una condición comprobable en el contrato de salida.",
+    "Ajustar la description: el disparador de 'priorizar la automatización' debe reflejar que solo se ordena por la prioridad heredada de los casos.",
+    "Hacer autocontenida la justificación del gate humano o referenciar el documento externo con su condición de carga.",
+    "Mantener la estructura actual de criterios fijos, condiciones condicionales del esquema y checklist de verificación."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-diseno-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

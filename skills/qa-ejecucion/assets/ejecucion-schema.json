@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Registro de ejecución de la suite",
+  "type": "object",
+  "required": ["etapa", "suite", "entorno", "alcance", "intento", "fecha", "resumen", "resultados", "datos_ausentes"],
+  "additionalProperties": false,
+  "properties": {
+    "etapa": { "const": "ejecucion" },
+    "suite": { "type": "string", "minLength": 1 },
+    "entorno": { "type": "string", "minLength": 1 },
+    "alcance": {
+      "oneOf": [
+        { "const": "todos" },
+        { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^ESC-[0-9]{3}$" } }
+      ]
+    },
+    "intento": { "type": "integer", "minimum": 1 },
+    "fecha": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "log": { "type": "string", "description": "Ruta de la evidencia completa de la ejecución." },
+    "resumen": {
+      "type": "object",
+      "required": ["alcance_total", "pass", "fail", "error", "blocked", "duracion_total"],
+      "additionalProperties": false,
+      "properties": {
+        "alcance_total": { "type": "integer", "minimum": 0 },
+        "pass": { "type": "integer", "minimum": 0 },
+        "fail": { "type": "integer", "minimum": 0 },
+        "error": { "type": "integer", "minimum": 0 },
+        "blocked": { "type": "integer", "minimum": 0 },
+        "duracion_total": { "type": "string", "description": "Valor medido o 'No declarado'." }
+      }
+    },
+    "resultados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["escenario", "resultado", "intento", "evidencia"],
+        "additionalProperties": false,
+        "properties": {
+          "escenario": { "type": "string", "pattern": "^ESC-[0-9]{3}$" },
+          "prueba": { "type": "string", "description": "Identificador en la suite o 'No disponible: sin implementación'." },
+          "resultado": { "enum": ["PASS", "FAIL", "ERROR", "BLOCKED"] },
+          "intento": { "type": "integer", "minimum": 1 },
+          "duracion_seg": { "type": ["number", "null"], "description": "Medida por la ejecución; null si no se midió." },
+          "evidencia": { "type": "string", "minLength": 1, "description": "Ruta del log o 'No disponible'." },
+          "nota": { "type": "string" }
+        }
+      }
+    },
+    "intentos_previos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["escenario", "intento", "resultado", "fecha"],
+        "additionalProperties": false,
+        "properties": {
+          "escenario": { "type": "string", "pattern": "^ESC-[0-9]{3}$" },
+          "intento": { "type": "integer", "minimum": 1 },
+          "resultado": { "enum": ["PASS", "FAIL", "ERROR", "BLOCKED"] },
+          "fecha": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+        }
+      }
+    },
+    "incidencias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["descripcion", "categorias"],
+        "additionalProperties": false,
+        "properties": {
+          "descripcion": { "type": "string", "minLength": 1 },
+          "escenarios_afectados": { "type": "array", "items": { "type": "string", "pattern": "^ESC-[0-9]{3}$" } },
+          "categorias": { "type": "array", "minItems": 1, "items": { "enum": ["ERROR", "BLOCKED"] } }
+        }
+      }
+    },
+    "datos_ausentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dato", "valor"],
+        "additionalProperties": false,
+        "properties": {
+          "dato": { "type": "string" },
+          "valor": { "const": "No declarado" }
+        }
+      }
+    }
+  }
+}

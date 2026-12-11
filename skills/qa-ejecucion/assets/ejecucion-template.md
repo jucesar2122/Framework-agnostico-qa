@@ -1,0 +1,49 @@
+# Registro de ejecución
+
+- **Suite:** `<ruta declarada>`
+- **Entorno:** `<declarado>`
+- **Alcance:** `todos` | `<lista ESC-nnn>`
+- **Intento:** `<n>`
+- **Fecha:** `<AAAA-MM-DD>`
+- **Evidencia (log):** `<ruta>`
+
+## 1. Resumen
+
+| Métrica | Valor |
+|---|---|
+| Escenarios en alcance | `<n>` |
+| PASS | `<n>` |
+| FAIL | `<n>` |
+| ERROR | `<n>` |
+| BLOCKED | `<n>` |
+| Duración total | `<medida>` | `No declarado` |
+
+## 2. Resultados
+
+| ESC | Prueba (identificador) | Resultado | Intento | Duración (s) | Evidencia | Nota |
+|---|---|---|---|---|---|---|
+| `ESC-001` | | `PASS` | `1` | | `<ruta log>` | |
+
+Si no hay: `Sin resultados`.
+
+## 3. Intentos anteriores
+
+| ESC | Intento | Resultado | Fecha |
+|---|---|---|---|
+| | | | |
+
+Si no hay: `Sin intentos previos`.
+
+## 4. Incidencias de ejecución
+
+| Descripción | Escenarios afectados | Categoría |
+|---|---|---|
+| | | `ERROR` / `BLOCKED` |
+
+Si no hay: `Sin incidencias`.
+
+## 5. Datos ausentes
+
+| Dato | Valor |
+|---|---|
+| `<dato>` | `No declarado` |

@@ -1,0 +1,71 @@
+{
+  "framework": "skill-quality-assurance-framework",
+  "aggregation_metadata": {
+    "aggregation_timestamp": "2026-12-10T21:16:22Z",
+    "aggregated_by": "assessment-summarizer",
+    "aggregation_status": "COMPLETED"
+  },
+  "validation_summary": {
+    "validation_status": "PASSED",
+    "workflow_health": "PASS",
+    "required_artifacts": {
+      "skill_assessment": {
+        "path": "framework-assessment/qa-diseno-assessment/skill-quality-report.json",
+        "required": true,
+        "exists": true,
+        "schema_valid": true
+      },
+      "optional": {
+        "eval_assessment": {
+          "path": "framework-assessment/qa-diseno-assessment/eval-review.json",
+          "required": false,
+          "exists": false,
+          "schema_valid": false,
+          "reason": "Revisión de ejecución no solicitada: solo existe evals/evals.json, no eval.json ni salidas de ejecución generadas; solo se ejecuta la revisión de diseño."
+        }
+      }
+    }
+  },
+  "reviewer_completion": {
+    "intent_review": {
+      "completed": true,
+      "status": "COMPLETED"
+    },
+    "instruction_review": {
+      "completed": true,
+      "status": "COMPLETED"
+    },
+    "qa_review": {
+      "completed": true,
+      "status": "COMPLETED"
+    },
+    "eval_review": {
+      "completed": false,
+      "status": "SKIPPED"
+    }
+  },
+  "repair_summary": {
+    "repair_attempts": 0,
+    "failed_reviewers": [],
+    "validation_failures": [],
+    "missing_artifacts": []
+  },
+  "aggregation_readiness": {
+    "ready_for_aggregation": true,
+    "blocking_issues": [],
+    "warnings": [
+      "Execution Quality no se calculó: no hay resultados de ejecución (NOT ASSESSED).",
+      "Se reevaluaron solo los tres revisores de diseño tras la ronda de correcciones; los hallazgos ERROR de la ronda 1 (fecha_decision) ya no están presentes."
+    ]
+  },
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "next_action": {
+    "trigger_aggregation": true,
+    "target_artifact": "framework-assessment/qa-diseno-assessment/skill-quality-report.json"
+  }
+}

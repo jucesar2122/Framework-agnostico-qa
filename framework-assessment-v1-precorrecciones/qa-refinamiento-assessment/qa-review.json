@@ -1,0 +1,67 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "QA Reviewer",
+  "assessment_status": "PARTIAL",
+  "score": 76,
+  "risk_level": "HIGH",
+  "findings": [
+    {
+      "severity": "ERROR",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El contrato de salida es inconsistente en tres piezas de la misma skill: el esquema JSON restringe 'estado' a ['activo','fusionado','bloqueado'] con additionalProperties=false, la plantilla de ejemplo muestra 'mantener' en esa columna y la lista de verificación exige estados que el esquema rechaza. La verificación 'El .json es válido y coincide con el .md' no puede superarse sin violar otra instrucción.",
+      "evidence": "assets/refinamiento-schema.json líneas 6, 30 (required + additionalProperties false + enum de estado), assets/refinamiento-template.md línea 22 ('| `CP-001` | | | | `mantener` | | |') y SKILL.md línea 74 (estados mantener/fusionar/ajustar/bloquear) frente a línea 81 ('El `.json` es válido y coincide con el `.md`').",
+      "recommendations": [
+        "Alinear plantilla, esquema y checklist en un único vocabulario de estado y validar el .json contra el esquema como paso explícito del flujo."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "La regla de conteo que exige coincidencia entre resumen y registro de cambios no es reproducible: los contadores del resumen carecen de definición de recuento, por lo que dos ejecuciones pueden cumplir la checklist con valores distintos.",
+      "evidence": "SKILL.md línea 79 y assets/refinamiento-schema.json líneas 14-22 (campos de resumen sin fórmula asociada); no existe ninguna sección que defina cómo calcular 'fusionados' o 'casos_activos'.",
+      "recommendations": [
+        "Publicar la fórmula de cada contador y añadir la comprobación aritmética (casos_entrada = casos_activos + fusionados) a la lista de verificación."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "La detección de 'no contiene casos' en un .md libre no está definida: ante un plan con estructura desconocida el agente debe decidir por inferencia qué cuenta como caso, lo que abre la puerta a interpretaciones no soportadas por evidencia.",
+      "evidence": "SKILL.md línea 35 ('o no contiene casos, detén la ejecución e informa qué se esperaba') sin definir el patrón observable de detección (p. ej. tablas con ID CP-xxx); sección 2 no adjunta esquema del plan de entrada.",
+      "recommendations": [
+        "Definir el criterio observable de detección de casos en la entrada .md (p. ej. presencia de IDs CP-xxx en tabla) y exigir detención con evidencia si no se cumple."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "CONTEXT_QUALITY",
+      "message": "El contexto es eficiente y relevante: el SKILL.md tiene 120 líneas (<500), usa progressive disclosure hacia assets/ con condiciones de carga explícitas y no incluye conocimiento genérico innecesario.",
+      "evidence": "SKILL.md línea 119-120 ('assets/refinamiento-template.md: estructura del informe .md', 'assets/refinamiento-schema.json: contrato del resumen .json'); 120 líneas totales; sin secciones de relleno.",
+      "recommendations": [
+        "Sin cambios: mantener la carga diferida de plantilla y esquema."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "TESTABILITY",
+      "message": "La testabilidad es alta: checklist de 10 puntos verificables, definición de terminación observables, vocabulario cerrado para datos ausentes ('No declarado', 'No disponible') y prohibición explícita de inventar datos.",
+      "evidence": "SKILL.md secciones 5, 6 y 9 (líneas 71-115) y línea 80 ('Ningún dato inventado: los ausentes usan `No declarado`').",
+      "recommendations": [
+        "Sin cambios: conservar checklist y criterios de terminación como base de validación objetiva."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Corregir la inconsistencia entre esquema JSON, plantilla y checklist de la sección 5: es un bloqueo para el guardado y para la validación del contrato de salida.",
+    "Definir fórmulas de recuento para los contadores del resumen y añadir la comprobación aritmética a la checklist.",
+    "Especificar el criterio observable de detección de casos en la entrada .md para cerrar el riesgo de interpretación alucinada.",
+    "Mantener el diseño actual de progressive disclosure, vocabulario de datos ausentes y criterios de terminación."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-refinamiento-assessment/qa-review.json"
+}

@@ -1,0 +1,50 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-mantenimiento",
+    "report_timestamp": "2026-12-10T20:36:27Z",
+    "assessment_run_id": "trz-20261210-agnostico",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 85,
+    "execution_score": 0,
+    "overall_score": 85,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [],
+  "recommended_actions": [
+    "Precisar la regla de inestabilidad: definir el período (historial completo desde la última modificación declarada), la granularidad de fechas y si se exigen 3 ejecuciones contradictorias o 3 ejecuciones con ambos resultados, alineando el texto con el campo contradicciones del esquema. (Instruction Reviewer + QA Reviewer, WARNING)",
+    "Retirar el tipo 'correccion' de assets/mantenimiento-schema.json y de la plantilla, o definir en el flujo la regla que genera un ítem de corrección, de modo que todo estado del contrato sea producible y verificable. (Instruction Reviewer + QA Reviewer, WARNING)",
+    "Declarar la prioridad de origen como entrada opcional en la sección 2 (o indicar de qué archivo/campo procede), para que la regla de prioridad del paso 7 sea ejecutable y evaluable con las entradas documentadas. (Instruction Reviewer + QA Reviewer, WARNING)",
+    "Considerar dividir la descripción en una frase de propósito y una de disparadores/límites, manteniendo los términos de activación y el límite de 1024 caracteres. (Intent Reviewer, WARNING)",
+    "Definir CP-xxx en la sección 2 (convención de identificadores de caso de prueba) para que la trazabilidad ESC → CP → requisito sea autoexplicativa. (Instruction Reviewer, INFO)",
+    "Añadir al checklist de la sección 5 la validación automática del .json contra assets/mantenimiento-schema.json, complementando el recorrido manual. (QA Reviewer, INFO)",
+    "Mantener las evidencias obligatorias por ítem y el vocabulario cerrado de datos ausentes: son los mecanismos efectivos de prevención de alucinación. (QA Reviewer, INFO)",
+    "Añadir el campo opcional 'license' al frontmatter para completar la metadata de la skill. (Intent Reviewer, INFO)",
+    "Mantener la sección 9 como criterios de éxito: sus condiciones son objetivas y comprobables por un revisor externo. (Intent Reviewer, INFO)",
+    "Mantener las reglas fijas de prioridad y umbral: son las que hacen que dos revisores coincidan en el veredicto. (Instruction Reviewer, INFO)"
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-mantenimiento-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

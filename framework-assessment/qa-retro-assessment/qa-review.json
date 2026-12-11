@@ -1,0 +1,70 @@
+{
+  "trace_id": "trz-20261210-agnostico-v2",
+  "reviewer": "QA Reviewer",
+  "assessment_status": "PARTIAL",
+  "score": 88,
+  "risk_level": "MEDIUM",
+  "findings": [
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "Corregido el caso del registro de ejecución opcional, pero queda un caso límite en el mismo contrato: resumen.hallazgos_abiertos sigue siendo entero >= 0 sin alternativa, derivado del reporte de QA (entrada obligatoria); si el reporte no declara explícitamente ese conteo, la skill solo puede cumplir el contrato inventando el número o detenerse por una validación de entrada ('no contiene métricas') que no define qué métricas son obligatorias.",
+      "evidence": "assets/retro-schema.json línea 20 ('hallazgos_abiertos': integer minimum 0, 'Conteo derivado del reporte de QA (entrada obligatoria)'); SKILL.md sección 2 línea 34 (validación de métricas sin definir), sección 3 paso 2 (línea 45) y sección 6 (línea 85)."
+    },
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_DETERMINISM",
+      "message": "La regla 'máximo 2 ciclos de corrección y luego no guardar nada' no indica qué hacer con los archivos ya escritos si el primer ciclo guardó parcialmente: la sección 4 prohíbe borrar, pero el paso 10 exige no guardar nada, dejando sin resolver un caso de estado intermedio.",
+      "evidence": "SKILL.md sección 3 paso 10 (línea 53) y sección 4 (línea 68, 'sin borrar ni modificar nada')."
+    },
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "Corregido desde la ronda anterior: resumen.escenarios_reintentados admite entero >= 0 o 'No declarado' (oneOf) con descripción que documenta la derivación del registro de ejecución opcional, y el paso 3 fija 'No declarado' sin estimar ni poner cero. El contrato es ahora satisfacible en el escenario soportado sin registro de ejecución, sin contradecir el vocabulario de datos ausentes.",
+      "evidence": "assets/retro-schema.json líneas 21-27; SKILL.md sección 3 paso 3 (línea 46), sección 2 línea 35 y sección 6 (línea 85)."
+    },
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "Desalineación residual menor entre contrato JSON y plantilla Markdown: la fila '% PASS' de la plantilla admite explícitamente 'No declarado', mientras que la fila 'Escenarios con más de un intento' solo muestra '<n>' con origen 'ejecución', sin la alternativa que el flujo y el esquema ya sí permiten.",
+      "evidence": "assets/retro-template.md líneas 12 y 15; assets/retro-schema.json líneas 21-27; SKILL.md paso 3 (línea 46)."
+    },
+    {
+      "severity": "INFO",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "La fuente de cada conteo del resumen queda declarada (hallazgos abiertos desde el reporte obligatorio, escenarios reintentados desde el registro de ejecución opcional), lo que mejora la verificabilidad del checklist; como mejora, 'escenarios_reintentados' no tiene lista equivalente en la plantilla contra la que verificar el criterio 'los conteos coinciden con las listas'.",
+      "evidence": "SKILL.md sección 3 pasos 2-3 (líneas 45-46) y sección 5 (línea 77); assets/retro-template.md sección 1 (líneas 10-15)."
+    },
+    {
+      "severity": "INFO",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Prevención de alucinación sólida: toda causa exige evidencia o queda 'No declarado', todo punto cita métrica/ID de escenario/hallazgo, las acciones trazan a un evidencia_id y existe vocabulario cerrado para datos ausentes y datos sensibles.",
+      "evidence": "SKILL.md secciones 3 (pasos 4-7), 6 (líneas 81-88) y 7 ('Citar la evidencia de cada punto')."
+    },
+    {
+      "severity": "INFO",
+      "category": "PROGRESSIVE_DISCLOSURE",
+      "message": "Contexto eficiente y descubrimiento progresivo: SKILL.md con 117 líneas concentra el flujo esencial y externaliza la plantilla y el contrato de salida en assets/ referenciados explícitamente en la sección 10, con condición de carga clara (paso 9).",
+      "evidence": "SKILL.md sección 10 (líneas 114-117); assets/retro-template.md y assets/retro-schema.json referenciados en paso 9 (línea 52)."
+    },
+    {
+      "severity": "INFO",
+      "category": "TESTABILITY",
+      "message": "Alta testabilidad general: la definición de terminación lista cinco condiciones observables (archivos existentes, .json válido, evidencia en todo punto, conteos coincidentes, nombres de archivo) verificables sin ejecutar la skill.",
+      "evidence": "SKILL.md sección 9 (líneas 102-112)."
+    }
+  ],
+  "recommendations": [
+    "Definir en la skill el comportamiento cuando el reporte de QA no declara hallazgos abiertos (o exigirlo en la validación de entrada con métricas mínimas explícitas), de modo que el contrato sea siempre satisfacible sin inventar datos.",
+    "Aclarar en la sección 3 el procedimiento de rollback o de no escritura parcial cuando fallan los 2 ciclos de corrección, sin entrar en conflicto con la prohibición de borrar de la sección 4.",
+    "Añadir en assets/retro-template.md la alternativa 'No declarado' en la fila 'Escenarios con más de un intento', igual que en la fila '% PASS'.",
+    "Añadir una validación automática (script o reglas explícitas) que compruebe el .json contra assets/retro-schema.json y los conteos contra las listas, en lugar de depender solo del recorrido manual del checklist."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-retro-assessment/qa-review.json"
+}

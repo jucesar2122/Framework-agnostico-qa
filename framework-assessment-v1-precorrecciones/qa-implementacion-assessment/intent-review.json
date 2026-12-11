@@ -1,0 +1,63 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "Intent Reviewer",
+  "assessment_status": "PASS",
+  "score": 86,
+  "risk_level": "MEDIUM",
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "OBJECTIVE_CLARITY",
+      "message": "El propósito es explícito y agnóstico: convertir escenarios aprobados en pruebas dentro de la suite indicada, recibiendo herramienta, lenguaje y ruta como entrada, sin nombrar ni elegir frameworks.",
+      "evidence": "SKILL.md línea 3 (description: 'Implementa la automatización de los escenarios aprobados... sin nombrar herramientas... el framework de automatización, el lenguaje y la ruta de la suite se reciben como entrada') y líneas 17-22 (alcance dentro).",
+      "recommendations": [
+        "Sin cambios: el propósito agnóstico está claro y es consistente con la description."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "SUCCESS_CRITERIA",
+      "message": "Los criterios de éxito son observables: archivos de registro existentes y legibles, JSON válido, cobertura total de escenarios aprobados y ausencia de secretos en la salida.",
+      "evidence": "SKILL.md líneas 109-119 ('La skill termina cuando: ... no queda ningún secreto o dato real en la salida ...').",
+      "recommendations": [
+        "Sin cambios: los criterios de terminación son verificables."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "SCOPE_DEFINITION",
+      "message": "La justificación del alcance apela a un documento externo no incluido ('Estándar común, sección 7'), por lo que la premisa del framework agnóstico no es autocontenida en la skill.",
+      "evidence": "SKILL.md línea 29 ('mantener el framework agnóstico (Estándar común, sección 7): el mismo proceso sirve con cualquier herramienta'); el directorio solo contiene SKILL.md, assets/ y evals/ (sin references/).",
+      "recommendations": [
+        "Reformular para que la regla quede autocontenida en la skill o adjuntar el Estándar común con su condición de carga."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "METADATA_CONSISTENCY",
+      "message": "La description promete un 'registro de datos sintéticos' como producto de la skill, pero el cuerpo solo produce código, mapeo escenario-archivo y registro de implementación; los datos sintéticos se declaran dentro de cada prueba, no en un registro aparte.",
+      "evidence": "SKILL.md línea 3 ('la skill produce el código, el mapeo escenario-archivo y el registro de datos sintéticos') frente a líneas 13 y 61-68 (salida: código + mapeo .md + .json; 'datos sintéticos, declarados en la propia prueba' en línea 53).",
+      "recommendations": [
+        "Ajustar la description para describir los productos reales: código, mapeo .md/.json y declaraciones de datos sintéticos dentro de las pruebas."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Hacer autocontenida la regla del framework agnóstico o referenciar el Estándar común con su condición de carga.",
+    "Ajustar la description: los datos sintéticos se declaran en las pruebas, no como un registro de salida independiente.",
+    "Conservar la estructura actual de alcance, criterios de terminación y coherencia metadata/cuerpo."
+  ],
+  "agent_reviewer_name": "intent-reviewer",
+  "score_breakdown": {
+    "clarity": 87,
+    "completeness": 85,
+    "testability": 86
+  },
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-implementacion-assessment/intent-review.json"
+}

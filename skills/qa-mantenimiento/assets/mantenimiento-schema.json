@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Propuesta de mantenimiento de la suite",
+  "type": "object",
+  "required": ["etapa", "suite", "historial", "fecha", "resumen", "items", "flaky", "retiradas", "datos_ausentes"],
+  "additionalProperties": false,
+  "properties": {
+    "etapa": { "const": "mantenimiento" },
+    "suite": { "type": "string", "minLength": 1 },
+    "historial": { "type": "string", "minLength": 1, "description": "Carpeta con los registros de ejecución." },
+    "fecha": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "documentos_cambio": { "type": "string", "description": "Ruta o 'No declarado'." },
+    "retrospectiva": { "type": "string", "description": "Ruta o 'No declarado'." },
+    "resumen": {
+      "type": "object",
+      "required": ["escenarios_con_historial", "flaky", "requisitos_modificados", "obsoletos", "items_total"],
+      "additionalProperties": false,
+      "properties": {
+        "escenarios_con_historial": { "type": "integer", "minimum": 0 },
+        "flaky": { "type": "integer", "minimum": 0 },
+        "requisitos_modificados": { "type": ["integer", "string"], "description": "Entero o 'No declarado' sin documento de cambio." },
+        "obsoletos": { "type": "integer", "minimum": 0 },
+        "items_total": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "escenario", "tipo", "prioridad", "evidencia", "accion_propuesta"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^MNT-[0-9]{3}$" },
+          "escenario": { "type": "string", "pattern": "^ESC-[0-9]{3}$" },
+          "tipo": { "enum": ["flaky", "actualizacion", "obsoleto", "correccion"] },
+          "prioridad": { "enum": ["Alta", "Media", "Baja"] },
+          "nota_prioridad": { "type": "string", "description": "'No declarado: prioridad de origen' cuando no hay prioridad disponible." },
+          "evidencia": { "type": "string", "minLength": 1, "description": "IDs de ejecución, documento de cambio o ACC-nnn." },
+          "accion_propuesta": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "flaky": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["escenario", "serie", "ejecuciones_evaluadas", "resultados_observados", "sin_cambio_declarado"],
+        "additionalProperties": false,
+        "properties": {
+          "escenario": { "type": "string", "pattern": "^ESC-[0-9]{3}$" },
+          "serie": { "type": "array", "minItems": 3, "items": { "type": "string" }, "description": "Entradas 'AAAA-MM-DD:RESULTADO' del periodo, desde la última modificación declarada si la hubo." },
+          "ejecuciones_evaluadas": { "type": "integer", "minimum": 3, "description": "Mínimo 3 ejecuciones; con menos, el veredicto es 'No verificado: historial insuficiente'." },
+          "resultados_observados": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "enum": ["PASS", "FAIL"] }, "description": "Debe contener PASS y FAIL: resultados contradictorios." },
+          "sin_cambio_declarado": { "type": "boolean", "const": true }
+        }
+      }
+    },
+    "retiradas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["prueba", "requisito_retirado", "cobertura_perdida"],
+        "additionalProperties": false,
+        "properties": {
+          "prueba": { "type": "string" },
+          "requisito_retirado": { "type": "string" },
+          "cobertura_perdida": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "acciones_retro": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["accion", "item_vinculado", "estado"],
+        "additionalProperties": false,
+        "properties": {
+          "accion": { "type": "string", "pattern": "^ACC-[0-9]{3}$" },
+          "item_vinculado": { "type": "string", "pattern": "^MNT-[0-9]{3}$" },
+          "estado": { "enum": ["propuesto", "No declarado"] }
+        }
+      }
+    },
+    "datos_ausentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dato", "valor"],
+        "additionalProperties": false,
+        "properties": {
+          "dato": { "type": "string" },
+          "valor": { "const": "No declarado" }
+        }
+      }
+    }
+  }
+}

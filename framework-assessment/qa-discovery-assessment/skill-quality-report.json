@@ -1,0 +1,55 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-discovery",
+    "report_timestamp": "2026-12-10T22:15:00Z",
+    "assessment_run_id": "trz-20261210-agnostico-v2",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 86,
+    "execution_score": null,
+    "overall_score": 86,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    "[Intent Reviewer | WARNING | DESCRIPTION_CLARITY] La description declara «Solo lectura: no modifica archivos», pero el cuerpo crea el directorio de salida y escribe dos informes.",
+    "[Intent Reviewer | WARNING | SCOPE_DEFINITION] El alcance menciona «subcarpetas declaradas» sin definir qué entrada las declara.",
+    "[Instruction Reviewer | WARNING | INTERNAL_CONTRADICTION] «Solo lectura» en la description frente a `allowed-tools: Read Write Glob Grep` y la creación de la salida.",
+    "[Instruction Reviewer | WARNING | INSTRUCTION_REDUNDANCY] La §5 (lista de verificación) y la §9 (terminación) repiten las mismas verificaciones en dos listas paralelas.",
+    "[Instruction Reviewer | WARNING | AMBIGUITY] El paso 3 pide «tamaño en líneas leídas» sin definir si es el total del archivo o las líneas leídas (el campo ya existe en el contrato).",
+    "[Instruction Reviewer | WARNING | DETERMINISM] El `<nombre>` de archivo se usa «sin normalizar», sin regla para espacios, acentos o caracteres no válidos.",
+    "[QA Reviewer | WARNING | DETERMINISM] `resumen.total_elementos` y el `<suma>` de la plantilla no definen qué conteos se suman ni cómo se reconcilian."
+  ],
+  "recommended_actions": [
+    "Resolver la contradicción entre «Solo lectura» en la description y la creación de los informes de salida (agrupa Intent e Instruction Reviewer).",
+    "Definir qué entrada controla las «subcarpetas declaradas» del alcance.",
+    "Unificar §5 y §9 en una sola fuente de verificación para evitar divergencias.",
+    "Definir la métrica de «tamaño en líneas leídas» y la regla de normalización del `<nombre>` de archivo.",
+    "Definir la fórmula de `resumen.total_elementos` para que la verificación de conteos sea reproducible.",
+    "Documentar el mapeo del vocabulario de datos ausentes (`No declarado` → `datos_ausentes`, `Faltante` → `huecos`).",
+    "Añadir el campo opcional `license` al frontmatter."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-discovery-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

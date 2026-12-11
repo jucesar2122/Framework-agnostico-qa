@@ -1,0 +1,58 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "Instruction Reviewer",
+  "assessment_status": "PARTIAL",
+  "score": 73,
+  "risk_level": "HIGH",
+  "findings": [
+    {
+      "severity": "ERROR",
+      "category": "INSTRUCTION_CONFLICT",
+      "message": "Instrucciones contradictorias en la fecha de decisión: el paso 7 ordena registrar 'No declarado' en el campo de fecha si el usuario no la informa, pero el contrato de salida exige que ese campo cumpla el patrón de fecha AAAA-MM-DD; el .json resultante no podrá validarse y el bucle de verificación (máximo 2 ciclos) terminará impidiendo el guardado.",
+      "evidence": "SKILL.md línea 59 ('Si el usuario no da nombre o fecha, registra `No declarado` en ese campo') frente a assets/diseno-schema.json línea 47 ('fecha_decision': { 'pattern': '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' }) y línea 81 (additionalProperties=false); SKILL.md línea 62 ('Si tras el segundo sigue fallando algo, no guardes nada').",
+      "recommendations": [
+        "Definir un comportamiento único ante fecha ausente: dejar el escenario en 'pendiente' hasta recibir la fecha, o admitir 'No declarado' también en el esquema con una regla de gate incompleto explícita."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "El estado 'propuesto' del contrato de salida nunca se asigna en el flujo: los pasos 6-7 solo describen la presentación de la lista y los estados aprobado/rechazado/pendiente, por lo que no queda claro cuándo debe usarse 'propuesto'.",
+      "evidence": "SKILL.md líneas 57-59 (paso 6 'Detenerse para el Gate humano' y paso 7 con decision aprobado/rechazado) frente a assets/diseno-schema.json línea 45 (enum ['propuesto','aprobado','rechazado','pendiente']) y línea 39 de la plantilla (ejemplo usa `pendiente`).",
+      "recommendations": [
+        "Explicitar en el flujo cuándo un escenario tiene estado 'propuesto' (p. ej. al presentar la lista antes de la primera respuesta) o eliminarlo del enum."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "Los casos bloqueados se listan en dos sitios con reglas ambiguas: el paso 3 dice listarlos 'aparte como no elegibles', mientras que plantilla y esquema definen una sección/arreglo 'bloqueados' propio y el resumen no tiene contador de bloqueados; no queda definido si un caso bloqueado cuenta en 'no_elegibles'.",
+      "evidence": "SKILL.md línea 49 ('Los `bloqueados` se listan aparte como «no elegibles» con su hallazgo origen') y línea 86 ('Los casos bloqueados aparecen como no elegibles con su hallazgo origen') frente a assets/diseno-schema.json líneas 62-87 (arreglos separados no_elegibles y bloqueados) y líneas 23-32 (resumen sin contador de bloqueados).",
+      "recommendations": [
+        "Definir una única ubicación para los casos bloqueados y cómo se contabilizan en el resumen."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "DETERMINISM",
+      "message": "El flujo es en gran parte determinista: criterios de elegibilidad fijos y enumerados, regla de asignación de IDs ESC-nnn con orden total, acciones de rechazo motivadas y bucle de corrección acotado a 2 ciclos.",
+      "evidence": "SKILL.md líneas 50-55 (cuatro criterios fijos), línea 56 (IDs ESC-001... en orden de prioridad y después de ID de caso), línea 60 ('se vuelve a preguntar una sola vez') y línea 62 ('Máximo 2 ciclos de corrección').",
+      "recommendations": [
+        "Sin cambios: conservar los criterios fijos y la regla de IDs."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Resolver la contradicción entre el paso 7 ('No declarado' en fecha) y el patrón de fecha del esquema: bloquea el guardado tras el bucle de corrección.",
+    "Definir el uso del estado 'propuesto' o retirarlo del enum de salida.",
+    "Unificar el tratamiento de los casos bloqueados (no elegibles vs arreglo bloqueados) y su contabilización en el resumen.",
+    "Conservar la estructura actual de criterios fijos, gate humano y bucle de corrección acotado."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-diseno-assessment/instruction-review.json"
+}

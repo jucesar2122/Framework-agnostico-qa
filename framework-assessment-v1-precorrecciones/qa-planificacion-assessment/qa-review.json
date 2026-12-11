@@ -1,0 +1,84 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "QA Reviewer",
+  "skill": "qa-planificacion",
+  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-planificacion/SKILL.md",
+  "assessment_status": "PASS",
+  "score": 84,
+  "risk_level": "MEDIUM",
+  "agent_reviewer_name": {
+    "score_breakdown": {
+      "context_quality": 86,
+      "output_contract": 78,
+      "testability": 88
+    }
+  },
+  "findings": [
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La sección «Estrategia» de la plantilla no tiene contraparte en el esquema JSON, por lo que no puede verificarse la paridad `.md`/`.json` exigida por la checklist.",
+      "evidence": "`assets/plan-template.md` §2 «Estrategia» (Enfoque, Priorización, Datos, Restricciones) frente a `assets/plan-schema.json` con `additionalProperties: false` y sin clave `estrategia`; SKILL.md §5 exige «El `.json` es válido y coincide con el `.md`».",
+      "recommendations": [
+        "Añadir un objeto `estrategia` opcional al esquema o acotar la verificación de paridad a alcance, resumen, casos y pendientes."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "DETERMINISM",
+      "message": "El «Enfoque» de la estrategia se presenta como menú libre («basado en riesgo, por flujos, otro») sin valor por defecto ni criterio de selección.",
+      "evidence": "`assets/plan-template.md` §2: «**Enfoque:** `<basado en riesgo, por flujos, otro>` — justificación en una frase»; SKILL.md no define cómo elegir entre alternativas equivalentes.",
+      "recommendations": [
+        "Fijar un enfoque por defecto (p. ej. basado en riesgo) y tratar los demás como excepción justificada, para que dos ejecuciones sobre el mismo informe produzcan el mismo plan."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El esquema admite orígenes `RSK-xxx`/`AMB-xxx` en pendientes, pero el flujo solo registra gaps abiertos, dejando sin regla qué hacer con riesgos o ambigüedades sin resolver.",
+      "evidence": "`plan-schema.json` `pendientes.items.id_origen.pattern: ^(GAP|RSK|AMB)-[0-9]{3}$`; SKILL.md §3 paso 7 «Cada gap abierto entra en la sección de pendientes con su ID `GAP-xxx`» y §5 «Ningún gap se convirtió en caso: los abiertos están en pendientes».",
+      "recommendations": [
+        "Definir explícitamente si los riesgos y ambigüedades abiertos también entran en pendientes o restringir el patrón del esquema a `GAP-xxx`."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Mecanismos sólidos contra la invención de requisitos y datos reales.",
+      "evidence": "SKILL.md §1 «Lo que sigue en gap no se convierte en caso: eso inventaría un requisito»; §3 paso 6 «datos de prueba sintéticos, nunca reales»; §6 vocabulario `No declarado`/`No disponible`; §7 «No hará: Inventar requisitos ni casos para gaps abiertos... Usar datos reales».",
+      "recommendations": [
+        "Mantener la regla gap → pendiente y nunca caso como garantía de no invención."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "La verificación previa a guardar es objetiva y con límite de ciclos definido.",
+      "evidence": "SKILL.md §5 (10 puntos comprobables: IDs `CP-nnn`, trazabilidad, prioridad por regla fija, conteos, JSON válido, nombres de archivo) y §3 paso 9 «Máximo 2 ciclos de corrección. Si tras el segundo sigue fallando algo, no guardes nada».",
+      "recommendations": [
+        "Conservar el límite de 2 ciclos y la condición de no guardar ante fallo persistente."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "PROGRESSIVE_DISCLOSURE",
+      "message": "Plantilla y esquema se cargan bajo demanda con condición explícita y el cuerpo es compacto.",
+      "evidence": "SKILL.md §3 paso 8: «Usa `assets/plan-template.md` y `assets/plan-schema.json`. Conserva sus secciones y campos»; SKILL.md de 127 líneas (<500).",
+      "recommendations": [
+        "Mantener la referencia condicionada a los assets."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Sincronizar la sección «Estrategia» de la plantilla con el esquema JSON.",
+    "Fijar un enfoque de estrategia por defecto para hacer determinista la redacción del plan.",
+    "Definir el tratamiento de riesgos y ambigüedades abiertos en pendientes (o restringir el patrón a `GAP-xxx`)."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-planificacion-assessment/qa-review.json"
+}

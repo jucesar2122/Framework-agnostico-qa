@@ -1,0 +1,87 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-reporte",
+    "report_timestamp": "2026-12-10T20:38:14Z",
+    "assessment_run_id": "trz-20261210-agnostico",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 88,
+    "execution_score": "NOT ASSESSED",
+    "overall_score": 88,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    {
+      "reviewer": "Intent Reviewer",
+      "severity": "WARNING",
+      "category": "DESCRIPTION_QUALITY",
+      "message": "La description comienza con el verbo truncado 'Consol los resultados de ejecución...' en lugar de 'Consolida', lo que degrada la representación de la finalidad en el frontmatter y puede afectar la calidad del trigger en búsquedas por prefijo o lectura literal.",
+      "evidence": "SKILL.md línea 3: 'description: Consol los resultados de ejecución y el estado de los hallazgos de análisis en un reporte de QA...'."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "INPUT_SPECIFICATION",
+      "message": "El paso 4 del flujo calcula la cobertura comparando los `CP-xxx` del plan con los `ESC-nnn` ejecutados 'mediante el mapeo de implementación', pero esa entrada no está declarada en la tabla de la sección 2 (solo registro de ejecución, informe de análisis, plan de pruebas y directorio de salida). Se declara el comportamiento si falta el mapeo (`No declarado`), pero no de dónde se obtiene cuando sí existe.",
+      "evidence": "SKILL.md sección 3, paso 4: 'Compara los `CP-xxx` del plan con los `ESC-nnn` ejecutados mediante el mapeo de implementación. Si falta el mapeo, cobertura `No declarado`'; sección 2 'Entradas' sin fila para el mapeo de implementación."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "CONSISTENCY",
+      "message": "La instrucción pide citar únicamente IDs `GAP-xxx` o `AMB-xxx` (flujo paso 5 y checklist), mientras que `assets/reporte-schema.json` acepta también `RSK-xxx` (patrón `^(GAP|RSK|AMB)-[0-9]{3}$`). El conjunto de IDs que la instrucción permite producir no coincide con el que el contrato acepta.",
+      "evidence": "SKILL.md sección 3, paso 5 y sección 5 ('Los hallazgos abiertos citan su `GAP-xxx` o `AMB-xxx`'); assets/reporte-schema.json: `\"pattern\": \"^(GAP|RSK|AMB)-[0-9]{3}$\"`."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "DESCRIPTION_QUALITY",
+      "message": "La description contiene el verbo truncado 'Consol los resultados...' (debería ser 'Consolida'), defecto visible en el texto de activación de la skill.",
+      "evidence": "SKILL.md línea 3: 'description: Consol los resultados de ejecución y el estado de los hallazgos de análisis...'."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El contrato `assets/reporte-schema.json` acepta IDs de hallazgo `RSK-xxx` (patrón `^(GAP|RSK|AMB)-[0-9]{3}$`), pero la skill solo define y exige citar `GAP-xxx` y `AMB-xxx`. El schema admite un tipo de hallazgo que el flujo y la checklist nunca producen ni explican, ampliando el contrato más allá de la especificación de la skill.",
+      "evidence": "assets/reporte-schema.json, `hallazgos_abiertos.items.properties.id.pattern`; SKILL.md sección 3, paso 5 y sección 5 ('Los hallazgos abiertos citan su `GAP-xxx` o `AMB-xxx`')."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "No se define qué hacer cuando los conteos por categoría del registro de origen son incoherentes (p. ej. `pass + fail + error + blocked` distinto de `alcance_total`). La checklist exige que cada métrica coincida con los conteos, pero no especifica si se detiene el reporte, se marca `No declarado` o se propagan los valores tal cual, dejando la validación de integridad indeterminada.",
+      "evidence": "SKILL.md sección 3, paso 3 (fórmula usa `alcance_total`) y sección 5 ('Cada métrica coincide con los conteos del registro de ejecución'); ninguna sección trata la inconsistencia entre subtotales y total en el registro de origen."
+    }
+  ],
+  "recommended_actions": [
+    "Corregir el verbo truncado 'Consol' por 'Consolida' en la description del frontmatter.",
+    "Declarar el mapeo de implementación en la tabla de entradas (sección 2) o indicar en el paso 4 dónde se obtiene.",
+    "Alinear los IDs de hallazgos entre la instrucción (`GAP-xxx`/`AMB-xxx`) y el patrón del schema (`GAP|RSK|AMB`): acotar el patrón o documentar `RSK-xxx` en la skill.",
+    "Añadir una regla explícita de validación de integridad del registro de origen cuando los subtotales por categoría no coincidan con `alcance_total`."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-reporte-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

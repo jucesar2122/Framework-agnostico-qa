@@ -1,0 +1,74 @@
+{
+  "trace_id": "trz-20261210-agnostico-v2",
+  "reviewer": "Instruction Reviewer",
+  "assessment_status": "PASS",
+  "score": 78,
+  "risk_level": "MEDIUM",
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "INSTRUCTION_CONFLICT",
+      "message": "La contradicción de la ronda 1 quedó resuelta: 'fecha_decision' admite fecha AAAA-MM-DD o 'No declarado', decisor y fecha_decision son obligatorios para aprobado y rechazado, la checklist exige que un 'No declarado' deje el gate en pendiente y el esquema documenta que completado exige decisor y fecha reales.",
+      "evidence": "assets/diseno-schema.json líneas 47-53 (oneOf patrón de fecha o const 'No declarado'), líneas 56-60 (allOf: required decisor y fecha_decision si estado es aprobado o rechazado) y línea 15 (description de gate_humano: 'cumplido solo si todos los escenarios decididos tienen decisor y fecha reales') frente a SKILL.md línea 59, línea 84 ('si alguno es `No declarado`, el gate humano queda `pendiente`') y líneas 111 y 123.",
+      "recommendations": [
+        "Sin cambios: conservar la regla 'No declarado' → gate pendiente y su reflejo en checklist y gotcha."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CONFLICT",
+      "message": "El paso 7 usa nombres de campo que no existen en el contrato: describe la respuesta como `decision` = aprobado/rechazado y `fecha` = fecha de la respuesta, mientras que el esquema y la checklist usan `estado` y `fecha_decision`. Seguir el paso 7 literalmente produciría un .json con claves que additionalProperties=false rechaza; solo el paso 9 ('Conserva sus secciones y campos') desambigua.",
+      "evidence": "SKILL.md línea 59 ('`decision` = `aprobado` o `rechazado`, `decisor` = nombre informado, `fecha` = fecha de la respuesta') frente a línea 84 (checklist con `decisor` y `fecha_decision`), assets/diseno-schema.json líneas 45 y 47 (campos 'estado' y 'fecha_decision') y línea 6 (additionalProperties=false).",
+      "recommendations": [
+        "Alinear el paso 7 con los nombres reales del contrato: 'estado' = aprobado/rechazado y 'fecha_decision' = fecha de la respuesta."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "La description afirma que la skill 'nunca marca un escenario como aprobado sin la decisión explícita del usuario con nombre y fecha', pero el flujo permite registrar estado `aprobado` con decisor o fecha_decision en `No declarado` (advisando que el gate queda incompleto), por lo que la descripción es más estricta que el comportamiento implementado.",
+      "evidence": "SKILL.md línea 3 ('nunca marca un escenario como aprobado sin la decisión explícita del usuario con nombre y fecha') frente a línea 59 ('Si el usuario no da nombre o fecha, registra `No declarado` en ese campo'), línea 84 (permiso de `No declarado` con gate pendiente) y línea 111 (gotcha 'Gate incompleto').",
+      "recommendations": [
+        "Reformular la description para reflejar el comportamiento real: la skill no cierra el gate humano sin nombre y fecha, pero registra la decisión recibida aunque falte alguno de los dos datos."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "El estado `propuesto` sigue sin asignarse en ningún paso del flujo: los pasos 6-7 describen la presentación de la lista y la espera de decisión, y la sección 2 solo define `pendiente` mientras no llega la respuesta; el gotcha lo etiqueta como 'estado de la skill' sin indicar cuándo se usa.",
+      "evidence": "SKILL.md líneas 57-59 (paso 6 'Detenerse para el Gate humano' y paso 7 con aprobado/rechazado), línea 39 ('el escenario queda en estado `pendiente`') y línea 109 (gotcha 'Propuesta frente a aprobación') frente a assets/diseno-schema.json línea 45 (enum ['propuesto','aprobado','rechazado','pendiente']).",
+      "recommendations": [
+        "Explicitar cuándo un escenario tiene estado 'propuesto' (p. ej. al presentar la lista antes de la primera respuesta) o eliminarlo del enum de salida."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "Los casos bloqueados se siguen listando en dos ubicaciones sin regla de recuento: el paso 3 y la checklist los mandan a 'no elegibles', mientras que la plantilla y el esquema mantienen una sección/arreglo 'bloqueados' propio y el resumen no tiene contador de bloqueados.",
+      "evidence": "SKILL.md línea 49 ('Los `bloqueados` se listan aparte como «no elegibles» con su hallazgo origen') y línea 86 frente a assets/diseno-template.md líneas 34-40 (sección 4 'Casos bloqueados (no entran a la propuesta)'), assets/diseno-schema.json líneas 81-93 (arreglo bloqueados) y líneas 21-32 (resumen sin contador de bloqueados).",
+      "recommendations": [
+        "Definir una única ubicación para los casos bloqueados, indicar si cuentan en 'no_elegibles' y añadir su contador al resumen."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Alinear los nombres de campo del paso 7 (`estado`, `fecha_decision`) con el contrato de salida para evitar un .json rechazado por additionalProperties=false.",
+    "Ajustar la description para que no prometa nombre y fecha en toda aprobación si el flujo permite registrar 'No declarado' con gate pendiente.",
+    "Definir el uso del estado 'propuesto' (transiciones de estado) o retirarlo del enum.",
+    "Unificar el tratamiento de los casos bloqueados (no elegibles vs arreglo bloqueados) y su contabilización en el resumen.",
+    "Conservar la regla de fecha_decision con 'No declarado', el gotcha 'Gate incompleto' y el bucle de corrección acotado."
+  ],
+  "agent_reviewer_name": "instruction-reviewer",
+  "score_breakdown": {
+    "clarity": 77,
+    "completeness": 78,
+    "testability": 79
+  },
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-diseno-assessment/instruction-review.json"
+}

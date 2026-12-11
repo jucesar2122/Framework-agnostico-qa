@@ -1,0 +1,105 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-diseno",
+    "report_timestamp": "2026-12-10T21:16:22Z",
+    "assessment_run_id": "trz-20261210-agnostico-v2",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 81,
+    "execution_score": "NOT ASSESSED",
+    "overall_score": 81,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED WITH IMPROVEMENTS"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    {
+      "reviewer": "Intent Reviewer",
+      "severity": "WARNING",
+      "category": "SCOPE_DEFINITION",
+      "message": "El cuerpo apela a un documento externo no incluido ('la instrucción del ciclo') para justificar el gate humano, por lo que la justificación del alcance no es autocontenida en la skill.",
+      "evidence": "SKILL.md línea 15 ('Es la etapa donde se cumple el human in the loop exigido por la instrucción del ciclo') y línea 31 ('la instrucción exige human in the loop'); el directorio de la skill solo contiene SKILL.md, assets/ y evals/ (sin references/)."
+    },
+    {
+      "reviewer": "Intent Reviewer",
+      "severity": "WARNING",
+      "category": "METADATA_CONSISTENCY",
+      "message": "La description promete 'priorizar la automatización' como disparador, pero la skill no calcula prioridades: solo ordena la propuesta por la prioridad heredada de los casos, lo que puede activar la skill para peticiones de priorización real que quedarían sin cubrir.",
+      "evidence": "SKILL.md línea 3 ('Usar cuando el usuario pida decidir qué se automatiza, definir los escenarios de automatización, priorizar la automatización o pasar el gate humano de diseño') frente a línea 56 (asigna IDs 'en orden de prioridad y después de ID de caso', sin recalcular prioridades)."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CONFLICT",
+      "message": "El paso 7 usa nombres de campo que no existen en el contrato: describe la respuesta como `decision` = aprobado/rechazado y `fecha` = fecha de la respuesta, mientras que el esquema y la checklist usan `estado` y `fecha_decision`. Seguir el paso 7 literalmente produciría un .json con claves que additionalProperties=false rechaza; solo el paso 9 desambigua.",
+      "evidence": "SKILL.md línea 59 ('`decision` = `aprobado` o `rechazado`, `decisor` = nombre informado, `fecha` = fecha de la respuesta') frente a línea 84 (checklist con `decisor` y `fecha_decision`), assets/diseno-schema.json líneas 45 y 47 (campos 'estado' y 'fecha_decision') y línea 6 (additionalProperties=false)."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "La description afirma que la skill 'nunca marca un escenario como aprobado sin la decisión explícita del usuario con nombre y fecha', pero el flujo permite registrar estado `aprobado` con decisor o fecha_decision en `No declarado` (advisando que el gate queda incompleto), por lo que la descripción es más estricta que el comportamiento implementado.",
+      "evidence": "SKILL.md línea 3 frente a línea 59 ('Si el usuario no da nombre o fecha, registra `No declarado` en ese campo'), línea 84 (permiso de `No declarado` con gate pendiente) y línea 111 (gotcha 'Gate incompleto')."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "El estado `propuesto` sigue sin asignarse en ningún paso del flujo: los pasos 6-7 describen la presentación de la lista y la espera de decisión, y la sección 2 solo define `pendiente` mientras no llega la respuesta; el gotcha lo etiqueta como 'estado de la skill' sin indicar cuándo se usa.",
+      "evidence": "SKILL.md líneas 57-59, 39 y 109 frente a assets/diseno-schema.json línea 45 (enum ['propuesto','aprobado','rechazado','pendiente'])."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "Los casos bloqueados se siguen listando en dos ubicaciones sin regla de recuento: el paso 3 y la checklist los mandan a 'no elegibles', mientras que la plantilla y el esquema mantienen una sección/arreglo 'bloqueados' propio y el resumen no tiene contador de bloqueados.",
+      "evidence": "SKILL.md líneas 49 y 86 frente a assets/diseno-template.md líneas 34-40, assets/diseno-schema.json líneas 81-93 y líneas 21-32 (resumen sin contador de bloqueados)."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "La verificación de conteos sigue incompleta: el resumen no incluye contador de bloqueados pese a que la checklist exige que los casos bloqueados aparezcan, por lo que no es reproducible comprobar 'los conteos del resumen coinciden con la lista de escenarios' para esa sección.",
+      "evidence": "assets/diseno-schema.json líneas 21-32 (resumen sin bloqueados) frente a SKILL.md líneas 86 y 87."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Las transiciones de estado de los escenarios no están completamente definidas: `propuesto` no se asigna en ningún paso, y el paso 6 detiene la ejecución antes de decidir, de modo que el agente debe inferir en qué estado quedan los escenarios presentados sin respuesta, sin evidencia observable que lo justifique.",
+      "evidence": "assets/diseno-schema.json línea 45 frente a SKILL.md líneas 39, 57-59 y 109."
+    }
+  ],
+  "recommended_actions": [
+    "Alinear los nombres de campo del paso 7 (`estado`, `fecha_decision`) con el contrato de salida para evitar un .json rechazado por additionalProperties=false.",
+    "Ajustar la description para que no prometa nombre y fecha en toda aprobación si el flujo permite registrar 'No declarado' con gate pendiente.",
+    "Definir el uso del estado 'propuesto' y las transiciones de estado (propuesto → pendiente → aprobado/rechazado), o retirarlo del enum de salida.",
+    "Unificar el tratamiento de los casos bloqueados (no elegibles vs arreglo bloqueados), declarar si cuentan en 'no_elegibles' y añadir su contador al resumen.",
+    "Hacer autocontenida la justificación del gate humano o referenciar el documento externo con su condición de carga.",
+    "Ajustar la description: el disparador de 'priorizar la automatización' debe reflejar que solo se ordena por la prioridad heredada de los casos.",
+    "Opcional: reforzar en el esquema la condición de gate 'completado' frente a decisor/fecha 'No declarado' para automatizar la verificación.",
+    "Mantener la regla de fecha_decision con 'No declarado', el gotcha 'Gate incompleto' y el bucle de corrección acotado."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-diseno-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

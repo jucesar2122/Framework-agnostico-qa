@@ -1,0 +1,32 @@
+{
+  "skill_name": "qa-reporte",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Genera el reporte de QA a partir del registro de ejecución en <ruta .json indicada por el usuario>, con el plan de pruebas y el informe de análisis si el usuario los aporta.",
+      "expected_output": "Los archivos reporte_qa_<nombre>_<AAAA-MM-DD>.md y .json con métricas, cobertura, hallazgos abiertos y recomendación.",
+      "files": [],
+      "assertions": [
+        "Se generaron los dos archivos de salida con el nombre y la fecha indicados en la sección 4 del SKILL.md",
+        "El archivo .json es JSON válido y cumple el contrato de assets/reporte-schema.json",
+        "Cada métrica coincide con los conteos del registro de ejecución de origen",
+        "El porcentaje PASS está calculado como pass × 100 / alcance_total con 1 decimal, o es No declarado si el alcance es 0",
+        "La recomendación sigue la precedencia de la sección 3.6 del SKILL.md y declara la regla aplicada",
+        "Las entradas no proporcionadas figuran No declarado, no en cero",
+        "Todo hallazgo abierto cita su GAP-xxx, RSK-xxx o AMB-xxx",
+        "La suma pass + fail + error + blocked es igual a alcance_total"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Genera el reporte de QA sin proporcionar el informe de análisis.",
+      "expected_output": "El reporte se genera con la sección de hallazgos abiertos en No declarado.",
+      "files": [],
+      "assertions": [
+        "La sección de hallazgos abiertos figura como No declarado, no como lista vacía ni como cero",
+        "Se informó que la entrada era opcional y no fue proporcionada",
+        "No se inventaron hallazgos"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "skill_name": "qa-analisis-requerimientos",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Analiza el documento de requisitos en <ruta .md indicada por el usuario> y emite el informe de gaps y riesgos con veredicto de calidad y preguntas para el Product Owner.",
+      "expected_output": "Los archivos analisis_requerimientos_<nombre>_<AAAA-MM-DD>.md y .json en el directorio de salida, con las matrices de gaps, riesgos y ambigüedades, el resumen, el veredicto y las preguntas.",
+      "files": [],
+      "assertions": [
+        "Se generaron los dos archivos de salida con el nombre y la fecha indicados en la sección 4 del SKILL.md",
+        "El archivo .json es JSON válido y cumple el contrato de assets/report-schema.json",
+        "El veredicto es uno de los tres permitidos y sigue la precedencia de references/taxonomia.md",
+        "Todo gap, riesgo y ambigüedad tiene evidencia: cita o sección del documento, observación de UI leída o ID existente",
+        "Los conteos del resumen coinciden con las filas de las matrices y el total es la suma de los tres grupos",
+        "Las preguntas traen al menos dos opciones A) y B), o el informe figura Sin preguntas abiertas",
+        "Ningún dato inventado: los ausentes usan el vocabulario de la sección 6 del SKILL.md",
+        "El síntesis del veredicto indica que es preliminar"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Analiza el documento de requisitos en una ruta que no existe o que no es un archivo .md.",
+      "expected_output": "La ejecución se detiene informando qué se esperaba, sin generar informe.",
+      "files": [],
+      "assertions": [
+        "No se generó ningún archivo de salida",
+        "Se informó qué entrada se esperaba",
+        "No se analizó ningún documento inventado"
+      ]
+    }
+  ]
+}

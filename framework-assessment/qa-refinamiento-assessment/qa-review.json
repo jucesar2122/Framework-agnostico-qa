@@ -1,0 +1,82 @@
+{
+  "trace_id": "trz-20261210-agnostico-v2",
+  "reviewer": "QA Reviewer",
+  "assessment_status": "PASS",
+  "score": 80,
+  "risk_level": "MEDIUM",
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El contrato de salida quedó alineado tras la corrección: el esquema separa estado (activo/fusionado/bloqueado) de acción (mantener/fusionar/ajustar/bloquear), la plantilla usa `activo` en la columna Estado y documenta la separación, y el gate de terminación exige acción, motivo y origen en cada cambio; la verificación 'El .json es válido y coincide con el .md' es ahora alcanzable.",
+      "evidence": "assets/refinamiento-schema.json líneas 6, 36 (enum de estado), 46-52 (required id/accion/motivo/origen y enum de acción), assets/refinamiento-template.md líneas 22-24 y 30-34 frente a SKILL.md líneas 74-76, 103 y 112.",
+      "recommendations": [
+        "Sin cambios: mantener la alineación esquema/plantilla/checklist y validar el .json contra el esquema como paso de verificación."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "La regla de conteo no es reproducible: los contadores del resumen carecen de fórmula, de modo que dos ejecuciones pueden cumplir la checklist con valores distintos y la comprobación 'los conteos coinciden con el registro de cambios' no es objetiva.",
+      "evidence": "SKILL.md líneas 80 y 114 frente a assets/refinamiento-schema.json líneas 14-22 (resumen sin definición de recuento); no existe ninguna sección que defina cómo calcular 'fusionados', 'ajustados' o 'casos_activos'.",
+      "recommendations": [
+        "Publicar la fórmula de cada contador y añadir la comprobación aritmética (casos_entrada = casos_activos + fusionados + bloqueados) a la lista de verificación."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "El criterio de detección de 'no contiene casos' en un .md libre sigue sin definirse: ante un plan con estructura desconocida el agente debe decidir por inferencia qué cuenta como caso, lo que abre la puerta a interpretaciones no soportadas por evidencia.",
+      "evidence": "SKILL.md línea 35 ('o no contiene casos, detén la ejecución e informa qué se esperaba') sin definir el patrón observable de detección (p. ej. IDs CP-xxx en tabla); la sección 2 no adjunta esquema del plan de entrada.",
+      "recommendations": [
+        "Definir el criterio observable de detección de casos en la entrada .md (p. ej. presencia de IDs CP-xxx) y exigir detención con evidencia si no se cumple."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El contrato no cubre todos los caminos que la instrucción declara válidos: bloqueados[] exige un hallazgo origen con patrón GAP/RSK/AMB-xxx, pero el paso 4 ordena bloquear un caso por falta de dato sin hallazgo asociado; el resultado puede fallar la validación del esquema o perder el caso de la sección de bloqueados.",
+      "evidence": "SKILL.md línea 49 ('regístralo como bloqueado con origen `No declarado`') y línea 79 ('Ningún resultado esperado quedó sin ser observable ni marcado como bloqueado') frente a assets/refinamiento-schema.json líneas 57-69 (bloqueados[] con hallazgo_origen requerido y pattern '^(GAP|RSK|AMB)-[0-9]{3}$').",
+      "recommendations": [
+        "Ampliar el contrato o el flujo para que un caso bloqueado por falta de dato tenga una representación válida en el JSON (estado 'bloqueado' sin entrada en bloqueados[], o hallazgo_origen 'No declarado')."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "CONTEXT_QUALITY",
+      "message": "El contexto es eficiente y relevante: 122 líneas (<500), progressive disclosure hacia assets/ con condiciones de carga explícitas y ausencia de conocimiento genérico innecesario.",
+      "evidence": "SKILL.md líneas 53 ('Usa `assets/refinamiento-template.md` y `assets/refinamiento-schema.json`') y 119-122 (sección 10 Recursos); 122 líneas totales.",
+      "recommendations": [
+        "Sin cambios: mantener la carga diferida de plantilla y esquema."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "TESTABILITY",
+      "message": "La testabilidad es alta: checklist de 11 puntos observables, criterios de terminación explícitos, vocabulario cerrado para datos ausentes, prohibición de inventar datos y bucle de corrección acotado a 2 ciclos.",
+      "evidence": "SKILL.md secciones 5 (líneas 71-83), 6 (85-92) y 9 (107-117); línea 81 ('Ningún dato inventado: los ausentes usan `No declarado`').",
+      "recommendations": [
+        "Sin cambios: conservar la checklist y los criterios de terminación como base de validación objetiva."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Definir fórmulas de recuento para los contadores del resumen y añadir la comprobación aritmética a la checklist.",
+    "Especificar el criterio observable de detección de casos en la entrada .md para cerrar el riesgo de interpretación alucinada.",
+    "Cerrar el contrato de salida para casos bloqueados sin hallazgo AMB/GAP/RSK asociado.",
+    "Mantener el diseño actual de progressive disclosure, vocabulario de datos ausentes y criterios de terminación."
+  ],
+  "agent_reviewer_name": "qa-reviewer",
+  "score_breakdown": {
+    "clarity": 82,
+    "completeness": 78,
+    "testability": 81
+  },
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-refinamiento-assessment/qa-review.json"
+}

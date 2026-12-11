@@ -1,0 +1,73 @@
+{
+  "trace_id": "trz-20261210-agnostico-v2",
+  "reviewer": "Instruction Reviewer",
+  "assessment_status": "PASS",
+  "score": 82,
+  "risk_level": "MEDIUM",
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "INSTRUCTION_CONFLICT",
+      "message": "La contradicción de vocabulario de la ronda 1 quedó resuelta: el estado del caso (activo/fusionado/bloqueado) y la acción del cambio (mantener/fusionar/ajustar/bloquear) son campos distintos y aparecen así en la checklist, la plantilla, el esquema y el gotcha; la verificación previa al guardado ya no resulta insatisfacible.",
+      "evidence": "SKILL.md línea 74 (estado `activo`, `fusionado` o `bloqueado`), línea 75 (acción `mantener`, `fusionar`, `ajustar`, `bloquear`), línea 76 ('Estado y acción no se intercambian'), línea 103 (gotcha 'Estado frente a acción') y línea 112 (gate exige estado del caso y acción, motivo y origen del cambio) frente a assets/refinamiento-template.md líneas 22-24 (ejemplo `activo` y nota de separación) y assets/refinamiento-schema.json líneas 36 y 50 (enum de estado y enum de acción).",
+      "recommendations": [
+        "Sin cambios: conservar la separación estado/acción en checklist, plantilla, esquema y gotcha."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "La semántica de los contadores del resumen sigue sin definirse: no se indica si 'fusionados' cuenta los casos absorbidos o el caso superviviente, ni la relación entre casos_entrada, casos_activos, fusionados, ajustados y bloqueados, por lo que la verificación de conteos no es reproducible.",
+      "evidence": "SKILL.md línea 80 ('Los conteos del resumen coinciden con el registro de cambios.') frente a assets/refinamiento-schema.json líneas 14-22 (campos casos_entrada, casos_activos, fusionados, ajustados, bloqueados, sin_cambios sin fórmula asociada) y línea 46 (acción `fusionar` con ids_afectados).",
+      "recommendations": [
+        "Definir explícitamente la fórmula de cada contador del resumen (p. ej. casos_activos = casos_entrada - fusionados - bloqueados) y añadir la comprobación aritmética a la checklist."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "MISSING_OPERATIONAL_GUIDANCE",
+      "message": "No se declara la convención de IDs de entrada (CP-xxx) ni el comportamiento cuando los IDs del plan no la cumplen, pese a que el esquema de salida exige '^CP-[0-9]{3}$' y el flujo prohíbe reasignar IDs.",
+      "evidence": "SKILL.md línea 35 (entrada: plan '.md o .json con los casos' y detención solo si 'no contiene casos'), línea 44 ('Carga todos los casos con su ID...') y línea 50 ('no se reasignan IDs') frente a assets/refinamiento-schema.json línea 32 ('id': { 'pattern': '^CP-[0-9]{3}$' }).",
+      "recommendations": [
+        "Declarar la convención de IDs de entrada CP-xxx en la sección 2 y definir el comportamiento ante IDs que no la cumplan (detenerse e informar, nunca renombrar)."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "Queda ambiguo cómo registrar un caso bloqueado por falta de dato: el paso 4 ordena 'regístralo como bloqueado con origen No declarado', pero la sección 4 de la plantilla y el arreglo bloqueados del esquema exigen un hallazgo origen con patrón GAP/RSK/AMB-xxx, que en ese escenario no existe; no se define si el caso entra en bloqueados[] o solo toma estado bloqueado en casos[].",
+      "evidence": "SKILL.md línea 49 ('deja el caso como está y regístralo como bloqueado con origen `No declarado`') frente a assets/refinamiento-template.md línea 36 ('Casos bloqueados (dependen de un hallazgo abierto)') y assets/refinamiento-schema.json líneas 61-65 ('hallazgo_origen' con pattern '^(GAP|RSK|AMB)-[0-9]{3}$'); el vocabulario de la sección 6 no contempla ese hallazgo.",
+      "recommendations": [
+        "Definir una única regla: los casos bloqueados por falta de dato toman estado 'bloqueado' y solo entran en bloqueados[] cuando existe un hallazgo AMB/GAP/RSK-xxx, o permitir 'No declarado' en hallazgo_origen con esa condición."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "DETERMINISM",
+      "message": "El flujo es determinista en lo esencial: regla fija de duplicados, orden total por prioridad y ID, acciones cerradas, bucle de corrección acotado a 2 ciclos, vocabulario de datos ausentes y gate de terminación que exige acción, motivo y origen en cada cambio.",
+      "evidence": "SKILL.md líneas 45-52 (regla de duplicados, ajuste, orden y registro), línea 54 ('Máximo 2 ciclos de corrección'), líneas 85-92 (vocabulario) y línea 112 (gate de terminación).",
+      "recommendations": [
+        "Sin cambios: conservar las reglas fijas, el vocabulario cerrado y el bucle de corrección acotado."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Definir la fórmula de los contadores del resumen para que la verificación de conteos sea objetiva y reproducible.",
+    "Declarar la convención de IDs de entrada CP-xxx y el comportamiento ante IDs que no la cumplan.",
+    "Unificar el registro de los casos bloqueados por falta de dato entre el paso 4, la sección 4 de la plantilla y el arreglo bloqueados del esquema.",
+    "Conservar la separación estado/acción, la checklist de 11 puntos y el bucle de corrección acotado."
+  ],
+  "agent_reviewer_name": "instruction-reviewer",
+  "score_breakdown": {
+    "clarity": 82,
+    "completeness": 81,
+    "testability": 84
+  },
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-refinamiento-assessment/instruction-review.json"
+}

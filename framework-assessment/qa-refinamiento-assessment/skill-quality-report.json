@@ -1,0 +1,96 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-refinamiento",
+    "report_timestamp": "2026-12-10T21:16:22Z",
+    "assessment_run_id": "trz-20261210-agnostico-v2",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 83,
+    "execution_score": "NOT ASSESSED",
+    "overall_score": 83,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED WITH IMPROVEMENTS"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    {
+      "reviewer": "Intent Reviewer",
+      "severity": "WARNING",
+      "category": "OBJECTIVE_CLARITY",
+      "message": "El objetivo de reordenación depende de una regla externa no incluida en la skill ('la regla de prioridad de Planificación'), por lo que la intención no es autocontenida, aunque la sección 3 sí define el orden operativo.",
+      "evidence": "SKILL.md línea 20 ('Reordenar por la regla de prioridad de Planificación.') frente a línea 50 ('Ordena los casos por prioridad (Alta, Media, Baja) y, dentro de cada nivel, por ID.'); el directorio de la skill solo contiene SKILL.md, assets/ y evals/ (sin references/)."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "La semántica de los contadores del resumen sigue sin definirse: no se indica si 'fusionados' cuenta los casos absorbidos o el caso superviviente, ni la relación entre casos_entrada, casos_activos, fusionados, ajustados y bloqueados, por lo que la verificación de conteos no es reproducible.",
+      "evidence": "SKILL.md línea 80 ('Los conteos del resumen coinciden con el registro de cambios.') frente a assets/refinamiento-schema.json líneas 14-22 (campos del resumen sin fórmula asociada) y línea 46 (acción `fusionar` con ids_afectados)."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "MISSING_OPERATIONAL_GUIDANCE",
+      "message": "No se declara la convención de IDs de entrada (CP-xxx) ni el comportamiento cuando los IDs del plan no la cumplen, pese a que el esquema de salida exige '^CP-[0-9]{3}$' y el flujo prohíbe reasignar IDs.",
+      "evidence": "SKILL.md líneas 35, 44 y 50 frente a assets/refinamiento-schema.json línea 32 ('id': { 'pattern': '^CP-[0-9]{3}$' })."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "Queda ambiguo cómo registrar un caso bloqueado por falta de dato: el paso 4 ordena 'regístralo como bloqueado con origen No declarado', pero la sección 4 de la plantilla y el arreglo bloqueados del esquema exigen un hallazgo origen con patrón GAP/RSK/AMB-xxx, que en ese escenario no existe.",
+      "evidence": "SKILL.md línea 49 frente a assets/refinamiento-template.md línea 36 ('Casos bloqueados (dependen de un hallazgo abierto)') y assets/refinamiento-schema.json líneas 61-65 ('hallazgo_origen' con pattern '^(GAP|RSK|AMB)-[0-9]{3}$')."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "La regla de conteo no es reproducible: los contadores del resumen carecen de fórmula, de modo que dos ejecuciones pueden cumplir la checklist con valores distintos y la comprobación 'los conteos coinciden con el registro de cambios' no es objetiva.",
+      "evidence": "SKILL.md líneas 80 y 114 frente a assets/refinamiento-schema.json líneas 14-22 (resumen sin definición de recuento)."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "El criterio de detección de 'no contiene casos' en un .md libre sigue sin definirse: ante un plan con estructura desconocida el agente debe decidir por inferencia qué cuenta como caso, lo que abre la puerta a interpretaciones no soportadas por evidencia.",
+      "evidence": "SKILL.md línea 35 ('o no contiene casos, detén la ejecución e informa qué se esperaba') sin definir el patrón observable de detección (p. ej. IDs CP-xxx en tabla)."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El contrato no cubre todos los caminos que la instrucción declara válidos: bloqueados[] exige un hallazgo origen con patrón GAP/RSK/AMB-xxx, pero el paso 4 ordena bloquear un caso por falta de dato sin hallazgo asociado; el resultado puede fallar la validación del esquema o perder el caso de la sección de bloqueados.",
+      "evidence": "SKILL.md líneas 49 y 79 frente a assets/refinamiento-schema.json líneas 57-69 (bloqueados[] con hallazgo_origen requerido)."
+    }
+  ],
+  "recommended_actions": [
+    "Definir la fórmula de cada contador del resumen y añadir la comprobación aritmética a la checklist para que la verificación de conteos sea objetiva y reproducible.",
+    "Declarar la convención de IDs de entrada CP-xxx y el comportamiento ante IDs que no la cumplan (detenerse e informar, nunca renombrar).",
+    "Unificar el registro de los casos bloqueados por falta de dato entre el paso 4, la sección 4 de la plantilla y el arreglo bloqueados del esquema (estado 'bloqueado' sin hallazgo, o 'No declarado' admitido en hallazgo_origen).",
+    "Definir el criterio observable de detección de casos en la entrada .md para cerrar el riesgo de interpretación alucinada.",
+    "Declarar en la skill la regla de prioridad de Planificación (o referenciarla con un archivo references/ y su condición de carga) para eliminar la dependencia de conocimiento externo.",
+    "Mantener la separación estado/acción, la checklist de 11 puntos, el vocabulario de datos ausentes y el bucle de corrección acotado."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-refinamiento-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

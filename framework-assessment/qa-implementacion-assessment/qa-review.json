@@ -1,0 +1,90 @@
+{
+  "trace_id": "trz-20261210-agnostico-v2",
+  "reviewer": "QA Reviewer",
+  "assessment_status": "PASS",
+  "score": 86,
+  "risk_level": "LOW",
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La trazabilidad multi-origen quedó cerrada: el mapeo usa el array `casos_origen` (minItems 1, patrón CP-xxx) igual que el contrato de Diseño, de modo que un escenario con varios CP-xxx conserva todos sus orígenes en la salida de implementación.",
+      "evidence": "assets/implementacion-schema.json líneas 28 y 32 ('casos_origen': array con items '^CP-[0-9]{3}$' y descripción 'Todos los CP-xxx de origen del escenario.') frente a assets/diseno-schema.json línea 42 ('casos_origen': array minItems 1) y SKILL.md líneas 56, 80 ('referencia al `ESC-nnn` y a sus `CP-xxx` de origen').",
+      "recommendations": [
+        "Sin cambios: conservar `casos_origen` como array en el mapeo para mantener la trazabilidad entre etapas."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La ubicación del motivo de 'no implementado' quedó verificable por contrato: la condición allOf exige el campo `motivo` en la propia fila del mapeo cuando estado = 'no implementado', y la plantilla y la checklist reflejan la misma regla.",
+      "evidence": "assets/implementacion-schema.json líneas 37 y 39-44 ('if estado = no implementado then required motivo') frente a SKILL.md líneas 56, 81 y 116 y assets/implementacion-template.md línea 19 (columna 'Motivo (si no implementado)').",
+      "recommendations": [
+        "Sin cambios: mantener la condición allOf del mapeo."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La sección de convenciones ya tiene instrucción de población y punto de checklist, pero el esquema mantiene `convenciones` fuera de los campos obligatorios: un .json sin esa sección pasaría la validación del esquema aunque la checklist la exija.",
+      "evidence": "SKILL.md líneas 48 y 82 (registro obligatorio con evidencia o 'No disponible') frente a assets/implementacion-schema.json línea 5 (required sin 'convenciones') y líneas 72-83 (arreglo opcional).",
+      "recommendations": [
+        "Añadir `convenciones` a los required de la raíz del esquema para que el contrato automatice lo que la checklist ya exige."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El campo `motivo` del mapeo admite cualquier string, incluido 'No declarado', por lo que la checklist 'tiene motivo de no implementado' puede cumplirse formalmente sin aportar una causa real; la misma tolerancia existe en `no_implementados`.",
+      "evidence": "assets/implementacion-schema.json línea 37 ('motivo': string con descripción 'Obligatorio si estado = 'no implementado'; 'No declarado' si no se informó') y línea 55 ('motivo': 'Motivo o 'No declarado'') frente a SKILL.md líneas 81 y 96.",
+      "recommendations": [
+        "Recomendar el motivo explícito y reservar 'No declarado' solo para el caso en el que el usuario no lo informe tras preguntar una vez."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Mecanismos de prevención de alucinación sólidos: prohibición de inferir la herramienta, datos siempre sintéticos, sustitución de secretos por '[dato omitido]' con registro como hallazgo, vocabulario 'No declarado'/'No disponible' y prohibición de simular pruebas pasadas.",
+      "evidence": "SKILL.md línea 36 ('No la infieras de los archivos del proyecto'), líneas 39 y 55 (datos sintéticos; secretos → '[dato omitido]'), línea 109 ('no se simula como prueba pasada') y sección 6 (líneas 90-97).",
+      "recommendations": [
+        "Sin cambios: conservar las reglas anti-alucinación y el vocabulario de datos ausentes."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "CONTEXT_QUALITY",
+      "message": "El contexto es eficiente: 126 líneas (<500), progressive disclosure hacia plantilla y esquema con rutas relativas explícitas y sin conocimiento genérico innecesario.",
+      "evidence": "SKILL.md líneas 57 ('Usa `assets/implementacion-template.md` y `assets/implementacion-schema.json`') y 123-126 (sección 10 Recursos); 126 líneas totales.",
+      "recommendations": [
+        "Sin cambios: mantener la carga diferida de assets."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "TESTABILITY",
+      "message": "La testabilidad es alta: checklist de 12 puntos observables, contrato JSON estricto (required + additionalProperties=false + allOf condicional), identificadores estables verificables y definición de terminación objetiva; la ejecución de pruebas queda correctamente fuera del alcance de esta etapa.",
+      "evidence": "SKILL.md secciones 5 (líneas 75-88) y 9 (111-121); assets/implementacion-schema.json líneas 5-6 y 96 (additionalProperties=false).",
+      "recommendations": [
+        "Conservar la checklist y el contrato estricto como base de validación objetiva."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Añadir `convenciones` a los campos obligatorios del esquema para automatizar la exigencia de la checklist.",
+    "Reservar 'No declarado' como motivo de no implementación solo tras preguntar una vez, y preferir un motivo explícito.",
+    "Mantener el diseño actual de reglas anti-alucinación, contrato estricto y criterios de terminación."
+  ],
+  "agent_reviewer_name": "qa-reviewer",
+  "score_breakdown": {
+    "clarity": 87,
+    "completeness": 84,
+    "testability": 87
+  },
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-implementacion-assessment/qa-review.json"
+}

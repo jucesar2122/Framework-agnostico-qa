@@ -1,0 +1,64 @@
+{
+  "trace_id": "trz-20261210-agnostico-v2",
+  "reviewer": "Instruction Reviewer",
+  "assessment_status": "PASS",
+  "score": 89,
+  "risk_level": "LOW",
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "INSTRUCTION_DETERMINISM",
+      "message": "Corregido desde la ronda anterior: la regla de inestabilidad queda precisa en tres condiciones acumulativas (serie de 3 o más ejecuciones, presencia de PASS y FAIL, periodo desde la última modificación declarada) con veredicto 'No verificado: historial insuficiente' por debajo de 3 y ítem 'correccion' para el FAIL consistente; dos ejecuciones ante el mismo historial llegan ahora al mismo veredicto.",
+      "evidence": "SKILL.md sección 3 paso 4 (líneas 48-54), sección 5 (línea 88), sección 6 (línea 102) y sección 8 (líneas 113, 115)."
+    },
+    {
+      "severity": "INFO",
+      "category": "MISSING_OPERATIONAL_GUIDANCE",
+      "message": "Corregido desde la ronda anterior: 'Prioridad de los escenarios (del plan o del diseño)' está declarada como entrada opcional en la sección 2, con su valor por defecto ('Media' con nota 'No declarado: prioridad de origen'), de modo que la regla de priorización del paso 7 es ejecutable con las entradas documentadas.",
+      "evidence": "SKILL.md sección 2 (línea 37) y sección 3 paso 7 (línea 64); assets/mantenimiento-schema.json items.properties.nota_prioridad (línea 37)."
+    },
+    {
+      "severity": "INFO",
+      "category": "INSTRUCTION_COMPLETENESS",
+      "message": "Corregido desde la ronda anterior: el tipo 'correccion' tiene ahora regla generadora explícita (solo FAIL, ningún PASS, en una serie de 3 o más ejecuciones), de modo que todo estado que admite el contrato es producible por el flujo y verificable por un revisor.",
+      "evidence": "SKILL.md sección 3 paso 4 (línea 53); assets/mantenimiento-schema.json items.properties.tipo enum (línea 35); assets/mantenimiento-template.md línea 23."
+    },
+    {
+      "severity": "INFO",
+      "category": "INSTRUCTION_DETERMINISM",
+      "message": "Mejora de explicitud: la condición 'sin cambio declarado' y el arranque del periodo dependen del hash o identificador de versión que el paso 2 lee solo 'si existe'; cuando el historial no lo incluye, el periodo es implícitamente el historial completo. Sería más robusto declararlo literalmente en el paso 4.",
+      "evidence": "SKILL.md sección 3 paso 2 (línea 46) y paso 4 (líneas 48-51)."
+    },
+    {
+      "severity": "INFO",
+      "category": "UNDEFINED_CONVENTION",
+      "message": "La cadena de trazabilidad 'ESC-nnn → CP-xxx → requisito' del paso 5 usa el identificador CP-xxx sin definirlo en la skill (qué es un CP y dónde se obtiene el vínculo con el requisito); se infiere pero no se declara.",
+      "evidence": "SKILL.md, sección 3 paso 5 (línea 55); assets/mantenimiento-template.md, columna 'ESC / CP' (línea 22)."
+    },
+    {
+      "severity": "INFO",
+      "category": "INSTRUCTION_ORGANIZATION",
+      "message": "Buena estructura ejecutiva: flujo numerado de 11 pasos, dos reglas fijas (umbral de inestabilidad y prioridad), vocabulario de datos ausentes y checklist de nueve ítems previa al guardado con máximo de 2 ciclos de corrección.",
+      "evidence": "SKILL.md, secciones 3 (líneas 43-68), 5 (líneas 84-94) y 6 (líneas 96-103)."
+    },
+    {
+      "severity": "INFO",
+      "category": "DESCRIPTION_ALIGNMENT",
+      "message": "La descripción es consistente con el cuerpo: disparadores ('mantener', 'estabilizar', 'actualizar', 'limpiar la suite', 'flaky', 'cambios de la retrospectiva'), entradas requeridas y límites (no ejecuta la suite, no borra pruebas, solo propone) coinciden con las secciones 1, 2 y 7.",
+      "evidence": "SKILL.md, descripción (línea 3) frente a secciones 1 (líneas 23-26), 2 (líneas 32-41) y 7 (líneas 105-109)."
+    }
+  ],
+  "recommendations": [
+    "Declarar literalmente en el paso 4 que, sin hash o identificador de versión en el historial, el periodo es el historial completo y no hay cambio declarado, para cerrar el único camino implícito que queda en la regla fija.",
+    "Definir CP-xxx en la sección 2 (convención de identificadores de caso de prueba) para que la trazabilidad ESC → CP → requisito sea autoexplicativa.",
+    "Mantener la regla de inestabilidad de tres condiciones acumulativas y la regla fija de prioridad: son las que hacen que dos revisores coincidan en el veredicto.",
+    "Mantener el flujo numerado y la checklist de verificación previa al guardado."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-mantenimiento-assessment/instruction-review.json"
+}

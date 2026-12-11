@@ -1,0 +1,80 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-retro",
+    "report_timestamp": "2026-12-10T21:11:48Z",
+    "assessment_run_id": "trz-20261210-agnostico-v2",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 88,
+    "execution_score": "NOT ASSESSED",
+    "overall_score": 88,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "INSTRUCTION_DETERMINISM",
+      "message": "La condición de parada «o no contiene métricas, detén la ejecución» no define qué métricas son obligatorias ni un umbral mínimo: dos ejecuciones ante el mismo reporte pueden decidir de forma distinta si continúan o se detienen, y de ella depende además que 'hallazgos_abiertos' sea siempre derivable.",
+      "evidence": "SKILL.md, sección '2. Entradas', línea 34; sección 3 paso 2 (línea 45)."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "INSTRUCTION_COMPLETENESS",
+      "message": "La fecha de las acciones se recibe como dato del usuario sin formato impuesto en las instrucciones, mientras que el contrato la describe como 'No declarado' o patrón AAAA-MM-DD; no se indica cómo normalizar la fecha informada.",
+      "evidence": "SKILL.md, sección 3 paso 7 (línea 50); assets/retro-schema.json, acciones.items.properties.fecha (línea 78)."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "Resuelto el caso del registro de ejecución opcional, pero resumen.hallazgos_abiertos sigue siendo entero >= 0 sin alternativa: si el reporte de QA no declara ese conteo, la skill solo puede cumplir el contrato inventando el número o detenerse por una validación de entrada que no define las métricas obligatorias.",
+      "evidence": "assets/retro-schema.json línea 20; SKILL.md sección 2 línea 34, sección 3 paso 2 (línea 45) y sección 6 (línea 85)."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "WARNING",
+      "category": "OUTPUT_DETERMINISM",
+      "message": "La regla 'máximo 2 ciclos de corrección y luego no guardar nada' no indica qué hacer con los archivos ya escritos si el primer ciclo guardó parcialmente: la sección 4 prohíbe borrar, pero el paso 10 exige no guardar nada.",
+      "evidence": "SKILL.md sección 3 paso 10 (línea 53) y sección 4 (línea 68)."
+    }
+  ],
+  "recommended_actions": [
+    "Definir el conjunto mínimo de métricas que el reporte de QA debe contener para superar la validación de entrada (por ejemplo % PASS, recomendación y hallazgos abiertos) y detallar el comportamiento cuando falte alguna. (Instruction Reviewer, WARNING)",
+    "Restringir en el paso 7 el formato de la fecha informada a AAAA-MM-DD o 'No declarado', para que el contrato JSON y la descripción del campo sean siempre satisfacibles. (Instruction Reviewer, WARNING)",
+    "Definir en la skill el comportamiento cuando el reporte de QA no declara hallazgos abiertos (o exigirlo en la validación de entrada con métricas mínimas explícitas), de modo que el contrato sea siempre satisfacible sin inventar datos. (QA Reviewer, WARNING)",
+    "Aclarar en la sección 3 el procedimiento de rollback o de no escritura parcial cuando fallan los 2 ciclos de corrección, sin entrar en conflicto con la prohibición de borrar de la sección 4. (QA Reviewer, WARNING)",
+    "Añadir el campo opcional 'license' al frontmatter para completar la metadata de la skill. (Intent Reviewer, INFO)",
+    "Mantener la descripción actual: declara qué hace, cuándo usarla, qué necesita y qué no hace, dentro del límite de 1024 caracteres. (Intent Reviewer, INFO)",
+    "Mantener la sección 9 como criterios de éxito: sus condiciones son objetivas y comprobables por un revisor externo. (Intent Reviewer, INFO)",
+    "Mantener el paso 3 tal como quedó: la regla explícita de 'No declarado' sin estimar ni poner cero resuelve la ambigüedad de la ronda anterior. (Instruction Reviewer, INFO)",
+    "Mantener el flujo numerado y la checklist de verificación: son la base del determinismo de la skill. (Instruction Reviewer, INFO)",
+    "Añadir en assets/retro-template.md la alternativa 'No declarado' en la fila 'Escenarios con más de un intento', igual que en la fila '% PASS'. (QA Reviewer, INFO)",
+    "Añadir una validación automática (script o reglas explícitas) que compruebe el .json contra assets/retro-schema.json y los conteos contra las listas, en lugar de depender solo del recorrido manual del checklist. (QA Reviewer, INFO)"
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-retro-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

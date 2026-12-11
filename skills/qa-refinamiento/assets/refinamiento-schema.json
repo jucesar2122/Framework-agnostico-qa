@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Refinamiento de casos de prueba",
+  "type": "object",
+  "required": ["etapa", "origen", "fecha", "resumen", "casos", "cambios", "bloqueados", "datos_ausentes"],
+  "additionalProperties": false,
+  "properties": {
+    "etapa": { "const": "refinamiento" },
+    "origen": { "type": "string", "minLength": 1, "description": "Ruta del plan de pruebas de origen." },
+    "fecha": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "referencia_analisis": { "type": "string", "description": "Ruta del informe de análisis o 'No disponible'." },
+    "resumen": {
+      "type": "object",
+      "required": ["casos_entrada", "casos_activos", "fusionados", "ajustados", "bloqueados", "sin_cambios"],
+      "additionalProperties": false,
+      "properties": {
+        "casos_entrada": { "type": "integer", "minimum": 0 },
+        "casos_activos": { "type": "integer", "minimum": 0 },
+        "fusionados": { "type": "integer", "minimum": 0 },
+        "ajustados": { "type": "integer", "minimum": 0 },
+        "bloqueados": { "type": "integer", "minimum": 0 },
+        "sin_cambios": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "casos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "origen", "prioridad", "estado", "resultado_esperado"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^CP-[0-9]{3}$" },
+          "origen": { "type": "string", "minLength": 1 },
+          "flujo": { "type": "string", "description": "Flujo declarado o 'No declarado'." },
+          "prioridad": { "enum": ["Alta", "Media", "Baja"] },
+          "estado": { "enum": ["activo", "fusionado", "bloqueado"] },
+          "resultado_esperado": { "type": "string", "minLength": 1 },
+          "nota": { "type": "string" }
+        }
+      }
+    },
+    "cambios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "accion", "motivo", "origen"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^CP-[0-9]{3}$" },
+          "accion": { "enum": ["mantener", "fusionar", "ajustar", "bloquear"] },
+          "motivo": { "type": "string", "minLength": 1 },
+          "origen": { "type": "string", "minLength": 1 },
+          "ids_afectados": { "type": "array", "items": { "type": "string", "pattern": "^CP-[0-9]{3}$" } }
+        }
+      }
+    },
+    "bloqueados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "hallazgo_origen", "que_falta"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^CP-[0-9]{3}$" },
+          "hallazgo_origen": { "type": "string", "pattern": "^(GAP|RSK|AMB)-[0-9]{3}$" },
+          "que_falta": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "datos_ausentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dato", "valor"],
+        "additionalProperties": false,
+        "properties": {
+          "dato": { "type": "string" },
+          "valor": { "const": "No declarado" }
+        }
+      }
+    }
+  }
+}

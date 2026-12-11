@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Resumen del análisis de requerimientos",
+  "type": "object",
+  "required": ["etapa", "documento", "fecha", "fuente_ui", "contexto", "resumen", "gaps", "riesgos", "ambiguedades", "preguntas", "veredicto", "sintesis_veredicto", "datos_ausentes"],
+  "additionalProperties": false,
+  "properties": {
+    "etapa": { "const": "analisis" },
+    "documento": { "type": "string", "minLength": 1, "description": "Ruta absoluta del documento analizado." },
+    "fecha": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "fuente_ui": { "type": "string", "description": "Fuente de UI leída o 'No disponible'." },
+    "contexto": { "type": "string", "description": "Ruta de context.md leído o 'No declarado'." },
+    "resumen": {
+      "type": "object",
+      "required": ["gaps_total", "gaps_alta", "gaps_media", "riesgos_total", "riesgos_criticos", "ambiguedades_total", "total_hallazgos", "veredicto"],
+      "additionalProperties": false,
+      "properties": {
+        "gaps_total": { "type": "integer", "minimum": 0 },
+        "gaps_alta": { "type": "integer", "minimum": 0 },
+        "gaps_media": { "type": "integer", "minimum": 0 },
+        "riesgos_total": { "type": "integer", "minimum": 0 },
+        "riesgos_criticos": { "type": "integer", "minimum": 0 },
+        "ambiguedades_total": { "type": "integer", "minimum": 0 },
+        "total_hallazgos": { "type": "integer", "minimum": 0, "description": "gaps_total + riesgos_total + ambiguedades_total." },
+        "veredicto": { "$ref": "#/definitions/veredicto" }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "seccion", "descripcion", "severidad", "estado", "evidencia"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^GAP-[0-9]{3}$" },
+          "seccion": { "type": "string", "minLength": 1 },
+          "descripcion": { "type": "string", "minLength": 1 },
+          "severidad": { "enum": ["Alta", "Media"] },
+          "estado": { "enum": ["confirmado", "pendiente de verificación"] },
+          "evidencia": { "type": "string", "minLength": 1, "description": "Cita textual, sección o referencia a un ID existente." },
+          "ui_observada": { "type": "string", "description": "Lo leído en la UI o 'No verificado: sin fuente de UI' / 'No verificado: requiere interacción'." },
+          "accion": { "type": "string" }
+        }
+      }
+    },
+    "riesgos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "descripcion", "probabilidad", "impacto", "nivel", "evidencia"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^RSK-[0-9]{3}$" },
+          "descripcion": { "type": "string", "minLength": 1 },
+          "probabilidad": { "enum": ["Alta", "Media", "Baja"] },
+          "impacto": { "enum": ["Alto", "Medio", "Bajo"] },
+          "nivel": { "enum": ["Crítico", "Alto", "Medio", "Bajo"] },
+          "evidencia": { "type": "string", "minLength": 1, "description": "ID de gap o ambigüedad, o cita del documento." }
+        }
+      }
+    },
+    "ambiguedades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "secciones", "texto", "impacto", "evidencia"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^AMB-[0-9]{3}$" },
+          "secciones": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "texto": { "type": "string", "minLength": 1 },
+          "impacto": { "enum": ["Alto", "Medio", "Bajo"] },
+          "evidencia": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "preguntas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "hallazgo_origen", "pregunta", "opciones"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^PRG-[0-9]{3}$" },
+          "hallazgo_origen": { "type": "string", "pattern": "^(GAP|RSK|AMB)-[0-9]{3}$" },
+          "pregunta": { "type": "string", "minLength": 1 },
+          "opciones": { "type": "array", "minItems": 2, "items": { "type": "string" }, "description": "Al menos dos: A) y B)." }
+        }
+      }
+    },
+    "veredicto": { "$ref": "#/definitions/veredicto" },
+    "sintesis_veredicto": { "type": "string", "minLength": 1, "description": "Debe indicar que el veredicto es preliminar." },
+    "datos_ausentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dato", "valor"],
+        "additionalProperties": false,
+        "properties": {
+          "dato": { "type": "string" },
+          "valor": { "const": "No declarado" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "veredicto": {
+      "enum": ["Bloqueado por Gaps Críticos", "Requiere Aclaración del Negocio", "Listo para Desarrollo"]
+    }
+  }
+}

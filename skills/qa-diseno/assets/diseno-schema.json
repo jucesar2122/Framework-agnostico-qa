@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Escenarios a automatizar (Diseño con Gate humano)",
+  "type": "object",
+  "required": ["etapa", "origen", "fecha", "gate_humano", "resumen", "escenarios", "no_elegibles", "bloqueados", "datos_ausentes"],
+  "additionalProperties": false,
+  "properties": {
+    "etapa": { "const": "diseno" },
+    "origen": { "type": "string", "minLength": 1, "description": "Ruta de los casos refinados." },
+    "fecha": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "gate_humano": {
+      "type": "object",
+      "required": ["estado"],
+      "additionalProperties": false,
+      "description": "cumplido solo si todos los escenarios decididos tienen decisor y fecha reales (nunca 'No declarado').",
+      "properties": {
+        "estado": { "enum": ["completado", "pendiente"] },
+        "decisiones_registradas": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "resumen": {
+      "type": "object",
+      "required": ["casos_evaluados", "propuestos", "aprobados", "rechazados", "pendientes", "no_elegibles"],
+      "additionalProperties": false,
+      "properties": {
+        "casos_evaluados": { "type": "integer", "minimum": 0 },
+        "propuestos": { "type": "integer", "minimum": 0 },
+        "aprobados": { "type": "integer", "minimum": 0 },
+        "rechazados": { "type": "integer", "minimum": 0 },
+        "pendientes": { "type": "integer", "minimum": 0 },
+        "no_elegibles": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "escenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "casos_origen", "prioridad", "criterio", "estado"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^ESC-[0-9]{3}$" },
+          "casos_origen": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^CP-[0-9]{3}$" } },
+          "prioridad": { "enum": ["Alta", "Media", "Baja"] },
+          "criterio": { "type": "string", "minLength": 1, "description": "Criterio fijo cumplido (sección 3.4)." },
+          "estado": { "enum": ["propuesto", "aprobado", "rechazado", "pendiente"] },
+          "decisor": { "type": "string", "minLength": 1, "description": "Nombre del decisor informado por el usuario o 'No declarado'. Obligatorio si estado = aprobado o rechazado." },
+          "fecha_decision": {
+            "description": "Fecha AAAA-MM-DD de la decisión o 'No declarado' si el usuario no la informó. Obligatorio si estado = aprobado o rechazado.",
+            "oneOf": [
+              { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+              { "const": "No declarado" }
+            ]
+          },
+          "motivo_rechazo": { "type": "string", "description": "Obligatorio si estado = rechazado; 'No declarado' si no se informó." }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "estado": { "enum": ["aprobado", "rechazado"] } }, "required": ["estado"] },
+            "then": { "required": ["decisor", "fecha_decision"] }
+          },
+          {
+            "if": { "properties": { "estado": { "const": "rechazado" } }, "required": ["estado"] },
+            "then": { "required": ["motivo_rechazo"] }
+          }
+        ]
+      }
+    },
+    "no_elegibles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["caso", "criterio_incumplido"],
+        "additionalProperties": false,
+        "properties": {
+          "caso": { "type": "string", "pattern": "^CP-[0-9]{3}$" },
+          "criterio_incumplido": { "type": "string", "minLength": 1 },
+          "hallazgo_origen": { "type": "string" }
+        }
+      }
+    },
+    "bloqueados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["caso", "hallazgo_origen", "que_falta"],
+        "additionalProperties": false,
+        "properties": {
+          "caso": { "type": "string", "pattern": "^CP-[0-9]{3}$" },
+          "hallazgo_origen": { "type": "string", "pattern": "^(GAP|RSK|AMB)-[0-9]{3}$" },
+          "que_falta": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "datos_ausentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dato", "valor"],
+        "additionalProperties": false,
+        "properties": {
+          "dato": { "type": "string" },
+          "valor": { "const": "No declarado" }
+        }
+      }
+    }
+  }
+}

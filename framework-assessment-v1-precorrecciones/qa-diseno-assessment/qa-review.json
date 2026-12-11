@@ -1,0 +1,77 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "QA Reviewer",
+  "assessment_status": "PARTIAL",
+  "score": 75,
+  "risk_level": "HIGH",
+  "findings": [
+    {
+      "severity": "ERROR",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El contrato de salida no admite el caso que la instrucción declara válido: 'fecha_decision' exige AAAA-MM-DD con additionalProperties=false, pero la skill ordena registrar 'No declarado' cuando falta la fecha, por lo que el JSON no puede validarse ni guardarse en ese escenario.",
+      "evidence": "assets/diseno-schema.json líneas 47 y 50-59 (patrón de fecha y condición required decisor+fecha_decision si estado='aprobado', additionalProperties=false) frente a SKILL.md línea 59 ('registra `No declarado` en ese campo') y línea 62 (máximo 2 ciclos y 'no guardes nada').",
+      "recommendations": [
+        "Alinear contrato e instrucción: o el esquema admite 'No declarado' en fecha_decision con una condición de gate incompleto, o el flujo difiere el estado a 'pendiente' hasta recibir la fecha."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "La verificación de conteos no es completa: el resumen exige 'no_elegibles' pero no incluye contador de bloqueados, pese a que la checklist exige que los casos bloqueados aparezcan y que los conteos coincidan con las listas.",
+      "evidence": "assets/diseno-schema.json líneas 23-32 (resumen: casos_evaluados, propuestos, aprobados, rechazados, pendientes, no_elegibles; sin bloqueados) frente a SKILL.md línea 86 ('Los casos bloqueados aparecen como no elegibles...') y línea 87 ('Los conteos del resumen coinciden con la lista de escenarios').",
+      "recommendations": [
+        "Añadir un contador de bloqueados al resumen o declarar explícitamente que los bloqueados se contabilizan dentro de no_elegibles."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La regla de gate 'cumplido solo si todos los escenarios decididos tienen decisor y fecha' existe únicamente como texto descriptivo del esquema; la validación condicional solo comprueba presencia de campos, no que decisor/fecha sean distintos de 'No declarado', por lo que el estado 'completado' no es verificable de forma determinista por una herramienta.",
+      "evidence": "assets/diseno-schema.json líneas 14-18 (description 'cumplido solo si...' y enum completado/pendiente sin condición asociada) y líneas 50-59 (allOf solo exige required) frente a SKILL.md líneas 111, 123 ('Gate incompleto... aunque todos los escenarios estén decididos').",
+      "recommendations": [
+        "Reforzar la validación del gate con una condición comprobable (p. ej. que decisor no sea 'No declarado') o documentar que la comprobación es responsabilidad de la checklist."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Los estados 'propuesto' y 'pendiente' no tienen regla de transición definida en el flujo, lo que deja al agente decidir por inferencia el estado de un escenario no decidido, sin evidencia observable que lo justifique.",
+      "evidence": "assets/diseno-schema.json línea 45 (enum con 'propuesto' y 'pendiente') frente a SKILL.md líneas 39 ('el escenario queda en estado `pendiente`') y 57-59 (paso 6 espera decisión, paso 7 registra aprobado/rechazado); 'propuesto' no aparece en el cuerpo del SKILL.md.",
+      "recommendations": [
+        "Documentar las transiciones de estado (propuesto → pendiente → aprobado/rechazado) o eliminar los estados no utilizados del contrato."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "CONTEXT_QUALITY",
+      "message": "El contexto es eficiente: 128 líneas (<500), progressive disclosure a plantilla y esquema con ruta relativa explícita, y ausencia de conocimiento genérico innecesario.",
+      "evidence": "SKILL.md líneas 127-128 ('assets/diseno-template.md', 'assets/diseno-schema.json'); 128 líneas totales.",
+      "recommendations": [
+        "Sin cambios: mantener la carga diferida de assets."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "TESTABILITY",
+      "message": "La testabilidad es alta: checklist de 10 puntos observables, condiciones if/then en el esquema para aprobados y rechazados, vocabulario cerrado para datos ausentes y criterios de terminación explícitos.",
+      "evidence": "SKILL.md secciones 5, 6 y 9 (líneas 79-123); assets/diseno-schema.json líneas 50-59 (allOf condicional).",
+      "recommendations": [
+        "Sin cambios: conservar las condiciones condicionales del esquema y la checklist."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Alinear el contrato de fecha de decisión con la instrucción de 'No declarado' para desbloquear el guardado del JSON.",
+    "Completar el resumen con el contador de bloqueados (o declarar su inclusión en no_elegibles) para que la verificación de conteos sea reproducible.",
+    "Hacer verificable la regla de cumplimiento del gate humano mediante una condición comprobable.",
+    "Definir las transiciones de estado de los escenarios o retirar 'propuesto' del enum.",
+    "Mantener el diseño actual de criterios fijos, condiciones condicionales del esquema y checklist de verificación."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-diseno-assessment/qa-review.json"
+}

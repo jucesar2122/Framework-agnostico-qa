@@ -1,0 +1,31 @@
+{
+  "skill_name": "qa-mantenimiento",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Revisa el historial de ejecuciones en <carpeta indicada por el usuario> y la suite en <ruta declarada> y emite la propuesta de mantenimiento.",
+      "expected_output": "Los archivos mantenimiento_<nombre>_<AAAA-MM-DD>.md y .json con los ítems de mantenimiento, su evidencia y la acción propuesta.",
+      "files": [],
+      "assertions": [
+        "Se generaron los dos archivos de salida con el nombre y la fecha indicados en la sección 4 del SKILL.md",
+        "El archivo .json es JSON válido y cumple el contrato de assets/mantenimiento-schema.json",
+        "Todo ítem tiene ID MNT-nnn, tipo, prioridad, evidencia y acción propuesta",
+        "Todo ítem flaky cita las 3 o más ejecuciones contradictorias que lo justifican",
+        "Todo ítem obsoleto lista la cobertura que se pierde",
+        "Ninguna prueba fue borrada ni modificada: solo se propone",
+        "Los conteos del resumen coinciden con la lista de ítems"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Detecta pruebas inestables con menos de 3 ejecuciones en el historial.",
+      "expected_output": "El escenario se registra como No verificado: historial insuficiente, nunca como flaky.",
+      "files": [],
+      "assertions": [
+        "Ningún escenario con menos de 3 ejecuciones figura como flaky",
+        "Se usó la etiqueta No verificado: historial insuficiente",
+        "No se modificó la suite"
+      ]
+    }
+  ]
+}

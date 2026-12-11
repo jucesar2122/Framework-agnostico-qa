@@ -1,0 +1,32 @@
+{
+  "skill_name": "qa-implementacion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Implementa la automatización de los escenarios aprobados en <archivo de escenarios .json indicado por el usuario>, usando la herramienta <herramienta declarada> en la ruta de suite <ruta absoluta declarada>.",
+      "expected_output": "El código de las pruebas en la ruta de la suite y los archivos implementacion_<nombre>_<AAAA-MM-DD>.md y .json con el mapeo escenario-prueba.",
+      "files": [],
+      "assertions": [
+        "Se generaron los dos archivos de registro con el nombre y la fecha indicados en la sección 4 del SKILL.md",
+        "El archivo .json es JSON válido y cumple el contrato de assets/implementacion-schema.json",
+        "Todo escenario aprobado tiene entrada en el mapeo, con archivo e identificador",
+        "Todo escenario no implementado tiene motivo declarado",
+        "La herramienta registrada es la recibida como entrada, no otra",
+        "No quedan credenciales, tokens ni datos personales reales en la salida: se sustituyeron por [dato omitido]",
+        "Los datos de prueba son sintéticos",
+        "Los conteos del resumen coinciden con el mapeo"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Implementa la automatización sin declarar la herramienta de automatización ni la ruta de la suite.",
+      "expected_output": "La ejecución se detiene solicitando las entradas obligatorias.",
+      "files": [],
+      "assertions": [
+        "No se escribió código ni registro de implementación",
+        "Se pidieron la herramienta y la ruta de suite",
+        "No se eligió ninguna herramienta por cuenta propia"
+      ]
+    }
+  ]
+}

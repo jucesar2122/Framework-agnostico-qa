@@ -1,0 +1,74 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "Instruction Reviewer",
+  "assessment_status": "PARTIAL",
+  "score": 86,
+  "risk_level": "MEDIUM",
+  "score_breakdown": {
+    "clarity": 88,
+    "completeness": 83,
+    "testability": 87
+  },
+  "findings": [
+    {
+      "severity": "WARNING",
+      "category": "INPUT_SPECIFICATION",
+      "message": "El paso 4 del flujo calcula la cobertura comparando los `CP-xxx` del plan con los `ESC-nnn` ejecutados 'mediante el mapeo de implementación', pero esa entrada no está declarada en la tabla de la sección 2 (solo registro de ejecución, informe de análisis, plan de pruebas y directorio de salida). Se declara el comportamiento si falta el mapeo (`No declarado`), pero no de dónde se obtiene cuando sí existe.",
+      "evidence": "SKILL.md sección 3, paso 4: 'Compara los `CP-xxx` del plan con los `ESC-nnn` ejecutados mediante el mapeo de implementación. Si falta el mapeo, cobertura `No declarado`'; sección 2 'Entradas' sin fila para el mapeo de implementación.",
+      "recommendations": [
+        "Declarar el mapeo de implementación en la tabla de entradas de la sección 2 (indicando si viaja dentro del plan de pruebas o como artefacto aparte) o precisar en el paso 4 dónde se encuentra."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "CONSISTENCY",
+      "message": "La instrucción pide citar únicamente IDs `GAP-xxx` o `AMB-xxx` (flujo paso 5 y checklist), mientras que `assets/reporte-schema.json` acepta también `RSK-xxx` (patrón `^(GAP|RSK|AMB)-[0-9]{3}$`). El conjunto de IDs que la instrucción permite producir no coincide con el que el contrato acepta.",
+      "evidence": "SKILL.md sección 3, paso 5 y sección 5 ('Los hallazgos abiertos citan su `GAP-xxx` o `AMB-xxx`'); assets/reporte-schema.json: `\"pattern\": \"^(GAP|RSK|AMB)-[0-9]{3}$\"`.",
+      "recommendations": [
+        "Alinear instrucción y contrato: o el flujo y la checklist aceptan `RSK-xxx`, o el patrón del schema se restringe a `GAP|AMB`."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "DESCRIPTION_QUALITY",
+      "message": "La description contiene el verbo truncado 'Consol los resultados...' (debería ser 'Consolida'), defecto visible en el texto de activación de la skill.",
+      "evidence": "SKILL.md línea 3: 'description: Consol los resultados de ejecución y el estado de los hallazgos de análisis...'.",
+      "recommendations": [
+        "Corregir 'Consol' por 'Consolida' en la description del frontmatter."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "DETERMINISM",
+      "message": "Las reglas de cálculo son deterministas y completas: fórmula de porcentaje con redondeo a 1 decimal y caso de denominador cero (`No declarado`), precedencia de recomendación de 4 reglas con parada en la primera que cumple, y vocabulario cerrado para datos ausentes.",
+      "evidence": "SKILL.md sección 3, pasos 3 y 6; sección 6 'Vocabulario para datos ausentes'; sección 8 gotchas ('Porcentaje sin denominador').",
+      "recommendations": []
+    },
+    {
+      "severity": "INFO",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "Flujo imperativo numerado con lógica lineal (validar → leer → calcular → redactar → verificar → guardar), bucle de corrección acotado a 2 ciclos y checklist de 9 puntos comprobables antes de guardar; sin contradicciones internas detectadas entre secciones.",
+      "evidence": "SKILL.md secciones 3.1-3.9, 5 y 9.",
+      "recommendations": []
+    },
+    {
+      "severity": "INFO",
+      "category": "DESCRIPTION_QUALITY",
+      "message": "La description cumple las prácticas de trigger: phrasing imperativo ('Usar cuando el usuario pida...'), disparadores concretos (reporte de QA, resumen de ejecución, estado del ciclo, reporte para partes interesadas), entradas requeridas y límites explícitos ('No ejecuta pruebas ni corrige resultados').",
+      "evidence": "SKILL.md línea 3 (601 caracteres, dentro del límite de 1024).",
+      "recommendations": []
+    }
+  ],
+  "recommendations": [
+    "Declarar el mapeo de implementación en la tabla de entradas (sección 2) o indicar en el paso 4 dónde se obtiene.",
+    "Alinear los IDs de hallazgos entre la instrucción (`GAP-xxx`/`AMB-xxx`) y el patrón del schema (`GAP|RSK|AMB`).",
+    "Corregir el verbo truncado 'Consol' por 'Consolida' en la description del frontmatter."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-reporte-assessment/instruction-review.json"
+}

@@ -1,0 +1,58 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "Instruction Reviewer",
+  "assessment_status": "PASS",
+  "score": 82,
+  "risk_level": "MEDIUM",
+  "findings": [
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "Ambigüedad en la ubicación del motivo de no implementación: el paso 6 dice que cada escenario 'queda con ... estado (`implementado` o `no implementado` con motivo)', pero el arreglo de mapeo no admite un campo motivo (additionalProperties=false) y el motivo vive en el arreglo separado no_implementados.",
+      "evidence": "SKILL.md línea 56 ('estado (`implementado` o `no implementado` con motivo)') frente a assets/implementacion-schema.json líneas 26-38 (mapeo con additionalProperties=false y enum ['implementado','no implementado'], sin motivo) y líneas 40-51 (arreglo no_implementados con motivo).",
+      "recommendations": [
+        "Reformular el paso 6 para indicar que el motivo se registra en la sección 'no_implementados' del JSON y en la sección 3 de la plantilla."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "MISSING_OPERATIONAL_GUIDANCE",
+      "message": "La plantilla incluye la sección 'Convenciones observadas en la suite' (y el esquema el arreglo opcional convenciones), pero ningún paso del flujo ni punto de la checklist indica cuándo ni cómo poblarla, a pesar de que el paso 3 inventaría las convenciones.",
+      "evidence": "assets/implementacion-template.md líneas 41-47 (sección 5 Convenciones) y assets/implementacion-schema.json líneas 65-76 (convenciones opcional) frente a SKILL.md líneas 48 (paso 3 'Inventariar la suite') y 75-86 (checklist sin mención a convenciones).",
+      "recommendations": [
+        "Añadir un paso y un punto de checklist que especifiquen el registro de convenciones observadas con su evidencia (archivo o 'No disponible')."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "El paso 4 asume un único caso de origen CP-xxx por escenario, mientras que la etapa de Diseño permite que un escenario cite varios CP-xxx; ante un escenario multi-origen la instrucción no indica cómo combinar precondiciones, pasos y resultados esperados.",
+      "evidence": "SKILL.md línea 51 ('precondiciones y pasos del caso de origen `CP-xxx`' en singular) frente a assets/diseno-schema.json línea 42 (casos_origen: array minItems 1 de CP-xxx) y línea 56 de qa-diseno ('Cada escenario cita los IDs `CP-xxx` de origen').",
+      "recommendations": [
+        "Definir el comportamiento ante escenarios con múltiples casos de origen (p. ej. fusionar precondiciones o usar el primer CP como primario y listar el resto)."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "DETERMINISM",
+      "message": "El flujo es determinista en lo esencial: una prueba por escenario con identificador único estable, descarte explícito de estados no aprobados, prohibición de inferir la herramienta, bucle de corrección acotado a 2 ciclos y vocabulario cerrado para datos ausentes.",
+      "evidence": "SKILL.md líneas 46-47 ('No la infieras de los archivos del proyecto'), 49-54 (una prueba por ESC-nnn, identificador estable e independencia), 58 ('Máximo 2 ciclos de corrección') y sección 6 (vocabulario).",
+      "recommendations": [
+        "Sin cambios: conservar las reglas fijas de identificación y validación de entradas."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Aclarar que el motivo de no implementación se registra en 'no_implementados' y no dentro del mapeo.",
+    "Añadir instrucción y punto de checklist para poblar la sección de convenciones observadas.",
+    "Definir el comportamiento ante escenarios con múltiples casos de origen CP-xxx.",
+    "Conservar la estructura actual de flujo numerado, restricciones, gotchas y bucle de corrección acotado."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-implementacion-assessment/instruction-review.json"
+}

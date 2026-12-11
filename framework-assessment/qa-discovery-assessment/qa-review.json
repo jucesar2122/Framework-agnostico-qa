@@ -1,0 +1,75 @@
+{
+  "trace_id": "trz-20261210-agnostico-v2",
+  "reviewer": "QA Reviewer",
+  "skill": "qa-discovery",
+  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-discovery/SKILL.md",
+  "assessment_status": "PASS",
+  "score": 85,
+  "risk_level": "MEDIUM",
+  "agent_reviewer_name": {
+    "score_breakdown": {
+      "context_quality": 86,
+      "output_contract": 82,
+      "testability": 87
+    }
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La exigencia de «tamaño en líneas leídas» ya tiene contraparte en el contrato: campo obligatorio en el esquema y columna en la plantilla; la instrucción es cumplible sin romper el contrato.",
+      "evidence": "SKILL.md §3 paso 3 y §5 frente a `assets/descubrimiento-template.md` §2 (columna «Líneas leídas») y `assets/descubrimiento-schema.json` `inventario.items.required: [ruta, titulo, lineas_leidas, estado]` con `lineas_leidas` de tipo entero o `No declarado` y `additionalProperties: false`.",
+      "recommendations": [
+        "Mantener la paridad instrucción/plantilla/esquema del campo `lineas_leidas` si cambia la métrica."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "DETERMINISM",
+      "message": "El campo obligatorio `resumen.total_elementos` y el `<suma>` de la plantilla no definen qué conteos se suman ni cómo se reconcilian con las secciones separadas.",
+      "evidence": "`descubrimiento-schema.json` exige `total_elementos` sin fórmula; `descubrimiento-template.md` §1 muestra «Total de elementos | `<suma>`»; los conteos de inventario, candidatos, artefactos y huecos viven en tablas distintas (§2-§5) y pueden solaparse (un documento funcional también es inventario).",
+      "recommendations": [
+        "Definir la fórmula exacta de `total_elementos` (qué métricas se suman y si los solapamientos entre inventario/candidatos/artefactos cuentan una o varias veces)."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El vocabulario de datos ausentes define `No declarado`, valor ausente del enum `huecos.estado`; la sección «Datos ausentes» absorbe el caso, pero no se documenta el mapeo entre ambos.",
+      "evidence": "SKILL.md §6 tabla: «Un dato no figura en el directorio | `No declarado`» y §5 «Los estados usan solo `Disponible`, `Faltante`, `No disponible` o `No verificado`»; `descubrimiento-schema.json` `huecos.items.properties.estado.enum: [Faltante, No disponible, No verificado]` y `datos_ausentes.items.valor.const: \"No declarado\"`; plantilla §7 «Datos ausentes».",
+      "recommendations": [
+        "Documentar explícitamente en la §6 qué valor va a `huecos` (`Faltante`) y cuál a `datos_ausentes` (`No declarado`)."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Mecanismos de prevención de alucinación bien definidos y observables.",
+      "evidence": "SKILL.md §3 paso 3 «Solo registra lo leído»; §6 vocabulario de estados para datos ausentes; §5 «Ningún archivo fue inventado: solo aparecen los efectivamente leídos»; §2 y §5 exigen sustituir credenciales por `[dato omitido]`.",
+      "recommendations": [
+        "Mantener la separación explícita entre leído/existente/no verificado como evidencia observable."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "PROGRESSIVE_DISCLOSURE",
+      "message": "La referencia a plantilla y esquema tiene condición de carga explícita y el cuerpo principal es compacto.",
+      "evidence": "SKILL.md §3 paso 6: «Usa `assets/descubrimiento-template.md` para el `.md` y `assets/descubrimiento-schema.json` como contrato del `.json`»; SKILL.md tiene 120 líneas (<500).",
+      "recommendations": [
+        "Conservar la carga bajo demanda de `assets/` en futuras versiones."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Definir la fórmula de `resumen.total_elementos` para que la verificación de conteos sea reproducible.",
+    "Documentar el mapeo del vocabulario de datos ausentes (`No declarado` → `datos_ausentes`, `Faltante` → `huecos`).",
+    "Mantener la paridad del campo `lineas_leidas` entre instrucción, plantilla y esquema."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-discovery-assessment/qa-review.json"
+}

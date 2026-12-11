@@ -1,0 +1,58 @@
+{
+  "trace_id": "trz-20261210-agnostico-v2",
+  "reviewer": "Instruction Reviewer",
+  "assessment_status": "PARTIAL",
+  "score": 86,
+  "risk_level": "MEDIUM",
+  "findings": [
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_DETERMINISM",
+      "message": "La condición de parada «o no contiene métricas, detén la ejecución» no define qué métricas son obligatorias ni un umbral mínimo: dos ejecuciones ante el mismo reporte pueden decidir de forma distinta si continúan o se detienen, y de ella depende además que 'hallazgos_abiertos' sea siempre derivable.",
+      "evidence": "SKILL.md, sección '2. Entradas', fila 'Reporte de QA .md o .json' (línea 34): 'o no contiene métricas, detén la ejecución'; sección 3 paso 2 (línea 45)."
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_COMPLETENESS",
+      "message": "La fecha de las acciones se recibe como dato del usuario sin formato impuesto en las instrucciones: el paso 7 solo dice que si no se informa queda 'No declarado', pero no indica cómo normalizar una fecha informada en otro formato, mientras que el contrato la describe como 'No declarado' o patrón AAAA-MM-DD.",
+      "evidence": "SKILL.md, sección 3 paso 7 (línea 50); assets/retro-schema.json, acciones.items.properties.fecha (línea 78, 'Fecha informada por el usuario, No declarado o patrón AAAA-MM-DD')."
+    },
+    {
+      "severity": "INFO",
+      "category": "MISSING_OPERATIONAL_GUIDANCE",
+      "message": "Corregido desde la ronda anterior: el paso 3 declara explícitamente que, sin registro de ejecución, 'escenarios_reintentados' es 'No declarado' y que no se estima ni se pone en cero, lo que elimina el camino de ejecución sin guía determinista y alinea el flujo con el contrato y el vocabulario de datos ausentes.",
+      "evidence": "SKILL.md, sección 3 paso 3 (línea 46); assets/retro-schema.json, resumen.escenarios_reintentados oneOf entero >= 0 | 'No declarado' (líneas 21-27); sección 6 (línea 85)."
+    },
+    {
+      "severity": "INFO",
+      "category": "INSTRUCTION_ORGANIZATION",
+      "message": "Buena estructura ejecutiva: flujo numerado de 11 pasos con orden lógico (validar, leer, producir, verificar, guardar), vocabulario de datos ausentes y checklist previa al guardado con máximo explícito de 2 ciclos de corrección.",
+      "evidence": "SKILL.md, secciones 3 (líneas 42-54), 5 (líneas 70-79) y 6 (líneas 81-88)."
+    },
+    {
+      "severity": "INFO",
+      "category": "DESCRIPTION_ALIGNMENT",
+      "message": "La descripción es consistente con el cuerpo instruccional: disparadores ('retrospectiva', 'retro', 'lección aprendida', 'cierre del ciclo de QA'), entradas requeridas y límites (no modifica el reporte, no asigna responsables) coinciden con las secciones 1, 2 y 7.",
+      "evidence": "SKILL.md, descripción (línea 3) frente a secciones 1 (líneas 23-26), 2 (líneas 32-40) y 7 (línea 94)."
+    },
+    {
+      "severity": "INFO",
+      "category": "TRIGGER_DESCRIPTION",
+      "message": "La descripción sigue las prácticas de activación: usa imperativo ('Usar cuando el usuario pida...'), lista los términos de disparo, declara requisitos previos y delimita lo que no hace.",
+      "evidence": "SKILL.md, descripción (línea 3); reference/skill_description.md, sección 'Writing effective descriptions'."
+    }
+  ],
+  "recommendations": [
+    "Definir el conjunto mínimo de métricas que el reporte de QA debe contener para superar la validación de entrada (por ejemplo % PASS, recomendación y hallazgos abiertos) y detallar el comportamiento cuando falte alguna.",
+    "Restringir en el paso 7 el formato de la fecha informada a AAAA-MM-DD o 'No declarado', para que el contrato JSON y la descripción del campo sean siempre satisfacibles.",
+    "Mantener el paso 3 tal como quedó: la regla explícita de 'No declarado' sin estimar ni poner cero resuelve la ambigüedad de la ronda anterior.",
+    "Mantener el flujo numerado y la checklist de verificación: son la base del determinismo de la skill."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-retro-assessment/instruction-review.json"
+}

@@ -1,0 +1,59 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "Instruction Reviewer",
+  "assessment_status": "PARTIAL",
+  "score": 74,
+  "risk_level": "HIGH",
+  "findings": [
+    {
+      "severity": "ERROR",
+      "category": "INSTRUCTION_CONFLICT",
+      "message": "Contradicción interna en el vocabulario de estados: la lista de verificación exige que cada caso salga con estado 'mantener', 'fusionar', 'ajustar' o 'bloquear', mientras que la plantilla y el contrato JSON definen el campo estado con valores distintos. Un agente no puede satisfacer ambas instrucciones y producir un .json válido a la vez.",
+      "evidence": "SKILL.md línea 74 ('Todo caso de entrada aparece en la salida con estado `mantener`, `fusionar`, `ajustar` o `bloquear`.') frente a assets/refinamiento-schema.json línea 30 ('estado': { 'enum': ['activo', 'fusionado', 'bloqueado'] }) y assets/refinamiento-template.md línea 22 (columna Estado con ejemplo `mantener`).",
+      "recommendations": [
+        "Unificar el vocabulario: usar en la sección 5 el estado del esquema (activo/fusionado/bloqueado) y reservar mantener/fusionar/ajustar/bloquear para la columna 'Acción' del registro de cambios.",
+        "Corregir el ejemplo de la plantilla para que la columna Estado muestre un valor del enum del esquema."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "La semántica de los contadores del resumen no está definida: no se explica si 'fusionados' cuenta los casos absorbidos o el caso superviviente, ni cómo se relaciona 'casos_activos' con 'casos_entrada', lo que debilita la verificación 'los conteos del resumen coinciden con el registro de cambios'.",
+      "evidence": "SKILL.md línea 79 ('Los conteos del resumen coinciden con el registro de cambios.') frente a assets/refinamiento-schema.json líneas 14-22 (campos casos_entrada, casos_activos, fusionados, ajustados, bloqueados, sin_cambios sin definición de recuento).",
+      "recommendations": [
+        "Definir explícitamente la fórmula de cada contador del resumen (por ejemplo: casos_activos = casos_entrada - fusionados)."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "MISSING_OPERATIONAL_GUIDANCE",
+      "message": "No se especifica el formato esperado del plan de entrada ni el comportamiento si los IDs de los casos no siguen la convención CP-xxx, pese a que el esquema de salida exige '^CP-[0-9]{3}$' y prohíbe reasignar IDs.",
+      "evidence": "SKILL.md línea 35 (entrada: 'Plan de pruebas .md o .json con los casos' y detención solo si 'no contiene casos'), línea 50 ('Conserva la numeración original: no se reasignan IDs') y assets/refinamiento-schema.json línea 32 ('id': { 'pattern': '^CP-[0-9]{3}$' }).",
+      "recommendations": [
+        "Declarar la convención de IDs de entrada (CP-xxx) y definir el comportamiento cuando los IDs no la cumplen (detenerse e informar, en lugar de renombrar)."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "DETERMINISM",
+      "message": "El flujo es mayormente determinista: regla fija de duplicados, regla de ordenación explícita, acciones cerradas, bucle de corrección con máximo 2 ciclos y vocabulario de datos ausentes.",
+      "evidence": "SKILL.md líneas 45-50 (regla de duplicados y orden), línea 52 (acciones `mantener`, `fusionar`, `ajustar`, `bloquear`), línea 54 ('Máximo 2 ciclos de corrección') y sección 6 (tabla de datos ausentes).",
+      "recommendations": [
+        "Sin cambios: mantener las reglas fijas y el bucle de corrección acotado."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Resolver la contradicción de vocabulario entre la sección 5, la plantilla y el esquema JSON antes de ejecutar la skill, porque rompe el bucle de verificación previo al guardado.",
+    "Definir la fórmula de los contadores del resumen para que la verificación de conteos sea objetiva.",
+    "Declarar la convención de IDs de entrada CP-xxx y el comportamiento ante IDs que no la cumplan.",
+    "Conservar la estructura actual de flujo numerado, restricciones, gotchas y bucle de corrección acotado."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-refinamiento-assessment/instruction-review.json"
+}

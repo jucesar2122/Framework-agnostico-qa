@@ -1,0 +1,68 @@
+{
+  "trace_id": "trz-20261210-agnostico-v2",
+  "reviewer": "Instruction Reviewer",
+  "assessment_status": "PASS",
+  "score": 93,
+  "risk_level": "LOW",
+  "score_breakdown": {
+    "clarity": 94,
+    "completeness": 92,
+    "testability": 93
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "INPUT_SPECIFICATION",
+      "message": "Corrección de la ronda 1 verificada: la entrada «Mapeo de implementación `.json`» está ahora declarada en la tabla de la sección 2 como opcional, con su comportamiento cuando no existe (la cobertura pasa a `No declarado`), y es coherente con el paso 4 («Si falta el mapeo, cobertura `No declarado`»). Un ejecutor sabe ahora de dónde se obtiene y qué hacer si falta.",
+      "evidence": "SKILL.md sección 2, fila «Mapeo de implementación `.json` | No | Si se aporta, permite calcular la cobertura caso → escenario. Si no, o si el archivo no existe, la cobertura es `No declarado`»; sección 3, paso 4.",
+      "recommendations": []
+    },
+    {
+      "severity": "INFO",
+      "category": "CONSISTENCY",
+      "message": "Corrección de la ronda 1 verificada: los IDs de hallazgos abiertos son ahora `GAP-xxx`, `RSK-xxx` o `AMB-xxx` de forma consistente en la instrucción (paso 5), en la checklist (sección 5) y en `evals/evals.json`, coincidiendo exactamente con el patrón `^(GAP|RSK|AMB)-[0-9]{3}$` de `assets/reporte-schema.json`. El conjunto que la instrucción permite producir es el mismo que el contrato acepta.",
+      "evidence": "SKILL.md sección 3, paso 5 («con su ID (`GAP-xxx`, `RSK-xxx` o `AMB-xxx`)»), sección 5 («Los hallazgos abiertos citan su `GAP-xxx`, `RSK-xxx` o `AMB-xxx`»); evals/evals.json aserción «Todo hallazgo abierto cita su GAP-xxx, RSK-xxx o AMB-xxx»; assets/reporte-schema.json `hallazgos_abiertos.items.properties.id.pattern`.",
+      "recommendations": []
+    },
+    {
+      "severity": "INFO",
+      "category": "DETERMINISM",
+      "message": "Reglas de cálculo deterministas y completas, incluida la corrección de integridad de esta ronda: fórmula de porcentaje con redondeo a 1 decimal y caso de denominador cero (`No declarado`), regla explícita `pass + fail + error + blocked = alcance_total` con detención e informe si no coincide, precedencia de recomendación de 4 reglas con parada en la primera que cumple, y vocabulario cerrado para datos ausentes. La regla de integridad aparece en el flujo, en la checklist y en las evaluaciones.",
+      "evidence": "SKILL.md sección 3, paso 3 («**Integridad:** `pass + fail + error + blocked` debe ser igual a `alcance_total`; si no coincide, no guardes nada e informa que el registro de ejecución es inconsistente»), sección 5 («`pass + fail + error + blocked` es igual a `alcance_total`; si no, no se guardó nada»), sección 3.6 y sección 6; evals/evals.json aserción «La suma pass + fail + error + blocked es igual a alcance_total».",
+      "recommendations": []
+    },
+    {
+      "severity": "INFO",
+      "category": "REDUNDANCY",
+      "message": "La sección 5 (lista de verificación, 10 puntos) y la sección 9 (definición de terminación, 5 puntos) comparten varios criterios (métricas contra el origen, precedencia de la recomendación, `No declarado`, JSON válido, nombres de archivo). No hay conflicto entre ambas, pero la duplicación puede desincronizarse si solo se actualiza una.",
+      "evidence": "SKILL.md sección 5 (10 puntos) frente a sección 9 (5 puntos con solapamiento).",
+      "recommendations": [
+        "Convertir una de las dos secciones en referencia a la otra para mantener una sola fuente de verdad de los criterios de verificación."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "Flujo imperativo numerado con lógica lineal (validar → leer → calcular → cobertura → hallazgos → recomendación → redactar → verificar → guardar), bucle de corrección acotado a 2 ciclos y checklist de 10 puntos comprobables antes de guardar; sin contradicciones internas detectadas entre secciones.",
+      "evidence": "SKILL.md secciones 3.1-3.9, 5 y 9; sección 3, paso 8 («Máximo 2 ciclos de corrección»).",
+      "recommendations": []
+    },
+    {
+      "severity": "INFO",
+      "category": "DESCRIPTION_QUALITY",
+      "message": "La description cumple las prácticas de trigger: phrasing imperativo («Usar cuando el usuario pida...»), disparadores concretos (reporte de QA, resumen de ejecución, estado del ciclo, reporte para partes interesadas), entradas requeridas y opcionales, y límites explícitos («No ejecuta pruebas ni corrige resultados»); sin el verbo truncado detectado en la ronda 1.",
+      "evidence": "SKILL.md línea 3 (602 caracteres, dentro del límite de 1024).",
+      "recommendations": []
+    }
+  ],
+  "recommendations": [
+    "Unificar los criterios duplicados entre la sección 5 (checklist) y la sección 9 (terminación) para mantener una sola fuente de verdad."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-reporte-assessment/instruction-review.json"
+}

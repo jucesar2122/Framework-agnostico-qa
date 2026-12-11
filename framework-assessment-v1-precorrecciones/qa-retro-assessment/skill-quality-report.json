@@ -1,0 +1,59 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-retro",
+    "report_timestamp": "2026-12-10T20:36:27Z",
+    "assessment_run_id": "trz-20261210-agnostico",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 85,
+    "execution_score": 0,
+    "overall_score": 85,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "ERROR",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El contrato assets/retro-schema.json exige resumen.hallazgos_abiertos y resumen.escenarios_reintentados como enteros >= 0 sin alternativa, pero la skill declara el registro de ejecución como opcional y su vocabulario de datos ausentes obliga a 'No declarado'. En el escenario soportado sin registro de ejecución, el .json o viola el esquema o la skill debe inventar un conteo, contradiciendo su propia regla de no inventar datos.",
+      "evidence": "assets/retro-schema.json líneas 15-22; SKILL.md sección 2 línea 35, sección 6 y sección 5 línea 78."
+    }
+  ],
+  "recommended_actions": [
+    "Ampliar assets/retro-schema.json para permitir 'No declarado' en hallazgos_abiertos y escenarios_reintentados, o exigir en la skill que esos datos siempre estén presentes en el reporte de entrada, de modo que el contrato sea siempre satisfacible. (QA Reviewer, ERROR)",
+    "Definir en la skill la fuente y el método de cálculo de cada conteo del resumen, para que la verificación del checklist sea objetiva y reproducible. (QA Reviewer, WARNING)",
+    "Aclarar en la sección 3 el procedimiento de rollback o de no escritura parcial cuando fallan los 2 ciclos de corrección, sin entrar en conflicto con la prohibición de borrar de la sección 4. (QA Reviewer, WARNING)",
+    "Añadir una validación automática (script o reglas explícitas) que compruebe el .json contra el esquema y los conteos contra las listas, en lugar de depender solo del recorrido manual del checklist. (QA Reviewer, WARNING)",
+    "Definir el conjunto mínimo de métricas que el reporte de QA debe contener para superar la validación de entrada (por ejemplo % PASS, recomendación y hallazgos abiertos) y detallar el comportamiento cuando falte alguna. (Instruction Reviewer, WARNING)",
+    "Especificar el valor de 'escenarios con más de un intento' cuando no se aporta registro de ejecución (0 explícito o 'No declarado') y alinearlo con el contrato de assets/retro-schema.json. (Instruction Reviewer, WARNING)",
+    "Restringir el formato de la fecha de las acciones a AAAA-MM-DD o 'No declarado' en la sección 3, para que el contrato JSON sea siempre satisfacible. (Instruction Reviewer, WARNING)",
+    "Añadir el campo opcional 'license' al frontmatter para completar la metadata de la skill. (Intent Reviewer, INFO)",
+    "Mantener la descripción actual: declara qué hace, cuándo usarla, qué necesita y qué no hace, dentro del límite de 1024 caracteres. (Intent Reviewer, INFO)",
+    "Mantener la sección 9 como criterios de éxito: sus condiciones son objetivas y comprobables por un revisor externo. (Intent Reviewer, INFO)",
+    "Mantener el flujo numerado y la checklist de verificación: son la base del determinismo de la skill. (Instruction Reviewer, INFO)"
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-retro-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

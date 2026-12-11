@@ -1,0 +1,112 @@
+{
+  "trace_id": "trz-20261210-agnostico-v2",
+  "reviewer": "QA Reviewer",
+  "skill": "qa-planificacion",
+  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-planificacion/SKILL.md",
+  "assessment_status": "PASS",
+  "score": 86,
+  "risk_level": "MEDIUM",
+  "agent_reviewer_name": {
+    "score_breakdown": {
+      "context_quality": 87,
+      "output_contract": 84,
+      "testability": 87
+    }
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La sección «Estrategia» de la plantilla ya tiene contraparte obligatoria en el esquema JSON, con las cinco claves de la plantilla.",
+      "evidence": "`assets/plan-template.md` §2 (Enfoque, Justificación, Priorización, Datos, Restricciones) frente a `assets/plan-schema.json` `required: [..., \"estrategia\", ...]` con `additionalProperties: false` y claves `enfoque`, `justificacion`, `priorizacion`, `datos` (const `sintéticos`) y `restricciones`.",
+      "recommendations": [
+        "Mantener la paridad entre las cinco claves de `estrategia` y las cinco líneas de la plantilla si alguna se añade."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "DETERMINISM",
+      "message": "El «Enfoque» ya no tiene valor por defecto: la ausencia se registra como `No declarado` y es verificable en la checklist.",
+      "evidence": "`plan-template.md` §2: «**Enfoque:** `<basado en riesgo | por flujos | otro>` — si el usuario no lo declara, `No declarado` (no hay valor por defecto)»; `plan-schema.json` `estrategia.enfoque.oneOf: [enum, const \"No declarado\"]`; SKILL.md §5 «no se aplicó ningún valor por defecto».",
+      "recommendations": [
+        "Conservar la ausencia de valor por defecto para que dos ejecuciones sobre el mismo informe produzcan el mismo plan."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La regla de pendientes queda alineada con el patrón de IDs que admite el esquema.",
+      "evidence": "SKILL.md §3 paso 7 (pendientes solo si impide escribir el caso: `GAP-xxx`, `AMB-xxx` o `RSK-xxx`) y plantilla §5, frente a `plan-schema.json` `pendientes.items.id_origen.pattern: ^(GAP|RSK|AMB)-[0-9]{3}$` con `required: [id_origen, descripcion, motivo]`.",
+      "recommendations": [
+        "Mantener la regla única de entrada a pendientes para no duplicar el informe de análisis dentro del plan."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "DETERMINISM",
+      "message": "La regla de prioridad no declara precedencia cuando un caso cumple criterios de dos niveles, por lo que los conteos `prioridad_alta`/`prioridad_media` pueden variar entre ejecuciones.",
+      "evidence": "SKILL.md §3 paso 5 define Alta como «flujo principal **o** hallazgo Alta/riesgo Crítico» y Media como «flujo secundario **o** hallazgo Media»; un caso con flujo principal derivado de un hallazgo Media satisface ambas filas; `plan-schema.json` `resumen` exige `prioridad_alta`/`prioridad_media`/`prioridad_baja` enteros y §5 exige «Los conteos del resumen coinciden con los casos».",
+      "recommendations": [
+        "Declarar el desempate explícito (p. ej. «aplica el nivel más alto entre flujo y hallazgo») para que la clasificación y los conteos sean reproducibles."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El campo `casos[].datos` existe en el esquema pero la plantilla no tiene columna de datos, por lo que la verificación «datos de prueba sintéticos» no es contrastable en el `.md`.",
+      "evidence": "`plan-schema.json` `casos.items.properties.datos` («Datos sintéticos o 'No declarado'») frente a `plan-template.md` §4 con columnas ID, Origen, Flujo, Prioridad, Precondiciones, Pasos (resumen), Resultado esperado; SKILL.md §5 exige «Los datos de prueba son sintéticos; no hay credenciales ni datos personales reales» y «El `.json` es válido y coincide con el `.md`».",
+      "recommendations": [
+        "Añadir una columna «Datos» a la plantilla o acotar la verificación de datos sintéticos al `.json` y a la ausencia de credenciales en el `.md`."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Mecanismos sólidos contra la invención de requisitos y datos reales.",
+      "evidence": "SKILL.md §1 «Lo que sigue en gap no se convierte en caso: eso inventaría un requisito»; §3 paso 6 «datos de prueba sintéticos, nunca reales»; §6 vocabulario `No declarado`/`No disponible`; §7 «No hará: Inventar requisitos ni casos para gaps abiertos... Usar datos reales».",
+      "recommendations": [
+        "Mantener la regla gap → pendiente y nunca caso como garantía de no invención."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "La verificación previa a guardar es objetiva y con límite de ciclos definido.",
+      "evidence": "SKILL.md §5 (12 puntos comprobables: IDs `CP-nnn`, trazabilidad, prioridad por regla fija, enfoque sin valor por defecto, conteos, JSON válido, nombres de archivo) y §3 paso 9 «Máximo 2 ciclos de corrección. Si tras el segundo sigue fallando algo, no guardes nada».",
+      "recommendations": [
+        "Conservar el límite de 2 ciclos y la condición de no guardar ante fallo persistente."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La clave `includo` del objeto `alcance` está mal escrita; es consistente internamente pero difiere del rótulo «Incluido» de la plantilla.",
+      "evidence": "`plan-schema.json` `alcance.required: [\"includo\", \"excluido\"]` frente a `plan-template.md` §1 «**Incluido**»; el contrato es autoconsistente, pero la discrepancia ortográfica puede inducir a un implementador a omitir la clave.",
+      "recommendations": [
+        "Renombrar `includo` a `incluido` en el esquema (o documentar el alias) manteniendo la paridad con la plantilla."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "PROGRESSIVE_DISCLOSURE",
+      "message": "Plantilla y esquema se cargan bajo demanda con condición explícita y el cuerpo es compacto.",
+      "evidence": "SKILL.md §3 paso 8: «Usa `assets/plan-template.md` y `assets/plan-schema.json`. Conserva sus secciones y campos»; SKILL.md de 129 líneas (<500).",
+      "recommendations": [
+        "Mantener la referencia condicionada a los assets."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Declarar el desempate de la regla de prioridad para hacer reproducibles los conteos de prioridad.",
+    "Representar `casos[].datos` en la plantilla o acotar la verificación de datos sintéticos al `.json`.",
+    "Corregir la clave `includo` del esquema o documentar su alias con la plantilla.",
+    "Mantener la paridad de las cinco claves de `estrategia` entre plantilla y esquema."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-planificacion-assessment/qa-review.json"
+}

@@ -1,0 +1,75 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "Instruction Reviewer",
+  "skill": "qa-analisis-requerimientos",
+  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-analisis-requerimientos/SKILL.md",
+  "assessment_status": "PASS",
+  "score": 85,
+  "risk_level": "LOW",
+  "agent_reviewer_name": {
+    "score_breakdown": {
+      "clarity": 87,
+      "completeness": 84,
+      "testability": 84
+    }
+  },
+  "findings": [
+    {
+      "severity": "WARNING",
+      "category": "INTERNAL_CONTRADICTION",
+      "message": "El flujo ordena «Abre la fuente» de UI, pero `allowed-tools` no incluye ninguna herramienta de navegación y la skill no define cómo proceder si el harness no la pre-aprueba.",
+      "evidence": "SKILL.md §3 paso 4 «Observar la UI (opcional, solo lectura). Abre la fuente...» y §7 «Si no hay herramienta de navegación o la fuente es inaccesible, márcalo como `No disponible`», frente a frontmatter `allowed-tools: Read Write Glob Grep`.",
+      "recommendations": [
+        "Declarar la herramienta de navegación en `allowed-tools` o convertir la ausencia de permiso en el primer caso de `No disponible` del paso 4."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CONFLICT",
+      "message": "La taxonomía permite una tercera opción `C)` en las preguntas, pero la plantilla obligatoria solo dispone de columnas Opción A) y Opción B).",
+      "evidence": "`references/taxonomia.md` §7: «Trae **al menos dos opciones**, marcadas `A)` y `B)`; puede añadir `C)`»; `assets/report-template.md` §6 define columnas «Opción A) | Opción B)» sin columna para `C)`.",
+      "recommendations": [
+        "Añadir una columna «Opción C)» opcional a la plantilla o prohibir explícitamente `C)` en la taxonomía."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_REDUNDANCY",
+      "message": "La §7 (gotchas) y la §8 (ejemplos) enuncian parcialmente las mismas reglas con dos redacciones distintas.",
+      "evidence": "§7 «No completes valores. Si el documento no indica formato, límite o mensaje de error, no lo asumas» frente a §8 fila 3: «El documento dice «Teléfono es obligatorio» sin formato... Gap pendiente de verificación»; ambos casos explican la misma regla.",
+      "recommendations": [
+        "Consolidar cada regla en un solo lugar (gotchas) y dejar la §8 solo como calibración de clasificación con referencia al gotcha correspondiente."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "DETERMINISM",
+      "message": "Las decisiones de clasificación y veredicto están externalizadas con condición de carga explícita y precedencia única.",
+      "evidence": "SKILL.md línea 15 «Las reglas de clasificación, severidad, riesgo y veredicto están en `references/taxonomia.md`. Léelo antes de clasificar cualquier hallazgo»; §3 paso 7 «Aplica la regla de precedencia... Solo existen tres dictámenes».",
+      "recommendations": [
+        "Mantener la carga obligatoria de la taxonomía antes de clasificar."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "DESCRIPTION_QUALITY",
+      "message": "La description usa formulación imperativa de activación y delimita el alcance negativo.",
+      "evidence": "description: «Usar cuando el usuario pida revisar, analizar o validar requerimientos... o aplicar shift-left en QA, aunque no use esos términos» y «No diseña casos de prueba ni ejecuta pruebas»; 691 caracteres < 1024.",
+      "recommendations": [
+        "Conservar los disparadores amplios y el límite negativo al reescribir la description."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Resolver el conflicto entre el paso 4 (abrir la fuente de UI) y `allowed-tools`.",
+    "Sincronizar las opciones de pregunta (`C)`) entre `taxonomia.md` y la plantilla del informe.",
+    "Reducir la duplicación entre gotchas y ejemplos para disminuir el consumo de contexto."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-analisis-requerimientos-assessment/instruction-review.json"
+}

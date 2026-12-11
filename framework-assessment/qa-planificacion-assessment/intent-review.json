@@ -1,0 +1,74 @@
+{
+  "trace_id": "trz-20261210-agnostico-v2",
+  "reviewer": "Intent Reviewer",
+  "skill": "qa-planificacion",
+  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-planificacion/SKILL.md",
+  "assessment_status": "PASS",
+  "score": 89,
+  "risk_level": "MEDIUM",
+  "agent_reviewer_name": {
+    "score_breakdown": {
+      "clarity": 90,
+      "completeness": 89,
+      "testability": 89
+    }
+  },
+  "findings": [
+    {
+      "severity": "WARNING",
+      "category": "DESCRIPTION_CLARITY",
+      "message": "La description no menciona el resumen `.json` que la skill genera además del plan `.md`.",
+      "evidence": "description: «Genera el plan de pruebas y los casos de prueba a partir del informe de análisis... con trazabilidad...»; SKILL.md §4 «Se generan dos archivos en el directorio de salida: `plan_pruebas_<nombre>_<AAAA-MM-DD>.md` y `.json`» (la description de `qa-discovery` sí declara ambos formatos).",
+      "recommendations": [
+        "Incluir en la description que la salida incluye un plan Markdown y un resumen JSON con los casos."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "SUCCESS_CRITERIA",
+      "message": "Los criterios de terminación están definidos con condiciones verificables.",
+      "evidence": "SKILL.md §9 «Definición de terminación (QA gate de la etapa)»: informes existentes y legibles, `.json` válido, todo requisito en alcance con caso o pendiente motivado, trazabilidad y prioridad conforme a regla fija, conteos coincidentes.",
+      "recommendations": [
+        "Mantener la §9 como gate de salida de la etapa."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "SCOPE_DEFINITION",
+      "message": "El alcance define entradas, salidas y exclusiones con justificación explícita.",
+      "evidence": "SKILL.md §1 con «Dentro del alcance», «Fuera del alcance» y el «Por qué» de la trazabilidad («evita casos sin requisito y requisitos sin caso»); §2 tabla de entradas con comportamiento ante ausencia.",
+      "recommendations": [
+        "Conservar la justificación «Por qué» de cada límite de alcance."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "METADATA_CONSISTENCY",
+      "message": "El nombre coincide con el directorio y `metadata.stage` es consistente con el cuerpo; falta el campo opcional `license`.",
+      "evidence": "frontmatter `name: qa-planificacion` igual al directorio `skills/qa-planificacion/`; `stage: \"planificacion\"` frente al título «Planificación de pruebas (etapa 02)»; no se declara `license`.",
+      "recommendations": [
+        "Añadir el campo opcional `license` al frontmatter."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "OBJECTIVE_CLARITY",
+      "message": "El objetivo de la etapa y su relación con la etapa anterior son explícitos desde el primer párrafo.",
+      "evidence": "SKILL.md líneas 11-13: «Esta skill convierte el informe de la etapa de Análisis en un plan de pruebas con casos de prueba trazables. Produce un plan `.md` y un resumen `.json`...» coherente con la description.",
+      "recommendations": [
+        "Mantener la declaración de dependencia con el informe de análisis en el párrafo de apertura."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Mencionar en la description el resumen JSON como segundo entregable.",
+    "Añadir el campo opcional `license` al frontmatter."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-planificacion-assessment/intent-review.json"
+}

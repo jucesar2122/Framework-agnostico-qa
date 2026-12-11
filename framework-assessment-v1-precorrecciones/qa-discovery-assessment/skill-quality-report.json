@@ -1,0 +1,58 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-discovery",
+    "report_timestamp": "2026-12-10T20:35:05Z",
+    "assessment_run_id": "trz-20261210-agnostico",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 83,
+    "execution_score": null,
+    "overall_score": 83,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED WITH IMPROVEMENTS"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    "[QA Reviewer | ERROR | OUTPUT_CONTRACT] La instrucción exige registrar el «tamaño en líneas leídas» de cada archivo, pero ni la plantilla ni el esquema JSON disponen de ese campo, por lo que no se puede cumplir sin romper el contrato.",
+    "[QA Reviewer | WARNING | DETERMINISM] El campo obligatorio `resumen.total_elementos` y el `<suma>` de la plantilla no definen qué conteos se suman ni cómo se reconcilian con las secciones separadas.",
+    "[QA Reviewer | WARNING | OUTPUT_CONTRACT] El vocabulario de datos ausentes define `No declarado`, pero el enum `huecos.estado` no lo admite, dejando sin representación a los elementos nunca declarados.",
+    "[Instruction Reviewer | WARNING | INTERNAL_CONTRADICTION] La description dice «Solo lectura: no modifica archivos» mientras el frontmatter declara `allowed-tools: Read Write Glob Grep` y el flujo crea un directorio y dos archivos de salida.",
+    "[Instruction Reviewer | WARNING | INSTRUCTION_REDUNDANCY] La §5 (lista de verificación) y la §9 (definición de terminación) repiten las mismas verificaciones en dos listas paralelas.",
+    "[Instruction Reviewer | WARNING | AMBIGUITY] El paso 3 pide registrar el «tamaño en líneas leídas» sin definir si es el total de líneas del archivo o las líneas efectivamente leídas.",
+    "[Instruction Reviewer | WARNING | DETERMINISM] El nombre de archivo usa `<nombre>` «del directorio analizado, sin normalizar», sin regla para espacios, acentos o caracteres no válidos.",
+    "[Intent Reviewer | WARNING | DESCRIPTION_CLARITY] La description declara «Solo lectura: no modifica archivos ni diseña casos de prueba», pero el cuerpo instruye crear el directorio de salida `qa-discovery/` y escribir dos archivos nuevos.",
+    "[Intent Reviewer | WARNING | SCOPE_DEFINITION] El alcance menciona «subcarpetas declaradas» sin definir quién las declara ni mediante qué entrada."
+  ],
+  "recommended_actions": [
+    "Sincronizar la instrucción de «tamaño en líneas» con el contrato de salida (plantilla + esquema).",
+    "Definir la fórmula de `resumen.total_elementos` para que la verificación de conteos sea reproducible.",
+    "Alinear el vocabulario de datos ausentes con los enums del esquema JSON.",
+    "Resolver la contradicción entre «Solo lectura» en la description y el uso de `Write` para la salida (agrupa los hallazgos de Intent e Instruction Reviewer).",
+    "Unificar §5 y §9 en una sola fuente de verificación para evitar divergencias.",
+    "Definir la métrica de «tamaño en líneas leídas» y la regla de normalización del `<nombre>` de archivo.",
+    "Añadir el campo opcional `license` al frontmatter.",
+    "Definir qué entrada controla las «subcarpetas declaradas» del alcance."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-discovery-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

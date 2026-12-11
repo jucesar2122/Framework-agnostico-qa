@@ -1,0 +1,76 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "QA Reviewer",
+  "assessment_status": "PASS",
+  "score": 79,
+  "risk_level": "MEDIUM",
+  "findings": [
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "Desalineación de contrato entre etapas: la entrada 'escenarios aprobados' puede traer escenarios con varios casos de origen, pero el mapeo de salida solo admite un 'caso_origen' con patrón CP-xxx, de modo que la trazabilidad escenario → casos se pierde para los escenarios multi-origen.",
+      "evidence": "assets/implementacion-schema.json líneas 29 y 32 ('caso_origen': string pattern '^CP-[0-9]{3}$') frente a assets/diseno-schema.json línea 42 ('casos_origen': array minItems 1) y SKILL.md línea 51 (trata un único 'caso de origen CP-xxx').",
+      "recommendations": [
+        "Permitir en el mapeo una lista de casos de origen o documentar que solo se registra el CP primario."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La sección opcional 'convenciones' del contrato no tiene instrucciones de población en el flujo ni punto en la checklist, pese a que la plantilla la declara como sección obligatoria de orden; la verificación 'las secciones están presentes y en el orden de la plantilla' queda incompleta para esa sección.",
+      "evidence": "assets/implementacion-schema.json líneas 65-76 (convenciones opcional con evidencia 'Archivo observado o No disponible') y assets/implementacion-template.md líneas 41-47 frente a SKILL.md líneas 48 (inventario) y 75-77 (checklist sin esa sección).",
+      "recommendations": [
+        "Añadir al flujo y a la checklist el registro de convenciones observadas con su evidencia o 'No disponible'."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "El paso 6 exige que el estado 'no implementado' lleve motivo junto al mapeo, pero el arreglo mapeo no admite motivo (additionalProperties=false); sin una regla explícita de ubicación, la checklist 'todo escenario aprobado tiene prueba o un motivo' puede registrarse en campos incompatibles con el esquema.",
+      "evidence": "SKILL.md línea 56 ('estado (`implementado` o `no implementado` con motivo)') frente a assets/implementacion-schema.json líneas 26-38 (additionalProperties=false, sin motivo) y líneas 40-51 (motivo solo en no_implementados).",
+      "recommendations": [
+        "Especificar que el motivo se escribe exclusivamente en no_implementados y comprobarlo en la checklist."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Mecanismos de prevención de alucinación sólidos: prohibición de inferir la herramienta, datos siempre sintéticos, sustitución de secretos por '[dato omitido]' con registro como hallazgo, vocabulario 'No declarado'/'No disponible' y prohibición de simular pruebas pasadas.",
+      "evidence": "SKILL.md línea 36 ('No la infieras de los archivos del proyecto'), líneas 39, 55 (secretos → '[dato omitido]'), 107 ('no se simula como prueba pasada') y sección 6 (vocabulario).",
+      "recommendations": [
+        "Sin cambios: conservar las reglas anti-alucinación y el vocabulario de datos ausentes."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "CONTEXT_QUALITY",
+      "message": "El contexto es eficiente: 124 líneas (<500), progressive disclosure hacia plantilla y esquema con rutas relativas explícitas y sin conocimiento genérico innecesario.",
+      "evidence": "SKILL.md líneas 123-124 ('assets/implementacion-template.md', 'assets/implementacion-schema.json'); 124 líneas totales.",
+      "recommendations": [
+        "Sin cambios: mantener la carga diferida de assets."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "TESTABILITY",
+      "message": "La testabilidad es alta: checklist de 10 puntos observables, contrato JSON estricto (required + additionalProperties=false), identificadores estables verificables y definición de terminación objetiva; la ejecución de pruebas queda correctamente fuera del alcance de esta etapa.",
+      "evidence": "SKILL.md secciones 5 y 9 (líneas 75-119); assets/implementacion-schema.json líneas 5-6 y 90 (additionalProperties=false).",
+      "recommendations": [
+        "Conservar la checklist y el contrato estricto como base de validación objetiva."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Resolver la representación de escenarios multi-origen en el mapeo de salida para preservar la trazabilidad escenario → casos.",
+    "Añadir instrucción y checklist para poblar la sección de convenciones observadas.",
+    "Especificar que el motivo de no implementación se registra en 'no_implementados' y comprobarlo en la verificación previa al guardado.",
+    "Mantener el diseño actual de reglas anti-alucinación, contrato estricto y criterios de terminación."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-implementacion-assessment/qa-review.json"
+}

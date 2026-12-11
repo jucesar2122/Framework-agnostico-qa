@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Retrospectiva del ciclo de QA",
+  "type": "object",
+  "required": ["etapa", "origen", "fecha", "resumen", "funciono", "no_funciono", "causas", "acciones", "datos_ausentes"],
+  "additionalProperties": false,
+  "properties": {
+    "etapa": { "const": "retro" },
+    "origen": { "type": "string", "minLength": 1, "description": "Ruta del reporte de QA." },
+    "fecha": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "registro_ejecucion": { "type": "string", "description": "Ruta o 'No declarado'." },
+    "comentarios_equipo": { "type": "string", "description": "Ruta o 'No declarado'." },
+    "resumen": {
+      "type": "object",
+      "required": ["porcentaje_pass", "recomendacion", "hallazgos_abiertos", "escenarios_reintentados"],
+      "additionalProperties": false,
+      "properties": {
+        "porcentaje_pass": { "type": ["number", "string"] },
+        "recomendacion": { "enum": ["Requiere aclaración del negocio", "Requiere desbloqueo", "Requiere corrección", "Apto para continuar", "No declarado"] },
+        "hallazgos_abiertos": { "type": "integer", "minimum": 0, "description": "Conteo derivado del reporte de QA (entrada obligatoria)." },
+        "escenarios_reintentados": {
+          "description": "Conteo derivado del registro de ejecución; 'No declarado' si esa entrada opcional no se aportó.",
+          "oneOf": [
+            { "type": "integer", "minimum": 0 },
+            { "const": "No declarado" }
+          ]
+        }
+      }
+    },
+    "funciono": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["punto", "evidencia"],
+        "additionalProperties": false,
+        "properties": {
+          "punto": { "type": "string", "minLength": 1 },
+          "evidencia": { "type": "string", "minLength": 1, "description": "Métrica, ID de escenario o de hallazgo." }
+        }
+      }
+    },
+    "no_funciono": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["punto", "evidencia"],
+        "additionalProperties": false,
+        "properties": {
+          "punto": { "type": "string", "minLength": 1 },
+          "evidencia": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "causas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["efecto", "causa", "evidencia"],
+        "additionalProperties": false,
+        "properties": {
+          "efecto": { "type": "string", "minLength": 1 },
+          "causa": { "type": "string", "description": "Causa respaldada por evidencia o 'No declarado'." },
+          "evidencia": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "acciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "accion", "evidencia_id", "responsable", "fecha"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^ACC-[0-9]{3}$" },
+          "accion": { "type": "string", "minLength": 1, "description": "Medible: qué cambia y cómo se comprobará." },
+          "evidencia_id": { "type": "string", "minLength": 1, "description": "ID de escenario, hallazgo o métrica que la origina." },
+          "responsable": { "type": "string", "description": "Nombre informado por el usuario o 'No declarado'." },
+          "fecha": { "type": "string", "description": "Fecha informada por el usuario, 'No declarado' o patrón AAAA-MM-DD." }
+        }
+      }
+    },
+    "datos_ausentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dato", "valor"],
+        "additionalProperties": false,
+        "properties": {
+          "dato": { "type": "string" },
+          "valor": { "const": "No declarado" }
+        }
+      }
+    }
+  }
+}

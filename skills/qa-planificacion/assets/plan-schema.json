@@ -1,0 +1,125 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Plan de pruebas y casos",
+  "type": "object",
+  "required": ["etapa", "origen", "fecha", "contexto", "alcance", "estrategia", "resumen", "casos", "pendientes", "datos_ausentes"],
+  "additionalProperties": false,
+  "properties": {
+    "etapa": { "const": "planificacion" },
+    "origen": {
+      "type": "object",
+      "required": ["informe", "veredicto"],
+      "additionalProperties": false,
+      "properties": {
+        "informe": { "type": "string", "minLength": 1, "description": "Ruta del informe de análisis." },
+        "veredicto": { "enum": ["Bloqueado por Gaps Críticos", "Requiere Aclaración del Negocio", "Listo para Desarrollo"] }
+      }
+    },
+    "fecha": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "contexto": { "type": "string", "description": "Ruta de context.md o 'No declarado'." },
+    "alcance": {
+      "type": "object",
+      "required": ["includo", "excluido"],
+      "additionalProperties": false,
+      "properties": {
+        "includo": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["elemento", "origen"],
+            "additionalProperties": false,
+            "properties": {
+              "elemento": { "type": "string", "minLength": 1 },
+              "origen": { "type": "string", "minLength": 1, "description": "ID de requisito, GAP-xxx, RSK-xxx o sección." }
+            }
+          }
+        },
+        "excluido": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["elemento", "motivo"],
+            "additionalProperties": false,
+            "properties": {
+              "elemento": { "type": "string" },
+              "motivo": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "estrategia": {
+      "type": "object",
+      "required": ["enfoque", "justificacion", "priorizacion", "datos", "restricciones"],
+      "additionalProperties": false,
+      "properties": {
+        "enfoque": {
+          "description": "Enfoque declarado por el usuario; 'No declarado' si no se informó (no hay valor por defecto).",
+          "oneOf": [
+            { "enum": ["basado en riesgo", "por flujos", "otro"] },
+            { "const": "No declarado" }
+          ]
+        },
+        "justificacion": { "type": "string", "description": "Justificación en una frase o 'No declarado'." },
+        "priorizacion": { "type": "string", "description": "Siempre la regla fija de la sección 3.5 del SKILL.md." },
+        "datos": { "const": "sintéticos" },
+        "restricciones": { "type": "string", "description": "Restricciones declaradas o 'No declarado'." }
+      }
+    },
+    "resumen": {
+      "type": "object",
+      "required": ["casos_total", "prioridad_alta", "prioridad_media", "prioridad_baja", "pendientes"],
+      "additionalProperties": false,
+      "properties": {
+        "casos_total": { "type": "integer", "minimum": 0 },
+        "prioridad_alta": { "type": "integer", "minimum": 0 },
+        "prioridad_media": { "type": "integer", "minimum": 0 },
+        "prioridad_baja": { "type": "integer", "minimum": 0 },
+        "pendientes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "casos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "origen", "flujo", "prioridad", "precondiciones", "pasos", "resultado_esperado"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^CP-[0-9]{3}$" },
+          "origen": { "type": "string", "minLength": 1, "description": "ID de requisito, GAP-xxx, RSK-xxx o sección." },
+          "flujo": { "type": "string", "description": "Flujo declarado o 'No declarado'." },
+          "prioridad": { "enum": ["Alta", "Media", "Baja"] },
+          "precondiciones": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "pasos": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "resultado_esperado": { "type": "string", "minLength": 1, "description": "Observable y determinista." },
+          "datos": { "type": "string", "description": "Datos sintéticos o 'No declarado'." }
+        }
+      }
+    },
+    "pendientes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id_origen", "descripcion", "motivo"],
+        "additionalProperties": false,
+        "properties": {
+          "id_origen": { "type": "string", "pattern": "^(GAP|RSK|AMB)-[0-9]{3}$" },
+          "descripcion": { "type": "string", "minLength": 1 },
+          "motivo": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "datos_ausentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dato", "valor"],
+        "additionalProperties": false,
+        "properties": {
+          "dato": { "type": "string" },
+          "valor": { "const": "No declarado" }
+        }
+      }
+    }
+  }
+}

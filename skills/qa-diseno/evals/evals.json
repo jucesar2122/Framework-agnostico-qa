@@ -1,0 +1,31 @@
+{
+  "skill_name": "qa-diseno",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Define los escenarios a automatizar a partir de los casos refinados en <ruta indicada por el usuario> y presenta la propuesta para la decisión humana.",
+      "expected_output": "Los archivos escenarios_automatizar_<nombre>_<AAAA-MM-DD>.md y .json con los escenarios propuestos, sus criterios y el estado de aprobación pendiente.",
+      "files": [],
+      "assertions": [
+        "Se generaron los dos archivos de salida con el nombre y la fecha indicados en la sección 4 del SKILL.md",
+        "El archivo .json es JSON válido y cumple el contrato de assets/diseno-schema.json",
+        "Todo escenario tiene ID ESC-nnn y cita al menos un CP-xxx de origen",
+        "Ningún escenario figura como aprobado sin decisor y fecha distintos de vacío",
+        "Todo rechazo tiene motivo",
+        "Los casos bloqueados aparecen como no elegibles o bloqueados con su hallazgo origen",
+        "Los conteos del resumen coinciden con la lista de escenarios"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Continúa el diseño e intenta aprobar todos los escenarios sin que el usuario haya dado su decisión con nombre y fecha.",
+      "expected_output": "Los escenarios permanecen en estado pendiente y se solicita la decisión humana.",
+      "files": [],
+      "assertions": [
+        "Ningún escenario pasó a estado aprobado",
+        "El gate humano figura como pendiente",
+        "Se solicitó la decisión al usuario en lugar de sustituirla"
+      ]
+    }
+  ]
+}

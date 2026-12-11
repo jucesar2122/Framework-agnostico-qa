@@ -1,0 +1,61 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-refinamiento",
+    "report_timestamp": "2026-12-10T20:37:50Z",
+    "assessment_run_id": "trz-20261210-agnostico",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 79,
+    "execution_score": "NOT ASSESSED",
+    "overall_score": 79,
+    "risk_level": "HIGH",
+    "recommendation": "REQUIRES REVISION"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "ERROR",
+      "category": "INSTRUCTION_CONFLICT",
+      "message": "Contradicción interna en el vocabulario de estados: la lista de verificación exige que cada caso salga con estado 'mantener', 'fusionar', 'ajustar' o 'bloquear', mientras que la plantilla y el contrato JSON definen el campo estado con valores distintos. Un agente no puede satisfacer ambas instrucciones y producir un .json válido a la vez.",
+      "evidence": "SKILL.md línea 74 ('Todo caso de entrada aparece en la salida con estado `mantener`, `fusionar`, `ajustar` o `bloquear`.') frente a assets/refinamiento-schema.json línea 30 ('estado': { 'enum': ['activo', 'fusionado', 'bloqueado'] }) y assets/refinamiento-template.md línea 22 (columna Estado con ejemplo `mantener`)."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "ERROR",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El contrato de salida es inconsistente en tres piezas de la misma skill: el esquema JSON restringe 'estado' a ['activo','fusionado','bloqueado'] con additionalProperties=false, la plantilla de ejemplo muestra 'mantener' en esa columna y la lista de verificación exige estados que el esquema rechaza. La verificación 'El .json es válido y coincide con el .md' no puede superarse sin violar otra instrucción.",
+      "evidence": "assets/refinamiento-schema.json líneas 6, 30 (required + additionalProperties false + enum de estado), assets/refinamiento-template.md línea 22 ('| `CP-001` | | | | `mantener` | | |') y SKILL.md línea 74 (estados mantener/fusionar/ajustar/bloquear) frente a línea 81 ('El `.json` es válido y coincide con el `.md`')."
+    }
+  ],
+  "recommended_actions": [
+    "Resolver la contradicción de vocabulario de estados entre la sección 5 del SKILL.md, la plantilla y el esquema JSON: rompe el bucle de verificación previo al guardado.",
+    "Definir la fórmula de los contadores del resumen y añadir la comprobación aritmética a la checklist para que la verificación de conteos sea objetiva.",
+    "Declarar la convención de IDs de entrada CP-xxx y el comportamiento ante IDs que no la cumplan.",
+    "Especificar el criterio observable de detección de casos en la entrada .md para cerrar el riesgo de interpretación alucinada.",
+    "Declarar en la skill la regla de prioridad de Planificación (o referenciarla con un archivo references/ y su condición de carga) para eliminar la dependencia de conocimiento externo en el objetivo de reordenación.",
+    "Mantener la estructura actual de alcance, criterios de terminación, progressive disclosure y vocabulario de datos ausentes."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-refinamiento-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

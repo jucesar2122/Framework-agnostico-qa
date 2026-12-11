@@ -1,0 +1,31 @@
+{
+  "skill_name": "qa-discovery",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "QA-Discover: inventaría las entradas disponibles del ciclo de QA en el directorio <directorio indicado por el usuario> y emite el informe de descubrimiento en Markdown y JSON.",
+      "expected_output": "Los archivos descubrimiento_<nombre>_<AAAA-MM-DD>.md y descubrimiento_<nombre>_<AAAA-MM-DD>.json en el directorio de salida, con el inventario completo, sus estados y los conteos del resumen.",
+      "files": [],
+      "assertions": [
+        "Se generaron los dos archivos de salida con el nombre y la fecha indicados en la sección 4 del SKILL.md",
+        "El archivo .json es JSON válido y cumple el contrato de assets/descubrimiento-schema.json",
+        "Todo elemento del inventario tiene una ruta absoluta como evidencia",
+        "Los estados del inventario usan solo Disponible, Faltante, No disponible o No verificado",
+        "Los conteos del resumen coinciden con las filas del inventario y del resto de secciones",
+        "No aparece ningún archivo que no haya sido efectivamente leído",
+        "No hay credenciales, tokens ni datos personales reales: se usan [dato omitido]"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "QA-Discover: inventaría las entradas del ciclo de QA en un directorio que no existe.",
+      "expected_output": "La ejecución se detiene informando qué se esperaba, sin generar archivos de salida.",
+      "files": [],
+      "assertions": [
+        "No se generó ningún archivo de salida",
+        "Se informó qué entrada se esperaba (directorio inexistente)",
+        "No se inventó un inventario de archivos"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "Intent Reviewer",
+  "assessment_status": "PARTIAL",
+  "score": 82,
+  "risk_level": "MEDIUM",
+  "score_breakdown": {
+    "clarity": 84,
+    "completeness": 78,
+    "testability": 84
+  },
+  "findings": [
+    {
+      "severity": "ERROR",
+      "category": "METADATA_CONSISTENCY",
+      "message": "El frontmatter declara `allowed-tools: Read Write Glob Grep`, pero el cuerpo de la skill exige lanzar el comando declarado por el usuario (sección 3, paso 3) y el propio campo `compatibility` declara que se requiere 'posibilidad de ejecutar el comando declarado por el usuario'. La definición de la skill es internamente inconsistente: la metadata contradice la acción central que la description promete.",
+      "evidence": "SKILL.md frontmatter: `allowed-tools: Read Write Glob Grep`; `compatibility: Requiere lectura y escritura de archivos locales y posibilidad de ejecutar el comando declarado por el usuario.`; sección 3, paso 3: 'Lanza el comando declarado y captura la salida completa en un archivo de evidencia'.",
+      "recommendations": [
+        "Añadir la herramienta de ejecución de comandos (p. ej. Bash) a `allowed-tools` o eliminar el campo si no pretende restringir las herramientas disponibles.",
+        "Alinear el campo `compatibility` con las herramientas realmente declaradas en el frontmatter."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "DESCRIPTION_QUALITY",
+      "message": "La description (633 caracteres, dentro del límite de 1024) es densa: mezcla propósito, disparadores, entradas obligatorias, alcance opcional y prohibiciones en un solo párrafo. Supera lo recomendado como descripción concisa y consume contexto en el arranque junto al resto de skills.",
+      "evidence": "SKILL.md línea 3, description con 633 caracteres según conteo; referencia `sub-agents/instruction-reviewer/reference/skill_description.md`: 'Keep it concise. A few sentences to a short paragraph is usually right'.",
+      "recommendations": [
+        "Comprimir la description manteniendo los disparadores ('Usar cuando...') y las prohibiciones clave, moviendo los detalles de entradas al cuerpo de la skill."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "SUCCESS_CRITERIA",
+      "message": "La sección 9 define criterios de terminación objetivamente verificables (archivos `.md` y `.json` existentes y legibles, JSON válido, todo escenario con resultado y evidencia, conteos coincidentes, nombres según la sección 4), lo que permite validar el objetivo sin interpretación.",
+      "evidence": "SKILL.md sección 9 'Definición de terminación (QA gate de la etapa)'.",
+      "recommendations": []
+    },
+    {
+      "severity": "INFO",
+      "category": "SCOPE_DEFINITION",
+      "message": "Alcance explícito con lista de dentro/fuera de alcance, justificación ('Por qué') y límites accionables (no modificar pruebas, no decidir aceptación, no inventar resultados), coherente con la description.",
+      "evidence": "SKILL.md sección 1 'Alcance' (Dentro del alcance / Fuera del alcance / Por qué); description: 'No modifica código, no interpreta el significado de negocio de un fallo ni registra resultados que no provengan de una ejecución real'.",
+      "recommendations": []
+    },
+    {
+      "severity": "INFO",
+      "category": "STRUCTURE_VALIDATION",
+      "message": "Estructura mínima conforme a la especificación: cabecera YAML presente, `name` coincide con el directorio (`qa-ejecucion`), `description` no vacía, `metadata` con `version` y `stage`, y los recursos declarados existen (`assets/ejecucion-template.md`, `assets/ejecucion-schema.json`).",
+      "evidence": "SKILL.md líneas 1-9; directorio `skills/qa-ejecucion/` con `assets/ejecucion-template.md` y `assets/ejecucion-schema.json`; sección 10 'Recursos'.",
+      "recommendations": []
+    }
+  ],
+  "recommendations": [
+    "Añadir la herramienta de ejecución (p. ej. Bash) a `allowed-tools` o eliminar la restricción si no pretende limitar el uso, y alinear `compatibility` con las herramientas declaradas.",
+    "Comprimir la description (633 caracteres) manteniendo disparadores y prohibiciones clave, moviendo detalles de entradas al cuerpo."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-ejecucion-assessment/intent-review.json"
+}

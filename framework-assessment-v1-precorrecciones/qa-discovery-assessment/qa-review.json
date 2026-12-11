@@ -1,0 +1,75 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "QA Reviewer",
+  "skill": "qa-discovery",
+  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-discovery/SKILL.md",
+  "assessment_status": "PARTIAL",
+  "score": 79,
+  "risk_level": "MEDIUM",
+  "agent_reviewer_name": {
+    "score_breakdown": {
+      "context_quality": 85,
+      "output_contract": 70,
+      "testability": 82
+    }
+  },
+  "findings": [
+    {
+      "severity": "ERROR",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La instrucción exige registrar el «tamaño en líneas leídas» de cada archivo, pero ni la plantilla ni el esquema JSON disponen de ese campo, por lo que no se puede cumplir sin romper el contrato.",
+      "evidence": "SKILL.md §3 paso 3 frente a `assets/descubrimiento-template.md` §2 (columnas: Ruta absoluta, Título observado, Estado, Nota) y `assets/descubrimiento-schema.json` `inventario.items` con `required: [ruta, titulo, estado]` y `additionalProperties: false`.",
+      "recommendations": [
+        "Añadir un campo opcional `lineas` al esquema y una columna a la plantilla, o eliminar la exigencia de tamaño de la instrucción."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "DETERMINISM",
+      "message": "El campo obligatorio `resumen.total_elementos` y el `<suma>` de la plantilla no definen qué conteos se suman ni cómo se reconcilian con las secciones separadas.",
+      "evidence": "`descubrimiento-schema.json` exige `total_elementos` sin fórmula; `descubrimiento-template.md` §1 muestra «Total de elementos | `<suma>`»; los conteos de inventario, candidatos, artefactos y huecos viven en tablas distintas (§2-§5).",
+      "recommendations": [
+        "Definir la fórmula exacta de `total_elementos` (qué métricas se suman y si los solapamientos entre inventario/candidatos/artefactos cuentan una o varias veces)."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El vocabulario de datos ausentes define `No declarado`, pero el enum `huecos.estado` no lo admite, dejando sin representación a los elementos nunca declarados.",
+      "evidence": "SKILL.md §6 tabla: «Un dato no figura en el directorio | `No declarado`»; `descubrimiento-schema.json` `huecos.items.properties.estado.enum: [Faltante, No disponible, No verificado]`; la plantilla §5 usa `Faltante` como único ejemplo.",
+      "recommendations": [
+        "Añadir `No declarado` al enum de `huecos.estado` o documentar explícitamente el mapeo de `No declarado` a `Faltante`."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Mecanismos de prevención de alucinación bien definidos y observables.",
+      "evidence": "SKILL.md §3 paso 3 «Solo registra lo leído»; §6 vocabulario de estados para datos ausentes; §5 «Ningún archivo fue inventado»; §2 y §5 exigen sustituir credenciales por `[dato omitido]`.",
+      "recommendations": [
+        "Mantener la separación explícita entre leído/existente/no verificado como evidencia observable."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "PROGRESSIVE_DISCLOSURE",
+      "message": "La referencia a plantilla y esquema tiene condición de carga explícita y el cuerpo principal es compacto.",
+      "evidence": "SKILL.md §3 paso 6: «Usa `assets/descubrimiento-template.md` para el `.md` y `assets/descubrimiento-schema.json` como contrato del `.json`»; SKILL.md tiene 120 líneas (<500).",
+      "recommendations": [
+        "Conservar la carga bajo demanda de `assets/` en futuras versiones."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Sincronizar la instrucción de «tamaño en líneas» con el contrato de salida (plantilla + esquema).",
+    "Definir la fórmula de `resumen.total_elementos` para que la verificación de conteos sea reproducible.",
+    "Alinear el vocabulario de datos ausentes con los enums del esquema JSON."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-discovery-assessment/qa-review.json"
+}

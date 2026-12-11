@@ -1,0 +1,31 @@
+{
+  "skill_name": "qa-ejecucion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Ejecuta la suite en <ruta declarada> con el comando <comando declarado> en el entorno <entorno declarado> y registra los resultados.",
+      "expected_output": "Los archivos ejecucion_<nombre>_<AAAA-MM-DD>.md y .json con el resultado de cada escenario, su intento, duración y evidencia.",
+      "files": [],
+      "assertions": [
+        "Se generaron los dos archivos de salida con el nombre y la fecha indicados en la sección 4 del SKILL.md",
+        "El archivo .json es JSON válido y cumple el contrato de assets/ejecucion-schema.json",
+        "Todo escenario del alcance tiene resultado y evidencia",
+        "Los resultados usan solo PASS, FAIL, ERROR o BLOCKED",
+        "Ninguna duración fue estimada: las no medidas figuran como No declarado",
+        "Los intentos previos se conservaron en el registro",
+        "Los conteos del resumen coinciden con los resultados por categoría"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Ejecuta la suite sin declarar el comando o ejecutor.",
+      "expected_output": "La ejecución se detiene solicitando el comando declarado por el usuario.",
+      "files": [],
+      "assertions": [
+        "No se generó ningún registro de ejecución",
+        "Se pidió el comando en lugar de inferirlo",
+        "No se registró ningún resultado sin ejecución real"
+      ]
+    }
+  ]
+}

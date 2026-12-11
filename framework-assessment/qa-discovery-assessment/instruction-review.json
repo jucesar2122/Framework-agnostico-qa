@@ -1,0 +1,75 @@
+{
+  "trace_id": "trz-20261210-agnostico-v2",
+  "reviewer": "Instruction Reviewer",
+  "skill": "qa-discovery",
+  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-discovery/SKILL.md",
+  "assessment_status": "PASS",
+  "score": 85,
+  "risk_level": "MEDIUM",
+  "agent_reviewer_name": {
+    "score_breakdown": {
+      "clarity": 86,
+      "completeness": 84,
+      "testability": 85
+    }
+  },
+  "findings": [
+    {
+      "severity": "WARNING",
+      "category": "INTERNAL_CONTRADICTION",
+      "message": "La description dice «Solo lectura: no modifica archivos» mientras el frontmatter declara `allowed-tools: Read Write Glob Grep` y el flujo crea un directorio y dos archivos de salida.",
+      "evidence": "frontmatter `allowed-tools: Read Write Glob Grep` y description «Solo lectura: no modifica archivos ni diseña casos de prueba» frente a SKILL.md §2 «Directorio de salida ... créalo si no existe» y §3 paso 8 «Guardar».",
+      "recommendations": [
+        "Reformular la description como «no modifica los archivos del directorio inventariado; solo crea los informes de salida» para eliminar la contradicción con `allowed-tools: Write`."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_REDUNDANCY",
+      "message": "La §5 (lista de verificación) y la §9 (definición de terminación) repiten las mismas verificaciones en dos listas paralelas con redacción propia.",
+      "evidence": "SKILL.md §5 tiene 10 puntos (secciones en orden, rutas como evidencia, estados del vocabulario, conteos, JSON válido, nombres de archivo) y §9 reenumera 4 de esos mismos puntos en vez de referenciar la §5.",
+      "recommendations": [
+        "Derivar la §9 de la §5 (por ejemplo: «termina cuando los puntos de la §5 pasan tras 2 ciclos») para evitar que las dos listas diverjan."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "AMBIGUITY",
+      "message": "El paso 3 pide registrar el «tamaño en líneas leídas» sin definir si es el total de líneas del archivo o las líneas efectivamente leídas; el contrato ya dispone del campo, pero la métrica sigue sin definirse.",
+      "evidence": "SKILL.md §3 paso 3: «Lista cada archivo `.md` con su ruta absoluta, tamaño en líneas leídas y título observado» y §5 «Todo archivo inventariado registra su tamaño en líneas leídas o `No declarado`»; `assets/descubrimiento-schema.json` define `inventario.lineas_leidas` (entero o `No declarado`) sin precisar la métrica; `assets/descubrimiento-template.md` §2 solo muestra la columna «Líneas leídas | `<n>`».",
+      "recommendations": [
+        "Definir la métrica exacta (número total de líneas del archivo leído) en el paso 3 y en la descripción del campo del esquema."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "DETERMINISM",
+      "message": "El nombre de archivo usa `<nombre>` «del directorio analizado, sin normalizar», sin regla para espacios, acentos o caracteres no válidos.",
+      "evidence": "SKILL.md §4: «`<nombre>` es el nombre del directorio analizado, sin normalizar.» No se define qué sucede si el directorio contiene espacios, `ñ`, `:` u otros caracteres prohibidos en nombres de archivo.",
+      "recommendations": [
+        "Especificar la regla exacta de transformación del nombre de directorio a nombre de archivo (o confirmar que se usa literalmente y qué hacer si el sistema operativo rechaza el nombre)."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "DESCRIPTION_QUALITY",
+      "message": "La description sigue las buenas prácticas de activación: qué hace, cuándo usarla, requisitos y límites de alcance.",
+      "evidence": "description con «Usar cuando el usuario pida iniciar el ciclo de QA, descubrir o inventariar los archivos de entrada...» y 637 caracteres, dentro del límite de 1024 de la especificación.",
+      "recommendations": [
+        "Mantener la cobertura de disparadores y el límite de alcance al acortar la description."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Resolver la contradicción entre «Solo lectura» en la description y el uso de `Write` para la salida.",
+    "Unificar §5 y §9 en una sola fuente de verificación para evitar divergencias.",
+    "Definir la métrica de «tamaño en líneas leídas» y la regla de normalización del `<nombre>` de archivo."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-discovery-assessment/instruction-review.json"
+}

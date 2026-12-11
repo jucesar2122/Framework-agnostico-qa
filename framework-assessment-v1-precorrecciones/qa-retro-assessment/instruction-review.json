@@ -1,0 +1,58 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "Instruction Reviewer",
+  "assessment_status": "PARTIAL",
+  "score": 84,
+  "risk_level": "MEDIUM",
+  "findings": [
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_DETERMINISM",
+      "message": "La condición de parada 'el archivo ... no contiene métricas' no define qué métricas son obligatorias ni un umbral mínimo: dos ejecuciones ante el mismo reporte pueden decidir de forma distinta si continúan o se detienen.",
+      "evidence": "SKILL.md, sección '2. Entradas', fila 'Reporte de QA .md o .json' (línea 34): 'o no contiene métricas, detén la ejecución'."
+    },
+    {
+      "severity": "WARNING",
+      "category": "MISSING_OPERATIONAL_GUIDANCE",
+      "message": "El registro de ejecución es opcional, pero el paso 3 deriva de él 'escenarios con más de un intento' y el checklist exige que los conteos del resumen coincidan con las listas. Cuando no se aporta registro, las instrucciones no indican el valor a reportar (contador 0 frente a 'No declarado'), dejando un camino de ejecución sin guía determinista.",
+      "evidence": "SKILL.md, sección 2 (registro de ejecución: 'No', línea 35), sección 3 paso 3 (línea 46), sección 5 (línea 77) y sección 6 (línea 83)."
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_COMPLETENESS",
+      "message": "La fecha de las acciones se recibe como dato del usuario sin formato impuesto en las instrucciones, mientras que el contrato JSON solo acepta 'No declarado' o un patrón AAAA-MM-DD; no se indica cómo normalizar la fecha informada en un formato distinto.",
+      "evidence": "SKILL.md, sección 3 paso 7 (línea 50) y sección 4 (línea 60); assets/retro-schema.json, propiedades.acciones.items.properties.fecha (línea 72)."
+    },
+    {
+      "severity": "INFO",
+      "category": "INSTRUCTION_ORGANIZATION",
+      "message": "Buena estructura ejecutiva: flujo numerado de 11 pasos con orden lógico (validar, leer, producir, verificar, guardar), vocabulario de datos ausentes y checklist previa al guardado con un máximo explícito de 2 ciclos de corrección.",
+      "evidence": "SKILL.md, secciones 3 (líneas 42-54), 5 (líneas 70-79) y 6 (líneas 81-88)."
+    },
+    {
+      "severity": "INFO",
+      "category": "DESCRIPTION_ALIGNMENT",
+      "message": "La descripción es consistente con el cuerpo instruccional: disparadores ('retrospectiva', 'retro', 'lección aprendida', 'cierre del ciclo de QA'), entradas requeridas y límites (no modifica el reporte, no asigna responsables) coinciden con las secciones 1, 2 y 7.",
+      "evidence": "SKILL.md, descripción (línea 3) frente a secciones 1 (líneas 23-26), 2 (líneas 32-40) y 7 (línea 94)."
+    },
+    {
+      "severity": "INFO",
+      "category": "TRIGGER_DESCRIPTION",
+      "message": "La descripción sigue las prácticas de activación: usa imperativo ('Usar cuando el usuario pida...'), lista los términos de disparo, declara requisitos previos y delimita lo que no hace.",
+      "evidence": "SKILL.md, descripción (línea 3); reference/skill_description.md, sección 'Writing effective descriptions'."
+    }
+  ],
+  "recommendations": [
+    "Definir el conjunto mínimo de métricas que el reporte de QA debe contener para superar la validación de entrada (por ejemplo % PASS, recomendación y hallazgos abiertos) y detallar el comportamiento cuando falte alguna.",
+    "Especificar el valor de 'escenarios con más de un intento' cuando no se aporta registro de ejecución (0 explícito o 'No declarado') y alinearlo con el contrato de assets/retro-schema.json.",
+    "Restringir el formato de la fecha de las acciones a AAAA-MM-DD o 'No declarado' en la sección 3, para que el contrato JSON sea siempre satisfacible.",
+    "Mantener el flujo numerado y la checklist de verificación: son la base del determinismo de la skill."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-retro-assessment/instruction-review.json"
+}

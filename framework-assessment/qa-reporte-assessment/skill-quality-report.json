@@ -1,0 +1,65 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-reporte",
+    "report_timestamp": "2026-12-10T21:12:16Z",
+    "assessment_run_id": "trz-20261210-agnostico-v2",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 93,
+    "execution_score": "NOT ASSESSED",
+    "overall_score": 93,
+    "risk_level": "LOW",
+    "recommendation": "APPROVED"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    {
+      "reviewer": "Intent Reviewer",
+      "severity": "INFO",
+      "category": "DESCRIPTION_ACCURACY",
+      "message": "La description declara como entrada requerida 'la ruta del registro de ejecución (.json)', mientras que la sección 2 admite explícitamente 'Registro de ejecución `.json` (o `.md`)' y la búsqueda de candidatos incluye `ejecucion_*.json` y `ejecucion_*.md`. La discrepancia es menor (formato alternativo de la misma entrada) pero hace que el texto de activación no represente con exactitud la entrada real de la skill.",
+      "evidence": "SKILL.md línea 3: 'Requiere la ruta del registro de ejecución (.json)'; sección 2, fila 'Registro de ejecución `.json` (o `.md`)': 'busca `ejecucion_*.json` y `ejecucion_*.md` en el directorio de trabajo'."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "INFO",
+      "category": "REDUNDANCY",
+      "message": "La sección 5 (lista de verificación, 10 puntos) y la sección 9 (definición de terminación, 5 puntos) comparten varios criterios (métricas contra el origen, precedencia de la recomendación, `No declarado`, JSON válido, nombres de archivo). No hay conflicto entre ambas, pero la duplicación puede desincronizarse si solo se actualiza una.",
+      "evidence": "SKILL.md sección 5 (10 puntos) frente a sección 9 (5 puntos con solapamiento)."
+    },
+    {
+      "reviewer": "QA Reviewer",
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "Residuo menor tras la corrección de IDs: el ejemplo de fila de la sección 4 de `assets/reporte-template.md` sigue mostrando solo `GAP-xxx` / `AMB-xxx` y omite `RSK-xxx`, que la skill ahora permite citar. Es un ejemplo ilustrativo, no una restricción del contrato, pero la plantilla no refleja los tres tipos de ID vigentes.",
+      "evidence": "assets/reporte-template.md línea 40: `| `GAP-xxx` / `AMB-xxx` | | | | |` frente a SKILL.md sección 3, paso 5 y sección 5 (`GAP-xxx`, `RSK-xxx` o `AMB-xxx`)."
+    }
+  ],
+  "recommended_actions": [
+    "Mencionar en la description que el registro de ejecución puede ser `.json` o `.md`, igual que en la sección 2, para que el texto de activación represente la entrada real.",
+    "Unificar los criterios duplicados entre la sección 5 (checklist) y la sección 9 (terminación) para mantener una sola fuente de verdad.",
+    "Añadir `RSK-xxx` al ejemplo de fila de la sección 4 de `assets/reporte-template.md` para que la plantilla refleje los tres tipos de ID que la skill permite citar."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-reporte-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

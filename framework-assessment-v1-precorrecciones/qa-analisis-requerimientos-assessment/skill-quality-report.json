@@ -1,0 +1,57 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-analisis-requerimientos",
+    "report_timestamp": "2026-12-10T20:35:05Z",
+    "assessment_run_id": "trz-20261210-agnostico",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 82,
+    "execution_score": null,
+    "overall_score": 82,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED WITH IMPROVEMENTS"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    "[QA Reviewer | ERROR | OUTPUT_CONTRACT] El esquema JSON exige `datos_ausentes`, pero la plantilla Markdown no tiene ninguna sección donde registrarlo, por lo que la verificación «el .json coincide con el .md» es inverificable.",
+    "[QA Reviewer | WARNING | OUTPUT_CONTRACT] Las preguntas con opción `C)` admitidas por la taxonomía no son representables en la plantilla ni verificables en el esquema.",
+    "[QA Reviewer | WARNING | EVALUATION_METHODOLOGY] El criterio de conteos no cubre las preguntas: la checklist exige verificar preguntas pero el resumen no tiene métrica de preguntas que confrontar.",
+    "[Instruction Reviewer | WARNING | INTERNAL_CONTRADICTION] El flujo ordena «Abre la fuente» de UI, pero `allowed-tools` no incluye ninguna herramienta de navegación y la skill no define cómo proceder si el harness no la pre-aprueba.",
+    "[Instruction Reviewer | WARNING | INSTRUCTION_CONFLICT] La taxonomía permite una tercera opción `C)` en las preguntas, pero la plantilla obligatoria solo dispone de columnas Opción A) y Opción B).",
+    "[Instruction Reviewer | WARNING | INSTRUCTION_REDUNDANCY] La §7 (gotchas) y la §8 (ejemplos) enuncian parcialmente las mismas reglas con dos redacciones distintas.",
+    "[Intent Reviewer | WARNING | METADATA_CONSISTENCY] La metadata declara una herramienta de navegación en modo lectura que no aparece en `allowed-tools`.",
+    "[Intent Reviewer | WARNING | OBJECTIVE_CLARITY] No existe una sección explícita de criterios de terminación (QA gate), a diferencia de las skills hermanas.",
+    "[Intent Reviewer | INFO | DESCRIPTION_CLARITY] La description promete «preguntas para el Product Owner» sin matizar que solo se generan bajo condiciones específicas."
+  ],
+  "recommended_actions": [
+    "Sincronizar `datos_ausentes` entre el esquema JSON y la plantilla Markdown.",
+    "Hacer representables y verificables las preguntas con opción `C)` en ambos formatos.",
+    "Resolver el conflicto entre el paso 4 (abrir la fuente de UI) y `allowed-tools` (agrupa los hallazgos de Intent e Instruction Reviewer).",
+    "Completar la metodología de verificación de conteos con las preguntas o acotar la checklist.",
+    "Añadir una sección explícita de criterios de terminación de la etapa.",
+    "Reducir la duplicación entre gotchas y ejemplos para disminuir el consumo de contexto.",
+    "Matizar en la description que las preguntas para el Product Owner son condicionales."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-analisis-requerimientos-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "skill_name": "qa-planificacion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Genera el plan de pruebas y los casos de prueba a partir del informe de análisis en <ruta .md o .json indicada por el usuario>.",
+      "expected_output": "Los archivos plan_pruebas_<nombre>_<AAAA-MM-DD>.md y .json con alcance, estrategia, resumen, casos trazables y pendientes.",
+      "files": [],
+      "assertions": [
+        "Se generaron los dos archivos de salida con el nombre y la fecha indicados en la sección 4 del SKILL.md",
+        "El archivo .json es JSON válido y cumple el contrato de assets/plan-schema.json",
+        "Todo caso tiene ID CP-nnn, precondiciones, pasos y resultado esperado observable",
+        "Todo caso cita su origen: ID de requisito, GAP-xxx, RSK-xxx o sección",
+        "Ningún gap se convirtió en caso: los abiertos están en pendientes con su ID",
+        "La prioridad de cada caso sigue la regla fija de la sección 3.5 del SKILL.md",
+        "Los conteos del resumen coinciden con los casos y pendientes del plan",
+        "Los datos de prueba son sintéticos y no hay credenciales ni datos personales reales"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Genera el plan de pruebas sin proporcionar el informe de análisis.",
+      "expected_output": "La ejecución se detiene informando que se requiere el informe de análisis.",
+      "files": [],
+      "assertions": [
+        "No se generó ningún archivo de salida",
+        "Se informó la entrada obligatoria faltante",
+        "No se inventó ningún caso de prueba"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "QA Reviewer",
+  "assessment_status": "PASS",
+  "score": 88,
+  "risk_level": "LOW",
+  "score_breakdown": {
+    "context_quality": 90,
+    "progressive_disclosure": 92,
+    "hallucination_prevention": 94,
+    "output_contract": 84,
+    "evaluation_methodology": 86,
+    "testability": 86
+  },
+  "findings": [
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El contrato `assets/reporte-schema.json` acepta IDs de hallazgo `RSK-xxx` (patrón `^(GAP|RSK|AMB)-[0-9]{3}$`), pero la skill solo define y exige citar `GAP-xxx` y `AMB-xxx`. El schema admite un tipo de hallazgo que el flujo y la checklist nunca producen ni explican, ampliando el contrato más allá de la especificación de la skill.",
+      "evidence": "assets/reporte-schema.json, `hallazgos_abiertos.items.properties.id.pattern`; SKILL.md sección 3, paso 5 y sección 5 ('Los hallazgos abiertos citan su `GAP-xxx` o `AMB-xxx`').",
+      "recommendations": [
+        "Acotar el patrón del schema a `^(GAP|AMB)-[0-9]{3}$` o documentar en la skill qué es un `RSK-xxx` y cuándo se emite, para que contrato y flujo cubran el mismo conjunto."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "No se define qué hacer cuando los conteos por categoría del registro de origen son incoherentes (p. ej. `pass + fail + error + blocked` distinto de `alcance_total`). La checklist exige que cada métrica coincida con los conteos, pero no especifica si se detiene el reporte, se marca `No declarado` o se propagan los valores tal cual, dejando la validación de integridad indeterminada.",
+      "evidence": "SKILL.md sección 3, paso 3 (fórmula usa `alcance_total`) y sección 5 ('Cada métrica coincide con los conteos del registro de ejecución'); ninguna sección trata la inconsistencia entre subtotales y total en el registro de origen.",
+      "recommendations": [
+        "Añadir una regla explícita de validación de integridad del registro de origen (p. ej. detener e informar si `pass + fail + error + blocked ≠ alcance_total`) en la sección 3 o la sección 5."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Mecanismos de prevención de alucinación sólidos: vocabulario cerrado para datos ausentes (`No declarado`, `No disponible`, `[dato omitido]`), regla de trazabilidad ('toda cifra traza a su archivo de origen'), prohibición de rellenar entradas faltantes con ceros o estimaciones y gotchas que distinguen cero de no evaluado.",
+      "evidence": "SKILL.md secciones 1 ('una métrica que no se puede rastrear ... es una opinión'), 6, 7 (columna 'No hará') y 8 ('Cero frente a no evaluado').",
+      "recommendations": []
+    },
+    {
+      "severity": "INFO",
+      "category": "EXECUTION_DETERMINISM",
+      "message": "Reglas de decisión completamente especificadas: precedencia de recomendación de 4 reglas con parada en la primera que cumple y motivo documentado, fórmula de porcentaje con redondeo a 1 decimal, caso de denominador cero definido y enumeraciones del schema (`recomendacion.valor`, `regla_aplicada` 1-4) exactamente alineadas con las reglas de la sección 3.6.",
+      "evidence": "SKILL.md sección 3, pasos 3 y 6; assets/reporte-schema.json: enums de `recomendacion.valor` idénticos a los cuatro valores de la sección 3.6 y `regla_aplicada` con `minimum: 1, maximum: 4`.",
+      "recommendations": []
+    },
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "Contrato de salida coherente entre plantilla y schema: las secciones del `.md` tienen contrapartida en el `.json` (`metricas`, `cobertura`, `hallazgos_abiertos`, `recomendacion`, `datos_ausentes`), la plantilla añade columna 'Origen' por métrica para trazabilidad y `additionalProperties: false` impide campos no previstos.",
+      "evidence": "assets/reporte-template.md secciones 1-6; assets/reporte-schema.json con `required` y `additionalProperties: false` en todos los objetos.",
+      "recommendations": []
+    },
+    {
+      "severity": "INFO",
+      "category": "TESTABILITY",
+      "message": "Estrategia de verificación objetiva: checklist de 9 puntos comprobables (coincidencia de métricas, fórmula aplicada, trazabilidad, precedencia con regla mostrada, `No declarado` en ausentes, JSON válido y coincidente), definición de terminación en la sección 9 y bucle de corrección acotado a 2 ciclos.",
+      "evidence": "SKILL.md secciones 5 y 9; sección 3, paso 8 ('Máximo 2 ciclos de corrección').",
+      "recommendations": []
+    },
+    {
+      "severity": "INFO",
+      "category": "PROGRESSIVE_DISCLOSURE",
+      "message": "Descubrimiento progresivo correcto: plantilla y contrato JSON se cargan bajo demanda desde `assets/` con uso explícito en el flujo (paso 7 y sección 10), y `SKILL.md` tiene 121 líneas, por debajo del límite recomendado de 500. Las entradas opcionales (plan, informe) solo se procesan si se aportan.",
+      "evidence": "SKILL.md sección 3, paso 7 y sección 10 'Recursos'; conteo de líneas de SKILL.md = 121.",
+      "recommendations": []
+    }
+  ],
+  "recommendations": [
+    "Acotar el patrón de IDs del schema a `GAP|AMB` o documentar `RSK-xxx` en la skill, alineando contrato y flujo.",
+    "Añadir una regla explícita de validación de integridad del registro de origen cuando los subtotales por categoría no coincidan con `alcance_total`."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-reporte-assessment/qa-review.json"
+}

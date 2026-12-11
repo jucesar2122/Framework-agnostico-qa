@@ -1,0 +1,62 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "Intent Reviewer",
+  "assessment_status": "PASS",
+  "score": 87,
+  "risk_level": "MEDIUM",
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "OBJECTIVE_CLARITY",
+      "message": "El propósito, el alcance dentro/fuera y las razones de cada límite están declarados explícitamente en la sección 1, y la descripción del frontmatter indica qué hace la skill y cuándo usarla.",
+      "evidence": "SKILL.md líneas 3 (description: 'Refina los casos de prueba de la etapa de planificación... Usar cuando el usuario pida refinar, depurar, consolidar o revisar...') y líneas 15-29 (sección 1 Alcance con 'Dentro del alcance', 'Fuera del alcance' y 'Por qué').",
+      "recommendations": [
+        "Mantener la estructura de alcance con justificación 'Por qué' como patrón de referencia para las demás skills."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "SUCCESS_CRITERIA",
+      "message": "Los criterios de éxito están definidos de forma verificable en la sección 9 (Definición de terminación), con condiciones observables y una regla de parada ante fallos.",
+      "evidence": "SKILL.md líneas 105-115: 'La skill termina cuando: el informe .md y el .json existen... Si algún punto falla tras 2 ciclos de corrección, no se guarda nada.'",
+      "recommendations": [
+        "Sin cambios: los criterios de terminación ya son observables y comprobables."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "OBJECTIVE_CLARITY",
+      "message": "El objetivo de reordenación depende de una regla externa no incluida en la skill ('la regla de prioridad de Planificación'), lo que deja la intención parcialmente fuera del documento aunque la sección 3.5 sí define el orden operativo (Alta, Media, Baja y después ID).",
+      "evidence": "SKILL.md línea 20 ('Reordenar por la regla de prioridad de Planificación.') frente a línea 50 ('Ordena los casos por prioridad (Alta, Media, Baja) y, dentro de cada nivel, por ID.'); no hay archivo references/ en la skill (solo SKILL.md, assets/ y evals/).",
+      "recommendations": [
+        "Declarar en la sección 1 que la regla de prioridad operativa es la de la sección 3.5, o adjuntar un archivo references/ con la regla de Planificación y su condición de carga."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "METADATA_CONSISTENCY",
+      "message": "La metadata es consistente con el cuerpo: name coincide con el nombre del directorio, stage 'refinamiento' coincide con el título 'etapa 03' y la description no promete capacidades ajenas (no diseña escenarios ni ejecuta pruebas).",
+      "evidence": "SKILL.md líneas 1-9 (name: qa-refinamiento, metadata.stage: 'refinamiento') y línea 11 ('# Refinamiento de casos (etapa 03)'); línea 3 ('No diseña escenarios de automatización ni ejecuta pruebas.') coincide con las secciones 1 y 7.",
+      "recommendations": [
+        "Sin cambios: la coherencia metadata/cuerpo está verificada."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Declarar en la skill la regla de prioridad de Planificación (o referenciarla con un archivo references/ y su condición de carga) para eliminar la dependencia de conocimiento externo en el objetivo de reordenación.",
+    "Mantener la estructura actual de alcance, criterios de terminación y coherencia metadata/cuerpo, que cumplen la especificación de skill."
+  ],
+  "agent_reviewer_name": "intent-reviewer",
+  "score_breakdown": {
+    "clarity": 88,
+    "completeness": 86,
+    "testability": 87
+  },
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-refinamiento-assessment/intent-review.json"
+}

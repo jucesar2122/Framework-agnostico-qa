@@ -1,0 +1,58 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "QA Reviewer",
+  "assessment_status": "PARTIAL",
+  "score": 82,
+  "risk_level": "MEDIUM",
+  "findings": [
+    {
+      "severity": "ERROR",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El contrato assets/retro-schema.json exige resumen.hallazgos_abiertos y resumen.escenarios_reintentados como enteros >= 0 sin alternativa, pero la skill declara el registro de ejecución como opcional y su vocabulario de datos ausentes obliga a 'No declarado'. En el escenario soportado sin registro de ejecución, el .json o viola el esquema o la skill debe inventar un conteo, contradiciendo su propia regla de no inventar datos.",
+      "evidence": "assets/retro-schema.json líneas 15-22 ('hallazgos_abiertos': integer minimum 0; 'escenarios_reintentados': integer minimum 0, ambos en required de resumen); SKILL.md sección 2 línea 35 (registro de ejecución: obligatoria 'No'), sección 6 (vocabulario 'No declarado') y sección 5 línea 78 ('El .json es válido')."
+    },
+    {
+      "severity": "WARNING",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "El checklist exige 'Los conteos del resumen coinciden con las listas', pero no se define la fuente de hallazgos_abiertos ni cómo se contabilizan cuando el reporte no los declara explícitamente; el criterio de aceptación no es verificable de forma unívoca por un revisor externo.",
+      "evidence": "SKILL.md sección 5 (línea 77) y sección 3 paso 2 (línea 45, 'Extrae métricas, recomendación, hallazgos abiertos y origen de cada cifra')."
+    },
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_DETERMINISM",
+      "message": "La regla de verificación 'máximo 2 ciclos de corrección y luego no guardar nada' no indica qué hacer con los archivos ya escritos si el primer ciclo guardó parcialmente: la sección 4 prohíbe borrar, pero el paso 10 exige no guardar nada, dejando sin resolver un caso de estado intermedio.",
+      "evidence": "SKILL.md sección 3 paso 10 (línea 53) y sección 4 (línea 68, 'sin borrar ni modificar nada')."
+    },
+    {
+      "severity": "INFO",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Prevención de alucinación sólida: toda causa exige evidencia o queda 'No declarado', todo punto cita métrica/ID de escenario/hallazgo, las acciones trazan a un evidencia_id y existe vocabulario cerrado para datos ausentes y datos sensibles.",
+      "evidence": "SKILL.md secciones 3 (pasos 4-7), 6 (líneas 81-88) y 7 ('Citar la evidencia de cada punto')."
+    },
+    {
+      "severity": "INFO",
+      "category": "PROGRESSIVE_DISCLOSURE",
+      "message": "Contexto eficiente y descubrimiento progresivo: SKILL.md con 117 líneas concentra el flujo esencial y externaliza la plantilla y el contrato de salida en assets/ referenciados explícitamente en la sección 10, con condición de carga clara (paso 9).",
+      "evidence": "SKILL.md sección 10 (líneas 114-117); assets/retro-template.md y assets/retro-schema.json referenciados en paso 9 (línea 52)."
+    },
+    {
+      "severity": "INFO",
+      "category": "TESTABILITY",
+      "message": "Alta testabilidad general: la definición de terminación lista cinco condiciones observables (archivos existentes, .json válido, evidencia en todo punto, conteos coincidentes, nombres de archivo) verificables sin ejecutar la skill.",
+      "evidence": "SKILL.md sección 9 (líneas 102-112)."
+    }
+  ],
+  "recommendations": [
+    "Ampliar assets/retro-schema.json para permitir 'No declarado' en hallazgos_abiertos y escenarios_reintentados, o exigir en la skill que esos datos siempre estén presentes en el reporte de entrada, de modo que el contrato sea siempre satisfacible.",
+    "Definir en la skill la fuente y el método de cálculo de cada conteo del resumen, para que la verificación del checklist sea objetiva y reproducible.",
+    "Aclarar en la sección 3 el procedimiento de rollback o de no escritura parcial cuando fallan los 2 ciclos de corrección, sin entrar en conflicto con la prohibición de borrar de la sección 4.",
+    "Añadir una validación automática (script o reglas explícitas) que compruebe el .json contra el esquema y los conteos contra las listas, en lugar de depender solo del recorrido manual del checklist."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-retro-assessment/qa-review.json"
+}

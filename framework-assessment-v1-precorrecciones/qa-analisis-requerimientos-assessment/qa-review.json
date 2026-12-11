@@ -1,0 +1,75 @@
+{
+  "trace_id": "trz-20261210-agnostico",
+  "reviewer": "QA Reviewer",
+  "skill": "qa-analisis-requerimientos",
+  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-analisis-requerimientos/SKILL.md",
+  "assessment_status": "PARTIAL",
+  "score": 78,
+  "risk_level": "MEDIUM",
+  "agent_reviewer_name": {
+    "score_breakdown": {
+      "context_quality": 84,
+      "output_contract": 68,
+      "testability": 82
+    }
+  },
+  "findings": [
+    {
+      "severity": "ERROR",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El esquema JSON exige `datos_ausentes`, pero la plantilla Markdown no tiene ninguna sección donde registrarlo, por lo que la verificación «el .json coincide con el .md» es inverificable.",
+      "evidence": "`assets/report-schema.json` `required: [..., \"veredicto\"]` incluye `datos_ausentes`; `assets/report-template.md` solo define §1 Contexto, §2 Resumen, §3 Gaps, §4 Riesgos, §5 Ambigüedades, §6 Preguntas y §7 Síntesis, sin tabla de datos ausentes; SKILL.md §5 exige «Lo ausente usa los valores de la sección 6» y «El `.json` es válido y sus métricas, veredicto e IDs coinciden con el `.md`».",
+      "recommendations": [
+        "Añadir una sección «Datos ausentes» a la plantilla o eliminar `datos_ausentes` del esquema si la información se captura solo en el `.json`."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "Las preguntas con opción `C)` admitidas por la taxonomía no son representables en la plantilla ni verificables en el esquema.",
+      "evidence": "`references/taxonomia.md` §7 permite «puede añadir `C)`»; `assets/report-template.md` §6 solo tiene columnas Opción A) y Opción B); `report-schema.json` `preguntas.items.opciones` solo exige `minItems: 2` sin tope, creando asimetría entre `.md` y `.json`.",
+      "recommendations": [
+        "Añadir la columna «Opción C)» a la plantilla y documentar en el esquema que las opciones se escriben con el prefijo `A)`/`B)`/`C)`."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "El criterio de conteos no cubre las preguntas: la checklist exige verificar preguntas pero el resumen no tiene métrica de preguntas que confrontar.",
+      "evidence": "SKILL.md §5 «Los conteos del resumen coinciden con las filas de las matrices»; `report-template.md` §2 Resumen no incluye fila de preguntas totales y `report-schema.json` `resumen` no define `preguntas_total`.",
+      "recommendations": [
+        "Añadir «Preguntas totales» al resumen de plantilla y esquema, o acotar la checklist a las tres matrices con hallazgos."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Prevención de alucinación robusta: toda observación requiere evidencia leída y lo ausente usa vocabulario cerrado.",
+      "evidence": "SKILL.md §3 paso 5 «Registra cada discrepancia con cita textual o sección»; paso 4 «Solo cuenta como observación lo que efectivamente se leyó»; §6 vocabulario (`No declarado`, `No disponible`, `No verificado: ...`); §7 «No describas lo que la pantalla «debería» mostrar».",
+      "recommendations": [
+        "Mantener el requisito de cita textual/sección como evidencia mínima de cada hallazgo."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "PROGRESSIVE_DISCLOSURE",
+      "message": "Contexto compacto con material de referencia cargado bajo demanda y condición explícita.",
+      "evidence": "SKILL.md de 133 líneas (<500); línea 15 y §3 pasos 6-7 referencian `references/taxonomia.md` con la instrucción «Léelo antes de clasificar cualquier hallazgo»; plantilla y esquema en `assets/`.",
+      "recommendations": [
+        "Conservar la carga condicionada de la taxonomía y de los assets."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Sincronizar `datos_ausentes` entre el esquema JSON y la plantilla Markdown.",
+    "Hacer representables y verificables las preguntas con opción `C)` en ambos formatos.",
+    "Completar la metodología de verificación de conteos con las preguntas o acotar la checklist."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-analisis-requerimientos-assessment/qa-review.json"
+}

@@ -1,0 +1,52 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-planificacion",
+    "report_timestamp": "2026-12-10T22:15:00Z",
+    "assessment_run_id": "trz-20261210-agnostico-v2",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 88,
+    "execution_score": null,
+    "overall_score": 88,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    "[Intent Reviewer | WARNING | DESCRIPTION_CLARITY] La description no menciona el resumen `.json` que la skill genera además del plan `.md`.",
+    "[Instruction Reviewer | WARNING | AMBIGUITY] La validación de entrada exige detectar «que no es un informe de análisis» sin definir criterios observables.",
+    "[Instruction Reviewer | WARNING | DETERMINISM] La regla de prioridad no declara precedencia cuando un caso cumple criterios de dos niveles.",
+    "[QA Reviewer | WARNING | DETERMINISM] El solape Alta/Media hace variables entre ejecuciones los conteos `prioridad_alta`/`prioridad_media` del resumen.",
+    "[QA Reviewer | WARNING | OUTPUT_CONTRACT] `casos[].datos` existe en el esquema pero la plantilla no tiene columna de datos, por lo que la verificación «datos sintéticos» no es contrastable en el `.md`."
+  ],
+  "recommended_actions": [
+    "Declarar el desempate de la regla de prioridad (p. ej. «aplica el nivel más alto entre flujo y hallazgo») para hacer reproducibles la clasificación y los conteos (agrupa Instruction y QA Reviewer).",
+    "Definir un criterio observable para reconocer un informe de análisis válido en la validación de entrada.",
+    "Representar `casos[].datos` en la plantilla o acotar la verificación de datos sintéticos al `.json`.",
+    "Mencionar en la description el resumen JSON como segundo entregable.",
+    "Corregir la clave `includo` del esquema o documentar su alias con la plantilla.",
+    "Añadir el campo opcional `license` al frontmatter."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-planificacion-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

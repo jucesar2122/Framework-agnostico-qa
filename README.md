@@ -9,7 +9,7 @@ No contiene datos de ningún proyecto concreto. Los datos entran como entrada.
 ## Autor
 
 **Julio Delamar** — QA Engineer
-Taller de TesteandoYa LLC
+Taller TesteandoYa LLC
 Especialidad: Automatización E2E, Shift-Left Testing & Playwright
 
 ## Fuente de la información

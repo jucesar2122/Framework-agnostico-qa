@@ -126,5 +126,5 @@ El usuario indicó que después se crearán los agentes principales y los sub ag
 - `references\taxonomia.md`, `assets\report-template.md`, `assets\report-schema.json` de la skill de ejemplo (referenciados por la skill, no disponibles).
 - ~~Skills de cada etapa~~ — creadas: `C:\Framework-Agnostico-QA\skills\` (10 skills con el patrón de SQAF).
 - ~~Certificación SQAF de cada skill~~ — ejecutada (2 rondas; ronda 2 en `framework-assessment\`, ronda 1 archivada en `framework-assessment-v1-precorrecciones\`).
-- ~~Validación de punta a punta~~ — piloto completo del ciclo 00–09 con el proyecto Sauce Demo (`C:\Sauce-Demo`): 9 etapas PASS, etapa 09 bloqueada por falta de suite; 7 hallazgos de las skills corregidos tras el piloto.
+- ~~Validación de punta a punta~~ — piloto completo del ciclo 00–09 con el proyecto Sauce Demo (`C:\Sauce-Demo`): ciclo 1 detenido en 05–09 por falta de suite (gates funcionando); ciclo 2 con suite E2E Playwright (15/15 PASS) → **10/10 etapas PASS**; 7 hallazgos de las skills corregidos tras el piloto. Detalle en `CIERRE-PROYECTO.md`.
 - Pendiente: crear los agentes (sección 8) y, si se desea desbloquear la etapa 09 en futuros ciclos, contar con una suite de pruebas real en el proyecto bajo prueba.

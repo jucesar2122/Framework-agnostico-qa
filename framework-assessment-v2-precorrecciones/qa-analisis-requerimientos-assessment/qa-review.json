@@ -1,0 +1,84 @@
+{
+  "trace_id": "trz-20261210-agnostico-v2",
+  "reviewer": "QA Reviewer",
+  "skill": "qa-analisis-requerimientos",
+  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-analisis-requerimientos/SKILL.md",
+  "assessment_status": "PASS",
+  "score": 84,
+  "risk_level": "MEDIUM",
+  "agent_reviewer_name": {
+    "score_breakdown": {
+      "context_quality": 85,
+      "output_contract": 80,
+      "testability": 87
+    }
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "OUTPUT_CONTRACT",
+      "message": "La paridad `.md`/`.json` de los datos ausentes y la síntesis del veredicto está restaurada: sección en la plantilla y campos obligatorios en el esquema.",
+      "evidence": "`assets/report-template.md` §7 «Síntesis del veredicto» y §8 «Datos ausentes» frente a `assets/report-schema.json` `required: [..., \"sintesis_veredicto\", \"datos_ausentes\"]` con `sintesis_veredicto` tipo string («Debe indicar que el veredicto es preliminar») y `datos_ausentes.items.valor.const: \"No declarado\"`; SKILL.md §5 exige «su síntesis indica que es preliminar».",
+      "recommendations": [
+        "Mantener la obligatoriedad de `sintesis_veredicto` y `datos_ausentes` en el esquema y la sección correspondiente en la plantilla."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "Las preguntas con opción `C)` admitidas por la taxonomía no son representables en la plantilla ni verificables en el `.md`.",
+      "evidence": "`references/taxonomia.md` §7 permite «puede añadir `C)`»; `assets/report-template.md` §6 solo tiene columnas Opción A) y Opción B); `report-schema.json` `preguntas.items.opciones` solo exige `minItems: 2` sin tope, creando asimetría entre `.md` y `.json`.",
+      "recommendations": [
+        "Añadir la columna «Opción C)» a la plantilla y documentar en el esquema que las opciones se escriben con el prefijo `A)`/`B)`/`C)`."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "CONTEXT_EFFICIENCY",
+      "message": "El gate de la etapa se resuelve mediante una ruta absoluta fuera del directorio de la skill, lo que rompe la portabilidad del contrato de terminación.",
+      "evidence": "SKILL.md §10: «El QA gate de Análisis (`C:\\Framework-Agnostico-QA\\gates\\qa-gates.md`, sección 1) es: informe de Gaps y Riesgos generado y verificado...»; el archivo existe en el entorno actual pero no se puede resolver si el proyecto se cloniza en otra ruta; las buenas prácticas de la skill recomiendan rutas relativas al root de la skill.",
+      "recommendations": [
+        "Reproducir el enunciado del gate dentro de la §10 (criterio autocontenido) o referenciarlo con una ruta relativa al proyecto."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "El criterio de conteos está acotado explícitamente a las tres matrices, con total verificable.",
+      "evidence": "SKILL.md §5: «Los conteos del resumen coinciden con las filas de las matrices, y el total es la suma de los tres grupos»; `report-schema.json` `resumen.total_hallazgos` describe «gaps_total + riesgos_total + ambiguedades_total»; checklist de 12 puntos con máximo 2 ciclos de corrección.",
+      "recommendations": [
+        "Conservar la acotación a las tres matrices y la fórmula explícita de `total_hallazgos`."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Prevención de alucinación robusta: toda observación requiere evidencia leída y lo ausente usa vocabulario cerrado.",
+      "evidence": "SKILL.md §3 paso 5 «Registra cada discrepancia con cita textual o sección»; paso 4 «Solo cuenta como observación lo que efectivamente se leyó»; §6 vocabulario (`No declarado`, `No disponible`, `No verificado: ...`); §7 «No describas lo que la pantalla «debería» mostrar».",
+      "recommendations": [
+        "Mantener el requisito de cita textual/sección como evidencia mínima de cada hallazgo."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "PROGRESSIVE_DISCLOSURE",
+      "message": "Contexto compacto con material de referencia cargado bajo demanda y condición explícita.",
+      "evidence": "SKILL.md de 152 líneas (<500); línea 15 y §3 pasos 6-7 referencian `references/taxonomia.md` con la instrucción «Léelo antes de clasificar cualquier hallazgo»; plantilla y esquema en `assets/`.",
+      "recommendations": [
+        "Conservar la carga condicionada de la taxonomía y de los assets."
+      ]
+    }
+  ],
+  "recommendations": [
+    "Hacer representables y verificables las preguntas con opción `C)` en ambos formatos.",
+    "Sustituir la ruta absoluta al QA gate por un criterio autocontenido o una ruta relativa.",
+    "Mantener la obligatoriedad de `sintesis_veredicto` y `datos_ausentes` en el contrato."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifact": "framework-assessment/qa-analisis-requerimientos-assessment/qa-review.json"
+}

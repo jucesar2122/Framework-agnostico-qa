@@ -1,7 +1,7 @@
 # Registro de ejecución
 
 - **Suite:** `<ruta declarada>`
-- **Entorno:** `<declarado>`
+- **Entorno:** `<declarado>` | `No declarado`
 - **Alcance:** `todos` | `<lista ESC-nnn>`
 - **Intento:** `<n>`
 - **Fecha:** `<AAAA-MM-DD>`
@@ -18,7 +18,19 @@
 | BLOCKED | `<n>` |
 | Duración total | `<medida>` | `No declarado` |
 
-## 2. Resultados
+## 2. Cambios desde la ejecución anterior
+
+| Componente | Qué cambió |
+|---|---|
+| Código | `<qué cambió>` | `Sin cambios` | `Sin ejecución anterior` |
+| Configuración | `<qué cambió>` | `Sin cambios` | `Sin ejecución anterior` |
+| Datos | `<qué cambió>` | `Sin cambios` | `Sin ejecución anterior` |
+| Entorno | `<qué cambió>` | `Sin cambios` | `Sin ejecución anterior` |
+
+Si no cambió nada: todos los valores `Sin cambios`.
+Si es el intento 1 (sin ejecución anterior): todos los valores `Sin ejecución anterior`.
+
+## 3. Resultados
 
 | ESC | Prueba (identificador) | Resultado | Intento | Duración (s) | Evidencia | Nota |
 |---|---|---|---|---|---|---|
@@ -26,7 +38,7 @@
 
 Si no hay: `Sin resultados`.
 
-## 3. Intentos anteriores
+## 4. Intentos anteriores
 
 | ESC | Intento | Resultado | Fecha |
 |---|---|---|---|
@@ -34,7 +46,7 @@ Si no hay: `Sin resultados`.
 
 Si no hay: `Sin intentos previos`.
 
-## 4. Incidencias de ejecución
+## 5. Incidencias de ejecución
 
 | Descripción | Escenarios afectados | Categoría |
 |---|---|---|
@@ -42,7 +54,7 @@ Si no hay: `Sin intentos previos`.
 
 Si no hay: `Sin incidencias`.
 
-## 5. Datos ausentes
+## 6. Datos ausentes
 
 | Dato | Valor |
 |---|---|

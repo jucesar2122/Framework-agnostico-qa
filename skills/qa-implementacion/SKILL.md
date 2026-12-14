@@ -2,7 +2,7 @@
 name: qa-implementacion
 description: Implementa la automatización de los escenarios aprobados en el Gate humano, sin nombrar herramientas: el framework de automatización, el lenguaje y la ruta de la suite se reciben como entrada, y la skill produce el código, el mapeo escenario-archivo y el registro de datos sintéticos. Usar cuando el usuario pida automatizar los escenarios aprobados, crear la suite de automatización, implementar los casos automatizados o escribir las pruebas de la etapa de implementación. Requiere la ruta de los escenarios aprobados (.json), el nombre de la herramienta de automatización y la ruta absoluta de la suite. No ejecuta pruebas ni aprueba escenarios.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   stage: "implementacion"
 compatibility: Requiere lectura y escritura de archivos locales y ejecución del agente en la ruta de la suite.
 allowed-tools: Read Write Glob Grep
@@ -44,7 +44,7 @@ Esta skill convierte los escenarios aprobados en pruebas automatizadas dentro de
 ## 3. Flujo de ejecución
 
 1. **Validar entradas.** Aplica la sección 2. No inicies sin las tres entradas obligatorias.
-2. **Leer los escenarios aprobados.** Descarta los estados `pendiente`, `propuesto` y `rechazado`. Si no queda ninguno aprobado, informa y detente.
+2. **Leer los escenarios aprobados, antes que la suite.** Descarta los estados `pendiente`, `propuesto` y `rechazado`. Si no queda ninguno aprobado, informa y detente. **Por qué (orden Planner):** primero las reglas de negocio, después el código; si se lee la suite antes, lo que ella no cubre se vuelve el comportamiento esperado y el hueco desaparece del mapeo.
 3. **Inventariar la suite.** Lee la ruta indicada y registra la estructura existente para seguir sus convenciones (carpetas, patrones de nombre, formas de aserción). Deja constancia de cada convención observada en la sección «Convenciones observadas en la suite» / el campo `convenciones` de la salida, con el archivo que la evidencia; si no se pudo observar ninguna, registra `No disponible`. **Por qué:** pruebas que no siguen la convención del repo no se mantienen.
 4. **Implementar un escenario = una prueba.** Para cada escenario `ESC-nnn`:
    - identificador estable y único que incluya el ID del escenario;
@@ -84,6 +84,9 @@ La salida incluye el código escrito en la ruta de la suite y dos archivos de re
 - [ ] Los datos de prueba son sintéticos.
 - [ ] La herramienta declarada en el mapeo es la recibida como entrada.
 - [ ] Los conteos del resumen coinciden con el mapeo.
+- [ ] El conteo cuadra: escenarios aprobados = implementados + no implementados, y los tres números están en el registro.
+- [ ] Ninguna prueba quedó deshabilitada, saltada (`skip`/`xfail`) ni sin aserción.
+- [ ] Ningún escenario quedó solo documentado: todos terminan en `implementado` o `no implementado` con motivo.
 - [ ] El `.json` es válido y coincide con el `.md`.
 - [ ] Los nombres de archivo siguen la sección 4.
 
@@ -100,13 +103,16 @@ La salida incluye el código escrito en la ruta de la suite y dos archivos de re
 
 | Debe | Debería | Podría | No hará |
 |---|---|---|---|
-| Recibir la herramienta como entrada. Usar solo datos sintéticos. Toda prueba referencia `ESC-nnn` y `CP-xxx`. Verificar la lista de la sección 5 antes de guardar. | Seguir las convenciones existentes de la suite. Mantener las pruebas independientes. | Reutilizar utilidades comunes ya existentes en la suite. | Nombrar o elegir una herramienta de automatización. Implementar escenarios no aprobados. Usar credenciales o datos reales. Ejecutar la suite. Sobrescribir sin confirmación. |
+| Recibir la herramienta como entrada. Usar solo datos sintéticos. Toda prueba referencia `ESC-nnn` y `CP-xxx`. Contar aprobados = implementados + no implementados antes de guardar. Verificar la lista de la sección 5 antes de guardar. | Seguir las convenciones existentes de la suite. Mantener las pruebas independientes. | Reutilizar utilidades comunes ya existentes en la suite. | Nombrar o elegir una herramienta de automatización. Implementar escenarios no aprobados. Dejar pruebas deshabilitadas, saltadas o sin aserción. Usar credenciales o datos reales. Ejecutar la suite. Sobrescribir sin confirmación. |
 
 ## 8. Gotchas
 
 - **Aprobado antes que implementado.** Solo se implementa `estado: aprobado`; el resto se ignora y se informa.
 - **Identificador estable.** Si el identificador cambia entre ejecuciones, la trazabilidad del mapeo se rompe.
 - **No implementado no es fallo.** Un escenario sin implementar se declara con motivo; no se simula como prueba pasada.
+- **Apagar un test no es arreglarlo.** Una prueba deshabilitada, saltada o sin aserción no verifica nada y aun así reporta cobertura. Lo que no se puede automatizar va como `no implementado` con motivo.
+- **Documentar no es decidir.** Si el mapeo o una recomendación terminan en «Documentar el comportamiento observado», falta una decisión: `implementado`, `no implementado` con motivo, o una pregunta A)/B).
+- **Cuenta antes de cerrar.** Aprobados = implementados + no implementados; sin esos tres números, la cobertura es una afirmación sin evidencia.
 
 ## 9. Definición de terminación (QA gate de la etapa)
 
@@ -115,6 +121,8 @@ La skill termina cuando:
 - el registro `.md` y el `.json` existen, se leen y el `.json` es válido;
 - todo escenario aprobado tiene prueba escrita o motivo de no implementación;
 - el mapeo referencia `ESC-nnn`, `CP-xxx`, archivo e identificador;
+- el conteo de escenarios aprobados cuadra (implementados + no implementados = aprobados);
+- ninguna prueba quedó deshabilitada, saltada ni sin aserción;
 - no queda ningún secreto o dato real en la salida;
 - los nombres de archivo cumplen la sección 4.
 

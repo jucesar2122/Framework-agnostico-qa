@@ -1,0 +1,68 @@
+{
+  "report_metadata": {
+    "framework": "skill-quality-assurance-framework",
+    "skill_name": "qa-implementacion",
+    "report_timestamp": "2026-12-10T21:16:22Z",
+    "assessment_run_id": "trz-20261210-agnostico-v2",
+    "workflow_health": "PASS"
+  },
+  "assessment_summary": {
+    "design_score": 86,
+    "execution_score": "NOT ASSESSED",
+    "overall_score": 86,
+    "risk_level": "MEDIUM",
+    "recommendation": "APPROVED"
+  },
+  "reviewer_status": {
+    "intent_review": "COMPLETED",
+    "instruction_review": "COMPLETED",
+    "qa_review": "COMPLETED",
+    "eval_review": "SKIPPED"
+  },
+  "validation_summary": {
+    "missing_artifacts": [],
+    "failed_validations": [],
+    "repair_attempts": 0
+  },
+  "key_findings": [
+    {
+      "reviewer": "Intent Reviewer",
+      "severity": "WARNING",
+      "category": "SCOPE_DEFINITION",
+      "message": "La justificación del alcance apela a un documento externo no incluido ('Estándar común, sección 7'), por lo que la premisa del framework agnóstico no es autocontenida en la skill.",
+      "evidence": "SKILL.md línea 29 ('mantener el framework agnóstico (Estándar común, sección 7): el mismo proceso sirve con cualquier herramienta'); el directorio solo contiene SKILL.md, assets/ y evals/ (sin references/)."
+    },
+    {
+      "reviewer": "Intent Reviewer",
+      "severity": "WARNING",
+      "category": "METADATA_CONSISTENCY",
+      "message": "La description promete un 'registro de datos sintéticos' como producto de la skill, pero el cuerpo solo produce código, mapeo escenario-archivo y registro de implementación; los datos sintéticos se declaran dentro de cada prueba, no en un registro aparte.",
+      "evidence": "SKILL.md línea 3 ('la skill produce el código, el mapeo escenario-archivo y el registro de datos sintéticos') frente a líneas 13 y 61-68 (salida: código + mapeo .md + .json) y línea 53 ('datos sintéticos, declarados en la propia prueba')."
+    },
+    {
+      "reviewer": "Instruction Reviewer",
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CLARITY",
+      "message": "El flujo sigue describiendo un único caso de origen por escenario: el paso 4 habla de 'precondiciones y pasos del caso de origen CP-xxx' en singular y no indica cómo combinar precondiciones, pasos y resultado esperado cuando el escenario cita varios CP-xxx, aunque el contrato ya admite la lista casos_origen.",
+      "evidence": "SKILL.md líneas 51 y 56 frente a assets/implementacion-schema.json línea 32 ('casos_origen': array minItems 1) y assets/implementacion-template.md línea 19 (columna 'Casos origen'); no hay regla de fusión de criterios ni prioridad entre CP-xxx."
+    }
+  ],
+  "recommended_actions": [
+    "Definir en el flujo el tratamiento de escenarios con múltiples casos de origen CP-xxx al escribir precondiciones, pasos y resultado esperado (consolidar desde todos los CP-xxx citados o marcar el CP primario) y añadirlo a la checklist.",
+    "Ajustar la description: los datos sintéticos se declaran en las pruebas, no como un registro de salida independiente.",
+    "Hacer autocontenida la regla del framework agnóstico o referenciar el Estándar común con su condición de carga.",
+    "Añadir `convenciones` a los campos obligatorios del esquema para automatizar la exigencia de la checklist.",
+    "Reservar 'No declarado' como motivo de no implementación solo tras preguntar una vez, y preferir un motivo explícito.",
+    "Mantener el diseño actual de reglas anti-alucinación, contrato estricto y criterios de terminación."
+  ],
+  "resource_consumption": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "execution_time_seconds": 0
+  },
+  "assessment_artifacts": {
+    "skill_assessment": "framework-assessment/qa-implementacion-assessment/skill-quality-report.json",
+    "eval_assessment": null
+  }
+}

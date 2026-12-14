@@ -55,3 +55,16 @@ Aplica a todas las etapas. Cada requisito tiene un motivo, para que lo entiendas
 
 - La skill es agnóstica: no menciona un proyecto, una herramienta ni una ruta concreta. Si necesita una ruta, la recibe como entrada.  
 - La carpeta se guarda en el repositorio del curso.
+
+## 8\. Reglas del taller de automatización
+
+Vienen del taller de automatización y sus roles **Planner**, **Generator** y **Healer**. Aplican a toda skill que diseñe, escriba, repare o ejecute pruebas. En las etapas 05 (implementación) y 06 (ejecución) son criterio de salida (QA gate).
+
+| Regla | Motivo |
+| :---- | :---- |
+| Primero las reglas de negocio, después la página o la suite. | Si se lee la pantalla o el código primero, lo que ahí falta se vuelve el comportamiento esperado y el hueco desaparece del análisis. |
+| Toda salida termina en una decisión. Si la salida es «Documentar el comportamiento observado», falta una decisión. | Documentar no cierra nada: quien recibe el resultado sigue sin saber qué hacer. Ante una salida que no decide, emite una pregunta con opciones A) y B) y espera. |
+| Antes de dar por terminado, cuenta lo pedido frente a lo entregado: N pedidos, M entregados, X faltantes, con N = M + X. | Sin conteo, la cobertura se afirma y no se comprueba. Los faltantes entran como hallazgo con causa, no como silencio. |
+| Al diagnosticar un fallo, revisa primero todo lo que cambió y después el resultado. | Mirar primero «si pasó» invita a parchear el síntoma. El cambio de código, configuración, datos o entorno explica la causa antes que el estado final. |
+| Apagar un test no es arreglarlo. | Una prueba deshabilitada, saltada, sin aserción o con tolerancia ampliada ya no verifica nada, pero sigue reportando como si verificara. |
+| Toda prueba silenciada sale con un ticket y su causa raíz. | Una prueba silenciada sin causa raíz es deuda invisible: nadie sabe qué quedó sin cubrir ni cuándo volverá a correr. |

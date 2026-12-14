@@ -1,79 +1,68 @@
 {
-  "trace_id": "trz-20261210-agnostico-v2",
+  "trace_id": "trz-20261214-agnostico-v3",
   "reviewer": "QA Reviewer",
-  "skill": "qa-analisis-requerimientos",
-  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-analisis-requerimientos/SKILL.md",
   "assessment_status": "PASS",
-  "score": 84,
-  "risk_level": "MEDIUM",
-  "agent_reviewer_name": {
-    "score_breakdown": {
-      "context_quality": 85,
-      "output_contract": 80,
-      "testability": 87
-    }
-  },
+  "score": 90,
+  "risk_level": "LOW",
   "findings": [
     {
       "severity": "INFO",
+      "category": "DETERMINISM",
+      "message": "Hallazgo previo RESUELTO: el solape entre severidad Alta y Media quedó eliminado de forma determinista en taxonomia.md §3.",
+      "evidence": "Media se acotó a «Requisito incompleto que no impide una aserción determinista y sin contradicción observada (falta formato, límite o mensaje)», de modo que los dos criterios son complementarios sobre un único predicado («impide una aserción determinista»: sí → Alta, no → Media), y la nota posterior fija la precedencia: «si un gap cumple los criterios de ambos niveles, aplica Alta: impedir una aserción determinista prevalece sobre estar incompleto». Cada gap recibe un único nivel (Alta si contradice la UI o bloquea la aserción; Media si está incompleto y no bloquea; si no encaja en ninguno, Media con la nota «No declarado: nivel no definido»), por lo que §5 asigna un único veredicto al informe."
+    },
+    {
+      "severity": "INFO",
+      "category": "DETERMINISM",
+      "message": "La regla corregida es consistente con el resto de la taxonomía: §5 precedencia de dictámenes, §7 criterio de preguntas y la nota de nivel no definido.",
+      "evidence": "§5: un único nivel por gap permite aplicar la precedencia sin ambigüedad (Alta o riesgo Crítico → «Bloqueado por Gaps Críticos»; ambigüedad de impacto Alto → «Requiere Aclaración del Negocio»; si no, «Listo para Desarrollo»). §7: Alta genera pregunta y Media solo genera pregunta si es «pendiente de verificación (severidad Media sin fuente de UI)», lo que encaja con la cláusula «incluido el pendiente de verificación por falta de fuente de UI» de la fila Media. La nota «No declarado: nivel no definido» asigna Media, que no alcanza el umbral de bloqueo de §5, de modo que el fallback no entra en conflicto con la precedencia. Los cuatro ejemplos de SKILL.md §8 quedan alineados: filas 2 (contradicción con UI) → Alta; filas 3 y 4 (falta formato/obligatoriedad sin contradicción) → Media; fila 1 → ambigüedad."
+    },
+    {
+      "severity": "INFO",
       "category": "OUTPUT_CONTRACT",
-      "message": "La paridad `.md`/`.json` de los datos ausentes y la síntesis del veredicto está restaurada: sección en la plantilla y campos obligatorios en el esquema.",
-      "evidence": "`assets/report-template.md` §7 «Síntesis del veredicto» y §8 «Datos ausentes» frente a `assets/report-schema.json` `required: [..., \"sintesis_veredicto\", \"datos_ausentes\"]` con `sintesis_veredicto` tipo string («Debe indicar que el veredicto es preliminar») y `datos_ausentes.items.valor.const: \"No declarado\"`; SKILL.md §5 exige «su síntesis indica que es preliminar».",
-      "recommendations": [
-        "Mantener la obligatoriedad de `sintesis_veredicto` y `datos_ausentes` en el esquema y la sección correspondiente en la plantilla."
-      ]
+      "message": "Contrato verificado intacto: la plantilla y el esquema no se modificaron y siguen alineados con SKILL.md.",
+      "evidence": "report-template.md conserva sus 8 secciones (Contexto, Resumen, Matriz de Gaps, Riesgos, Ambigüedades, Preguntas, Síntesis, Datos ausentes) y ninguna sección de recomendaciones; report-schema.json conserva sus 13 propiedades de primer nivel con additionalProperties:false (también en resumen y en cada matriz). SKILL.md mantiene el acotamiento de la corrección anterior en §5 («las matrices de Riesgos y Ambigüedades solo clasifican») y §7 («pregunta que califique en references/taxonomia.md §7»). La corrección de severidad se hizo solo en references/taxonomia.md §3."
+    },
+    {
+      "severity": "WARNING",
+      "category": "DETERMINISM",
+      "message": "Persiste: el orden de filas de la matriz de Riesgos no define la posición del nivel Bajo, aunque el esquema lo permite y la matriz de riesgo lo genera.",
+      "evidence": "taxonomia.md §6: «Riesgos … Nivel Crítico primero, después Alto y Medio» omite Bajo, presente en el enum de report-schema.json (\"nivel\": [\"Crítico\",\"Alto\",\"Medio\",\"Bajo\"]) y producido por taxonomia.md §4 (Baja×Bajo→Bajo, Baja×Medio→Bajo, Media×Bajo→Bajo). Las filas Bajo no tienen posición unívoca, con lo que dos ejecuciones válidas pueden ordenar la matriz de forma distinta."
     },
     {
       "severity": "WARNING",
       "category": "OUTPUT_CONTRACT",
-      "message": "Las preguntas con opción `C)` admitidas por la taxonomía no son representables en la plantilla ni verificables en el `.md`.",
-      "evidence": "`references/taxonomia.md` §7 permite «puede añadir `C)`»; `assets/report-template.md` §6 solo tiene columnas Opción A) y Opción B); `report-schema.json` `preguntas.items.opciones` solo exige `minItems: 2` sin tope, creando asimetría entre `.md` y `.json`.",
-      "recommendations": [
-        "Añadir la columna «Opción C)» a la plantilla y documentar en el esquema que las opciones se escriben con el prefijo `A)`/`B)`/`C)`."
-      ]
+      "message": "Persiste: la «recomendación» es un canal de decisión exigido por SKILL.md que no existe ni en la plantilla ni en el esquema.",
+      "evidence": "SKILL.md menciona «recomendaci…» 6 veces (§5 línea 93, §7 gotcha «Documentar no es decidir» y §9 «Debe»), mientras report-template.md no tiene sección de recomendaciones (8 secciones verificadas) y report-schema.json no define el campo con additionalProperties:false. El punto de checklist correspondiente no es verificable sobre el informe y el agente podría emitir una sección fuera de contrato."
     },
     {
       "severity": "WARNING",
-      "category": "CONTEXT_EFFICIENCY",
-      "message": "El gate de la etapa se resuelve mediante una ruta absoluta fuera del directorio de la skill, lo que rompe la portabilidad del contrato de terminación.",
-      "evidence": "SKILL.md §10: «El QA gate de Análisis (`C:\\Framework-Agnostico-QA\\gates\\qa-gates.md`, sección 1) es: informe de Gaps y Riesgos generado y verificado...»; el archivo existe en el entorno actual pero no se puede resolver si el proyecto se cloniza en otra ruta; las buenas prácticas de la skill recomiendan rutas relativas al root de la skill.",
-      "recommendations": [
-        "Reproducir el enunciado del gate dentro de la §10 (criterio autocontenido) o referenciarlo con una ruta relativa al proyecto."
-      ]
-    },
-    {
-      "severity": "INFO",
-      "category": "EVALUATION_METHODOLOGY",
-      "message": "El criterio de conteos está acotado explícitamente a las tres matrices, con total verificable.",
-      "evidence": "SKILL.md §5: «Los conteos del resumen coinciden con las filas de las matrices, y el total es la suma de los tres grupos»; `report-schema.json` `resumen.total_hallazgos` describe «gaps_total + riesgos_total + ambiguedades_total»; checklist de 12 puntos con máximo 2 ciclos de corrección.",
-      "recommendations": [
-        "Conservar la acotación a las tres matrices y la fórmula explícita de `total_hallazgos`."
-      ]
-    },
-    {
-      "severity": "INFO",
       "category": "HALLUCINATION_PREVENTION",
-      "message": "Prevención de alucinación robusta: toda observación requiere evidencia leída y lo ausente usa vocabulario cerrado.",
-      "evidence": "SKILL.md §3 paso 5 «Registra cada discrepancia con cita textual o sección»; paso 4 «Solo cuenta como observación lo que efectivamente se leyó»; §6 vocabulario (`No declarado`, `No disponible`, `No verificado: ...`); §7 «No describas lo que la pantalla «debería» mostrar».",
-      "recommendations": [
-        "Mantener el requisito de cita textual/sección como evidencia mínima de cada hallazgo."
-      ]
+      "message": "Persiste: el paso 4 (observar la UI) no es alcanzable con las herramientas declaradas, porque allowed-tools no incluye ninguna herramienta de navegación.",
+      "evidence": "SKILL.md frontmatter: allowed-tools: Read Write Glob Grep; compatibility declara «Para contrastar con la UI se necesita una herramienta de navegación en modo lectura». Con allowed-tools como lista cerrada, la fuente de UI quedará siempre en «No disponible» (sección 6), lo que desactiva de facto el contraste de UI descrito en la descripción del frontmatter («una fuente de UI … son opcionales»)."
+    },
+    {
+      "severity": "WARNING",
+      "category": "CONTEXT_QUALITY",
+      "message": "Persiste: SKILL.md §10 contiene una ruta absoluta concreta de otro repositorio, en contra del estándar común de agnosticismo.",
+      "evidence": "SKILL.md §10: «C:\\Framework-Agnostico-QA\\gates\\qa-gates.md, sección 1». 01-estandar-comun.md §7 exige: «La skill es agnóstica: no menciona un proyecto, una herramienta ni una ruta concreta. Si necesita una ruta, la recibe como entrada». Fuera de esa máquina la ruta no existe, de modo que la referencia invita a una lectura fallida o a inferir el contenido del gate."
     },
     {
       "severity": "INFO",
-      "category": "PROGRESSIVE_DISCLOSURE",
-      "message": "Contexto compacto con material de referencia cargado bajo demanda y condición explícita.",
-      "evidence": "SKILL.md de 152 líneas (<500); línea 15 y §3 pasos 6-7 referencian `references/taxonomia.md` con la instrucción «Léelo antes de clasificar cualquier hallazgo»; plantilla y esquema en `assets/`.",
-      "recommendations": [
-        "Conservar la carga condicionada de la taxonomía y de los assets."
-      ]
+      "category": "OUTPUT_CONTRACT",
+      "message": "El campo «Estado» de los gaps es derivable de §7, aunque convendría hacerlo explícito (reclasificado de WARNING a INFO tras relectura).",
+      "evidence": "taxonomia.md §7 define «gap pendiente de verificación (severidad Media sin fuente de UI)», y el enum de report-schema.json solo tiene dos valores (confirmado | pendiente de verificación); por complemento, estado = pendiente si y solo si severidad Media y no hay fuente de UI, y confirmado en cualquier otro caso (incluido un gap de severidad Alta sin fuente de UI, que §3 requiere «confirmado»). No hay combinación inalcanzable que rompa las reglas; se recomienda escribir esta derivación en §3 para eliminar la inferencia."
     }
   ],
   "recommendations": [
-    "Hacer representables y verificables las preguntas con opción `C)` en ambos formatos.",
-    "Sustituir la ruta absoluta al QA gate por un criterio autocontenido o una ruta relativa.",
-    "Mantener la obligatoriedad de `sintesis_veredicto` y `datos_ausentes` en el contrato."
+    "Completar el orden de filas de Riesgos en taxonomia.md §6 con el nivel Bajo (p. ej. «Crítico, Alto, Medio y Bajo») para cubrir todos los valores del enum del esquema.",
+    "Resolver la referencia a «recomendación»: o bien se elimina el término de §5, §7 y §9 y se habla solo de «acción de la matriz de Gaps» y «pregunta que califica en taxonomia.md §7», o bien se añade una sección de recomendaciones a report-template.md y su campo a report-schema.json (respetando additionalProperties:false).",
+    "Añadir la herramienta de navegación en modo lectura a allowed-tools (o declarar en compatibility que la contraste con la UI solo es posible cuando el entorno la habilita) para que el paso 4 sea alcanzable de forma verificable.",
+    "Reemplazar la ruta absoluta de SKILL.md §10 por una referencia relativa al archivo del gate o retirarla, conforme a 01-estandar-comun.md §7.",
+    "Escribir en taxonomia.md §3 la derivación explícita del campo estado («pendiente de verificación si y solo si severidad Media sin fuente de UI; confirmado en caso contrario») y, si se desea, restringir en report-schema.json la combinación severidad Alta + estado pendiente de verificación.",
+    "Operacionalizar el predicado «impide una aserción determinista» con una prueba mecánica (p. ej. «¿con lo declarado se puede enunciar una única aserción verificable del requisito?») para que la frontera Alta/Media no dependa de interpretación, conservando los ejemplos de SKILL.md §8 como calibración."
   ],
+  "agent_reviewer_name": "qa-reviewer",
   "resource_consumption": {
     "input_tokens": 0,
     "output_tokens": 0,

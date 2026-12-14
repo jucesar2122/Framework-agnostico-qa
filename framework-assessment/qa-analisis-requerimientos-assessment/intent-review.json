@@ -1,70 +1,53 @@
 {
-  "trace_id": "trz-20261210-agnostico-v2",
+  "trace_id": "trz-20261214-agnostico-v3",
   "reviewer": "Intent Reviewer",
-  "skill": "qa-analisis-requerimientos",
-  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-analisis-requerimientos/SKILL.md",
   "assessment_status": "PASS",
-  "score": 86,
-  "risk_level": "MEDIUM",
-  "agent_reviewer_name": {
-    "score_breakdown": {
-      "clarity": 87,
-      "completeness": 85,
-      "testability": 86
-    }
-  },
+  "score": 92,
+  "risk_level": "LOW",
   "findings": [
     {
+      "severity": "INFO",
+      "category": "SCOPE_DEFINITION",
+      "message": "La regla de orden de lectura negocio→página está clara, completa y es testeable en la skill: el flujo la secuencia explícitamente (paso 2 context.md, paso 3 documento, paso 4 UI) y la lista de verificación la convierte en un punto de control antes de guardar.",
+      "evidence": "SKILL.md línea 53 (paso 3): \"**Por qué (orden Planner):** primero las reglas de negocio, después la página; si la fuente de UI se lee antes, lo que la pantalla no muestra se vuelve el comportamiento esperado y el hueco desaparece del informe.\"; línea 94 (sección 5): \"`context.md` y el documento se leyeron antes que la fuente de UI, y el orden se refleja en las citas del informe.\"",
+      "recommendations": [
+        "Mantener la regla tal como está; está alineada con 01-estandar-comun.md sección 8, fila 1 (\"Primero las reglas de negocio, después la página o la suite\")."
+      ]
+    },
+    {
       "severity": "WARNING",
-      "category": "METADATA_CONSISTENCY",
-      "message": "La metadata declara una herramienta de navegación en modo lectura que no aparece en `allowed-tools`.",
-      "evidence": "frontmatter `compatibility`: «Para contrastar con la UI se necesita una herramienta de navegación en modo lectura; si no existe, la skill continúa solo con el documento» y SKILL.md §3 paso 4 «Abre la fuente y lee contenido...», frente a `allowed-tools: Read Write Glob Grep`.",
+      "category": "OBJECTIVE_CLARITY",
+      "message": "El testabilidad del orden de lectura es parcialmente indirecta: exiger que \"el orden se refleja en las citas del informe\" no es una evidencia verificable del orden temporal de lectura, porque las citas de secciones del documento no registran cuándo se leyeron. El revisor puede fallar en comprobar el punto 94 sin una señal explícita en el informe.",
+      "evidence": "SKILL.md línea 94: \"`context.md` y el documento se leyeron antes que la fuente de UI, y el orden se refleja en las citas del informe.\" (la sección 6 \"Vocabulario para datos ausentes\" no define ningún valor para registrar el orden de fuentes leídas).",
       "recommendations": [
-        "Incluir la herramienta de navegación en `allowed-tools` o aclarar en `compatibility` que su uso requiere permiso adicional del entorno."
+        "Añadir al informe (template y/o schema) un campo de procedencia que liste las fuentes leídas en orden, por ejemplo \"Fuentes: context.md → documento → UI (opcional)\", de modo que el punto 94 de la lista sea comprobable de forma directa."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "INTENT_AMBIGUITY",
+      "message": "La regla «toda salida termina en una decisión» introduce dos caminos de conversión (acción concreta o pregunta A)/B)) sin declarar la precedencia entre ellos, lo que genera una tensión no documentada con el criterio de generación de preguntas: si el hallazgo origen no cumple las cuatro condiciones de taxonomia.md §7, convertir la salida en una pregunta A)/B) haría fallar el punto de la lista de verificación que exige que toda pregunta cumpla ese criterio. La ruta segura es la acción concreta, pero eso no está escrito en ninguna parte.",
+      "evidence": "SKILL.md línea 110 (sección 7): \"conviértela en una acción concreta (corregir el documento, redactar la regla) o en una pregunta A)/B)\"; línea 91 (sección 5): \"Las preguntas cumplen el criterio de generación de `references/taxonomia.md`, con al menos dos opciones A) y B)\"; taxonomia.md §7 lista solo cuatro condiciones (gap Alta, riesgo Crítico, ambigüedad Alto, gap pendiente de verificación).",
+      "recommendations": [
+        "Explicitar en la sección 7 (gotcha) la precedencia: si el hallazgo origen no cumple el criterio de preguntas de taxonomia.md §7, la salida se convierte en acción concreta; la pregunta A)/B) se usa solo cuando el hallazgo sí califica. Así ambas reglas quedan consistentes y testeables."
       ]
     },
     {
       "severity": "INFO",
-      "category": "SUCCESS_CRITERIA",
-      "message": "Los criterios de terminación están definidos con condiciones observables de éxito de la etapa.",
-      "evidence": "SKILL.md §10 «Definición de terminación (QA gate de la etapa)»: informes `.md`/`.json` legibles, `.json` válido, lista de la §5 completa, conteos y suma de los tres grupos correctos, veredicto con precedencia y síntesis preliminar, nombres de archivo conformes.",
+      "category": "SCOPE_DEFINITION",
+      "message": "La regla «toda salida termina en una decisión» está completa y testeable: se declara en tres lugares coherentes (gotcha, lista de verificación, restricciones), prohíbe literalmente la frase «Documentar el comportamiento observado» y añade el criterio semántico general (toda recomendación termina en acción concreta o pregunta A)/B), lo que evita que la verificación quede como búsqueda literal de una cadena.",
+      "evidence": "SKILL.md línea 93: \"Ninguna recomendación, acción ni fila del informe quedó como «Documentar el comportamiento observado»: cada una termina en una acción concreta o en una pregunta A)/B).\"; línea 135 (sección 9, Debe): \"Terminar cada recomendación en una acción concreta o una pregunta A)/B).\"; línea 110 (sección 7): \"Documentar no es decidir...\"",
       "recommendations": [
-        "Mantener la §10 como gate de salida verificable de la etapa de análisis."
-      ]
-    },
-    {
-      "severity": "INFO",
-      "category": "DESCRIPTION_QUALITY",
-      "message": "La description cubre qué hace, cuándo usarla y límites de alcance, dentro del límite de caracteres.",
-      "evidence": "description de 691 caracteres (límite 1024) con disparadores («revisar, analizar o validar requerimientos... o aplicar shift-left en QA, aunque no use esos términos») y límite («No diseña casos de prueba ni ejecuta pruebas»).",
-      "recommendations": [
-        "Mantener el disparador amplio y el límite de alcance al acortar la description."
-      ]
-    },
-    {
-      "severity": "INFO",
-      "category": "DESCRIPTION_CLARITY",
-      "message": "La description promete «preguntas para el Product Owner» sin matizar que solo se generan bajo condiciones específicas.",
-      "evidence": "description: «...emite un veredicto de calidad con preguntas para el Product Owner»; `references/taxonomia.md` §7 genera preguntas solo para hallazgos alto/crítico y permite `Sin preguntas abiertas`.",
-      "recommendations": [
-        "Aclarar en la description que las preguntas se generan solo cuando hay hallazgos que las requieren."
-      ]
-    },
-    {
-      "severity": "INFO",
-      "category": "METADATA_COMPLETENESS",
-      "message": "El frontmatter no incluye el campo opcional `license`; `name` y `metadata.stage` sí son consistentes con el cuerpo.",
-      "evidence": "frontmatter declara name, description, metadata, compatibility y allowed-tools; `name: qa-analisis-requerimientos` coincide con el directorio y `stage: \"analisis\"` con la sección «Análisis de requerimientos (shift-left QA)».",
-      "recommendations": [
-        "Añadir `license` al frontmatter para completar los metadatos estándar."
+        "Conservar la doble verificación (literal + semántica) del punto 93; es el ancla testeable de la regla b) del estándar común."
       ]
     }
   ],
   "recommendations": [
-    "Alinear `allowed-tools`/`compatibility` con la herramienta de navegación requerida para contrastar la UI.",
-    "Matizar en la description que las preguntas para el Product Owner son condicionales.",
-    "Añadir el campo opcional `license` al frontmatter."
+    "Añadir un campo de procedencia de fuentes en el informe (template/schema) para que el punto 94 de la lista de verificación (orden context.md → documento → UI) sea directamente comprobable en lugar de inferido desde las citas.",
+    "Declarar en la sección 7 la precedencia entre los dos caminos de conversión de una salida sin decisión: acción concreta cuando el hallazgo no califica para pregunta, pregunta A)/B) cuando califica según taxonomia.md §7.",
+    "Mantener sin cambios la redacción de las dos reglas en el flujo (pasos 3-4) y en las secciones 5, 7 y 9: están alineadas con la sección 8 de 01-estandar-comun.md y son verificables con la lista de la sección 5."
   ],
+  "agent_reviewer_name": "intent-reviewer",
   "resource_consumption": {
     "input_tokens": 0,
     "output_tokens": 0,

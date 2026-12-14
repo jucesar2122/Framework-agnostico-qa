@@ -1,72 +1,79 @@
 {
-  "trace_id": "trz-20261210-agnostico-v2",
+  "trace_id": "trz-20261214-agnostico-v3",
   "reviewer": "Instruction Reviewer",
   "assessment_status": "PARTIAL",
   "score": 84,
   "risk_level": "MEDIUM",
-  "score_breakdown": {
-    "clarity": 86,
-    "completeness": 80,
-    "testability": 86
-  },
   "findings": [
     {
-      "severity": "WARNING",
-      "category": "INPUT_SPECIFICATION",
-      "message": "El flujo depende del «mapeo de implementación» para resolver el alcance y clasificar los `ESC-nnn` sin prueba (paso 2), pero esa entrada sigue sin estar declarada en la tabla de la sección 2, que solo lista ruta de la suite, comando/ejecutor, entorno, alcance y directorio de salida. Un ejecutor no sabe de dónde obtener el mapeo ni qué pasa si no existe. La corrección de la ronda 1 solo afectó a `allowed-tools`, no a esta entrada.",
-      "evidence": "SKILL.md sección 3, paso 2: «Si un `ESC-nnn` del alcance no tiene prueba en el mapeo de implementación, regístralo como `BLOCKED` con motivo `No disponible: sin implementación`»; sección 2 «Entradas» sin fila para el mapeo de implementación (5 filas: ruta, comando, entorno, alcance, directorio de salida).",
-      "recommendations": [
-        "Declarar el mapeo de implementación en la tabla de entradas de la sección 2 (ob u opcional) e indicar qué hacer cuando no existe (p. ej. registrar `BLOCKED` con motivo `No disponible: sin implementación`)."
-      ]
-    },
-    {
-      "severity": "WARNING",
-      "category": "DETERMINISM",
-      "message": "La nomenclatura de la sección 4 no es determinista: `<nombre>` se define como «el nombre declarado de la suite o del alcance, sin normalizar», pero la suite se declara como ruta y, cuando el alcance no se declara (valor por defecto `todos`), no hay nombre de alcance. Dos ejecuciones idénticas pueden producir nombres de archivo distintos según la interpretación del ejecutor.",
-      "evidence": "SKILL.md sección 4: «`<nombre>` es el nombre declarado de la suite o del alcance, sin normalizar»; sección 2: «Alcance ... No ... Si no se declara, se ejecuta todo»; la entrada de suite es «Ruta de la suite implementada».",
-      "recommendations": [
-        "Definir una única regla de derivación de `<nombre>` aplicable siempre (p. ej. basename de la ruta de la suite sin extensión), con un caso explícito cuando no exista nombre declarado."
-      ]
-    },
-    {
-      "severity": "WARNING",
-      "category": "OPERATIONAL_GUIDANCE",
-      "message": "El comando o ejecutor es una entrada obligatoria cuyo error «invalida la ejecución», pero el flujo solo ordena «pídelo» sin especificar el formato mínimo esperado (comando completo con argumentos, ejecutable o script), lo que deja ambigüedad operativa en el punto exacto donde la skill exige máxima determinismo.",
-      "evidence": "SKILL.md sección 2, fila «Comando o ejecutor de la suite»: «Si no se declara, pídelo. No lo infieras ni lo inventes: un comando equivocado invalida la ejecución»; ninguna sección define el formato esperado del comando declarado.",
-      "recommendations": [
-        "Especificar en la sección 2 el formato esperado del comando declarado (comando completo con argumentos, ejecutable o script) para eliminar la ambigüedad al pedirlo."
-      ]
+      "severity": "INFO",
+      "category": "VALIDATION",
+      "message": "E1 (VALIDATION · orden de pasos) — RESUELTO: el diff se compara antes de clasificar.",
+      "evidence": "SKILL.md §3: el paso 4 «Comparar qué cambió antes de clasificar» (línea 49, con el límite de 3 intentos) precede al paso 5 «Clasificar cada escenario» (línea 50) y al paso 6 «Duración y evidencia» (línea 56). §7 (línea 102) y §5 (línea 83) repiten «registrar qué cambió antes de clasificar / antes de interpretar el resultado». Sin contradicción de orden."
     },
     {
       "severity": "INFO",
-      "category": "REDUNDANCY",
-      "message": "La sección 5 (lista de verificación, 9 puntos) y la sección 9 (definición de terminación, 4 puntos) repiten los mismos criterios de verificación. No hay conflicto entre ambas, pero la duplicación puede desincronizarse si solo se actualiza una.",
-      "evidence": "SKILL.md sección 5 (9 puntos) frente a sección 9 (4 puntos con solapamiento: archivos existentes, JSON válido, conteos coincidentes, nombres de archivo).",
-      "recommendations": [
-        "Convertir una de las dos secciones en referencia a la otra para mantener una sola fuente de verdad de los criterios de verificación."
-      ]
+      "category": "VALIDATION",
+      "message": "E2 (VALIDATION · entorno) — RESUELTO: la fila Entorno ya no es obligatoria ni admite «No declarado» contra el bloqueo por entradas obligatorias.",
+      "evidence": "SKILL.md §2 fila Entorno con Obligatoria=No (línea 37); §3 paso 1: «las dos entradas obligatorias (ruta de la suite y comando)» y «El entorno sin declarar no bloquea: se registra No declarado» (línea 46); description (línea 3): «el entorno y el alcance son opcionales». Coherente con §9, donde BLOQUEADA solo aplica por falta de entrada obligatoria (línea 124)."
     },
     {
       "severity": "INFO",
-      "category": "DESCRIPTION_QUALITY",
-      "message": "La description sigue las prácticas de optimización de trigger: usa phrasing imperativo («Usar cuando el usuario pida...»), enumera disparadores concretos (ejecutar la suite, correr pruebas, obtener resultados, repetir ejecución) y delimita lo que la skill no hace, lo que reduce falsos positivos de activación.",
-      "evidence": "SKILL.md línea 3: «Usar cuando el usuario pida ejecutar la suite, correr las pruebas automatizadas, obtener resultados de la etapa de ejecución o repetir una ejecución ... No modifica código, no interpreta el significado de negocio de un fallo».",
-      "recommendations": []
+      "category": "VALIDATION",
+      "message": "E3 (VALIDATION · duración) — RESUELTO para los campos numéricos: la regla .md/.json evita texto en duracion_seg.",
+      "evidence": "SKILL.md §3 paso 6 (línea 56), §5 (línea 80) y §6 (línea 95) indican `No declarado` en el .md y `null` en el .json; ejecucion-schema.json declara `duracion_seg` como [number, null] (línea 56). Ningún campo numérico admite ya «No declarado». Residual: la redacción generalizada de §5/§6 choca con `resumen.duracion_total` (string) — ver hallazgo N1."
     },
     {
       "severity": "INFO",
-      "category": "INSTRUCTION_CLARITY",
-      "message": "Las instrucciones son imperativas, numeradas y con flujo lógico lineal (validar → resolver alcance → ejecutar → clasificar → verificar → guardar), con definiciones fijas de las cuatro categorías de resultado y bucle de corrección acotado a 2 ciclos; no se detectaron instrucciones contradictorias internamente.",
-      "evidence": "SKILL.md secciones 3.1-3.9, definiciones en 3.4 y límite de ciclos en 3.8 y sección 9.",
-      "recommendations": []
+      "category": "OUTPUT_CONTRACT",
+      "message": "E4 (OUTPUT_CONTRACT · campo cambios) — RESUELTO: «qué cambió» es representable en el .md y en el .json y está ligado al orden de pasos.",
+      "evidence": "ejecucion-template.md nueva sección 2 «Cambios desde la ejecución anterior» con las secciones renumeradas 1-6 (líneas 21-31); ejecucion-schema.json `cambios` en `required` (línea 5) con estado enum [SIN_CAMBIOS, CAMBIOS_REGISTRADOS, SIN_EJECUCION_ANTERIOR] y codigo/configuracion/datos/entorno (líneas 33-44); SKILL.md §5 (línea 83) y §9 (línea 119) referencian la sección 2 del .md y el campo `cambios`, y §3 paso 4 y §8 lo exigen antes de clasificar."
+    },
+    {
+      "severity": "INFO",
+      "category": "VALIDATION",
+      "message": "E5 (VALIDATION · prueba deshabilitada sin categoría) — RESUELTO: la prueba deshabilitada o saltada tiene categoría y ruta de registro propias.",
+      "evidence": "SKILL.md §3 paso 5 amplía BLOCKED a «o porque la prueba está deshabilitada o saltada en la suite» (línea 54); §8 gotcha con clasificación BLOCKED, motivo en `nota` e Incidencia con categoría BLOCKED y causa raíz (línea 109); §5 exige «categoría BLOCKED» (línea 84); §1 (línea 22) y §7 (línea 102) lo incluyen en alcance y restricciones; el esquema admite BLOCKED en `resultado` y en `incidencias.categorias` (líneas 54 y 85)."
+    },
+    {
+      "severity": "WARNING",
+      "category": "VALIDATION",
+      "message": "La regla general «duración no medida → null en el .json» de §5 y §6 contradice `resumen.duracion_total`, que en el esquema es de tipo string: escribir null invalida el .json y hace fallar la propia verificación previa al guardado.",
+      "evidence": "SKILL.md §5 línea 80 («las que no se midieron son No declarado en el .md y null en el .json») y §6 línea 95 (misma regla en vocabulario); ejecucion-schema.json línea 30: `duracion_total` con \"type\": \"string\" y descripción «Valor medido o 'No declarado'». Solo `duracion_seg` (línea 56) admite null; §3 paso 6 lo acota con el paréntesis «(duracion_seg no admite texto)» (línea 56), pero §5 y §6 no lo acotan."
+    },
+    {
+      "severity": "WARNING",
+      "category": "VALIDATION",
+      "message": "El fallo «el entorno declarado no responde» (§2) ordena registrar ERROR y detener la ejecución, pero §9 no define ese desenlace: no está entre la terminación normal, ni entre BLOQUEADA (que exige falta de entrada obligatoria), ni entre el fallo tras 2 ciclos de corrección; además ocurre en el paso 1, antes de capturar evidencia en el paso 3, por lo que «todo escenario tiene resultado y evidencia» no puede cumplirse.",
+      "evidence": "SKILL.md §2 línea 37 («Si el entorno declarado no responde, registra ERROR de entorno y detén la ejecución»); §3 paso 1 línea 46 aplica la sección 2 antes del paso 3 (línea 48); §9 líneas 115-126 solo cubren guardado completo, estado BLOQUEADA por entrada obligatoria y fallo de verificación. No hay indicación de si se guarda el registro con los escenarios en ERROR o se detiene sin guardar."
+    },
+    {
+      "severity": "WARNING",
+      "category": "VALIDATION",
+      "message": "§1 y §2 prometen registrar «marcas de tiempo» y pedir «las horas» del entorno, pero ni la plantilla ni el esquema tienen ningún campo de hora o marca temporal: ese dato se pide al usuario y no tiene dónde registrarse sin romper «conserva sus secciones y campos».",
+      "evidence": "SKILL.md §1 línea 20 («Registrar duración, marcas de tiempo y ruta de la evidencia (log)») y §2 línea 41 («La fecha y las horas son las del entorno. Si no están disponibles, pídelas»); ejecucion-template.md solo declara `Fecha` en la cabecera (línea 7) y ejecucion-schema.json `fecha` con pattern ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ (línea 18), sin campo de hora."
+    },
+    {
+      "severity": "INFO",
+      "category": "VALIDATION",
+      "message": "Las filas de valores alternativos de la plantilla tienen más celdas que la cabecera de 2 columnas; Markdown descarta el excedente, así que las alternativas no quedan bien representadas y el registro puede reproducir tablas malformadas.",
+      "evidence": "ejecucion-template.md: cabeceras de 2 columnas en línea 12 (Métrica|Valor) y línea 23 (Componente|Qué cambió) frente a filas de 3-4 celdas en la línea 19 (Duración total) y las líneas 25-28 (Código, Configuración, Datos, Entorno)."
+    },
+    {
+      "severity": "INFO",
+      "category": "VALIDATION",
+      "message": "`cambios.estado` es un campo obligatorio con tres valores posibles, pero ni el cuerpo de la skill ni la plantilla explican cómo elegirlo; solo se infiere de las reglas de texto por componente.",
+      "evidence": "ejecucion-schema.json: `cambios` requerido con `estado` enum [SIN_CAMBIOS, CAMBIOS_REGISTRADOS, SIN_EJECUCION_ANTERIOR] (líneas 5, 35 y 38); SKILL.md §3 paso 4 (línea 49), §5 (línea 83) y §9 (línea 119) mencionan el campo `cambios` pero nunca `estado`; ejecucion-template.md líneas 30-31 solo regulan el texto por componente («Sin cambios» / «Sin ejecución anterior»)."
     }
   ],
   "recommendations": [
-    "Declarar el mapeo de implementación en la tabla de entradas (sección 2) con su comportamiento cuando no existe.",
-    "Definir una única regla determinista para derivar `<nombre>` en los nombres de archivo, aplicable cuando el alcance no se declara.",
-    "Especificar el formato mínimo esperado del comando declarado por el usuario en la sección 2.",
-    "Unificar los criterios duplicados entre la sección 5 (checklist) y la sección 9 (terminación)."
+    "Delimitar en §3 paso 6, §5 y §6 que `null` aplica solo a `duracion_seg` y que `resumen.duracion_total` no medida se escribe como cadena `No declarado` en el .json (tal y como describe el esquema), para que la regla general no invalide el archivo.",
+    "Completar §9 con el desenlace de «el entorno declarado no responde»: indicar explícitamente si se guarda el registro con los escenarios en ERROR (con la evidencia del intento fallido) o si se detiene sin guardar, de modo que todos los caminos de terminación estén definidos.",
+    "Resolver la promesa de «marcas de tiempo»/«las horas»: eliminarlas de §1 y §2 (si solo se registra la fecha) o añadir un campo de hora en ejecucion-template.md y ejecucion-schema.json, sin pedir al usuario un dato que después no se registra.",
+    "Normalizar las filas de ejecucion-template.md para que tengan el mismo número de celdas que su cabecera (sección 1 «Duración total» y sección 2 «Cambios»), mostrando las alternativas en una sola celda o en una nota al pie, evitando tablas malformadas en el registro.",
+    "Documentar en §3 paso 7 la regla de selección de `cambios.estado`: SIN_CAMBIOS si todos los componentes son «Sin cambios», SIN_EJECUCION_ANTERIOR si todos son «Sin ejecución anterior» y CAMBIOS_REGISTRADOS en cualquier otro caso."
   ],
+  "agent_reviewer_name": "instruction-reviewer",
   "resource_consumption": {
     "input_tokens": 0,
     "output_tokens": 0,

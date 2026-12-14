@@ -1,7 +1,7 @@
 {
   "framework": "skill-quality-assurance-framework",
   "aggregation_metadata": {
-    "aggregation_timestamp": "2026-12-10T21:16:22Z",
+    "aggregation_timestamp": "2026-12-14T22:44:24Z",
     "aggregated_by": "assessment-summarizer",
     "aggregation_status": "COMPLETED"
   },
@@ -10,18 +10,18 @@
     "workflow_health": "PASS",
     "required_artifacts": {
       "skill_assessment": {
-        "path": "framework-assessment/qa-implementacion-assessment/skill-quality-report.json",
+        "path": "qa-implementacion-assessment/skill-quality-report.json",
         "required": true,
         "exists": true,
         "schema_valid": true
       },
       "optional": {
         "eval_assessment": {
-          "path": "framework-assessment/qa-implementacion-assessment/eval-review.json",
+          "path": "qa-implementacion-assessment/eval-assessment.json",
           "required": false,
           "exists": false,
           "schema_valid": false,
-          "reason": "Revisión de ejecución no solicitada: solo existe evals/evals.json, no eval.json ni salidas de ejecución generadas; solo se ejecuta la revisión de diseño."
+          "reason": "No se solicitó la revisión de ejecución: no existe eval.json."
         }
       }
     }
@@ -44,28 +44,25 @@
       "status": "SKIPPED"
     }
   },
+  "aggregation_readiness": {
+    "ready_for_aggregation": true,
+    "blocking_issues": [],
+    "warnings": []
+  },
   "repair_summary": {
     "repair_attempts": 0,
     "failed_reviewers": [],
     "validation_failures": [],
     "missing_artifacts": []
   },
-  "aggregation_readiness": {
-    "ready_for_aggregation": true,
-    "blocking_issues": [],
-    "warnings": [
-      "Execution Quality no se calculó: no hay resultados de ejecución (NOT ASSESSED).",
-      "Se reevaluaron solo los tres revisores de diseño tras la ronda de correcciones; los tres WARNING de la ronda 1 fueron corregidos o quedaron mitigados."
-    ]
+  "next_action": {
+    "trigger_aggregation": true,
+    "target_artifact": "qa-implementacion-assessment/skill-quality-report.json"
   },
   "resource_consumption": {
     "input_tokens": 0,
     "output_tokens": 0,
     "total_tokens": 0,
     "execution_time_seconds": 0
-  },
-  "next_action": {
-    "trigger_aggregation": true,
-    "target_artifact": "framework-assessment/qa-implementacion-assessment/skill-quality-report.json"
   }
 }

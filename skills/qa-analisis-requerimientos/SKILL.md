@@ -2,7 +2,7 @@
 name: qa-analisis-requerimientos
 description: Analiza un documento de requisitos funcionales en Markdown antes del diseño de pruebas o de la automatización para detectar gaps, ambigüedades y riesgos, y emite un veredicto de calidad con preguntas para el Product Owner. Usar cuando el usuario pida revisar, analizar o validar requerimientos, historias o especificaciones funcionales, hacer un análisis de gaps, evaluar si una especificación está lista para desarrollo o automatización, o aplicar shift-left en QA, aunque no use esos términos. Requiere la ruta de un archivo .md; una fuente de UI y un context.md del proyecto son opcionales, pero si existe context.md se lee antes de analizar. No diseña casos de prueba ni ejecuta pruebas.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   stage: "analisis"
 compatibility: Requiere lectura y escritura de archivos locales. Para contrastar con la UI se necesita una herramienta de navegación en modo lectura; si no existe, la skill continúa solo con el documento.
 allowed-tools: Read Write Glob Grep
@@ -50,7 +50,7 @@ Las reglas de clasificación, severidad, riesgo y veredicto están en `reference
    - Si el contexto contradice al documento, registra una ambigüedad que cite ambas fuentes, con formato `context.md, sección X`.
    - Si el contexto contiene credenciales o datos reales, no los copies al informe. Usa `[dato omitido]`.
    - Si no existe, registra `No declarado` en el campo de contexto del informe.
-3. **Leer el documento completo.** Identifica título, versión, estado, secciones, requisitos (con su identificador o sección), reglas, validaciones, respuestas esperadas, exclusiones de alcance y glosario.
+3. **Leer el documento completo.** Identifica título, versión, estado, secciones, requisitos (con su identificador o sección), reglas, validaciones, respuestas esperadas, exclusiones de alcance y glosario. **Por qué (orden Planner):** primero las reglas de negocio, después la página; si la fuente de UI se lee antes, lo que la pantalla no muestra se vuelve el comportamiento esperado y el hueco desaparece del informe.
 4. **Observar la UI (opcional, solo lectura).** Abre la fuente y lee contenido, campos, etiquetas y controles.
    - Solo cuenta como observación lo que efectivamente se leyó. Una URL que no se abrió no es una observación.
    - No escribas en campos, no envíes formularios, no crees datos y no hagas clic en acciones con efecto (guardar, enviar, eliminar, comprar).
@@ -90,6 +90,8 @@ Se generan dos archivos en el directorio de salida:
 - [ ] El veredicto aplica la regla de precedencia y su síntesis indica que es preliminar.
 - [ ] Las preguntas cumplen el criterio de generación de `references/taxonomia.md`, con al menos dos opciones A) y B), o figura `Sin preguntas abiertas`.
 - [ ] El `.json` es válido y sus métricas, veredicto e IDs coinciden con el `.md`.
+- [ ] Ninguna recomendación ni acción del informe quedó como «Documentar el comportamiento observado»: cada una termina en una acción concreta o en una pregunta A)/B). Las matrices de Riesgos y Ambigüedades solo clasifican: sus filas no son salida decisoria; lo que requiere decisión sale como recomendación o como pregunta que califique en `references/taxonomia.md` §7.
+- [ ] `context.md` y el documento se leyeron antes que la fuente de UI, y el orden se refleja en las citas del informe.
 - [ ] No hay credenciales, tokens ni datos personales reales. Se sustituyen por `[dato omitido]`.
 - [ ] Los nombres de archivo siguen la sección 4.
 
@@ -105,6 +107,7 @@ Se generan dos archivos en el directorio de salida:
 
 ## 7. Gotchas
 
+- **Documentar no es decidir.** Si una recomendación o una acción termina en «Documentar el comportamiento observado», falta una decisión: conviértela en una acción concreta (corregir el documento, redactar la regla) o en una pregunta A)/B). Las matrices de Riesgos y Ambigüedades solo clasifican: su conclusión pasa por las recomendaciones o por una pregunta que califique en `references/taxonomia.md` §7. **Por qué:** quien recibe el informe no puede actuar sobre «documentar»; tiene que salir con un veredicto y con preguntas que se puedan responder.
 - **Ausente frente a ambiguo.** Un requisito que falta o está incompleto es un gap. Una ambigüedad es un texto que existe pero admite varias lecturas, no se puede comprobar o se contradice con otro texto del documento.
 - **Exclusiones.** Lo que el documento declara fuera de alcance no es un gap. Si esa misma cosa aparece descrita o exigida en otra sección, es una ambigüedad que cita ambas secciones.
 - **No completes valores.** Si el documento no indica formato, límite o mensaje de error, no lo asumas. Eso es un gap.
@@ -129,7 +132,7 @@ Casos hipotéticos para calibrar la clasificación. No los copies en informes re
 
 | Debe | Debería | Podría | No hará |
 |---|---|---|---|
-| Clasificar solo con `references/taxonomia.md`. Dar evidencia a todo hallazgo (cita, sección, observación de UI leída o ID existente). Aplicar la precedencia del veredicto. Usar el vocabulario de la sección 6 para lo ausente. Verificar la lista de la sección 5 antes de guardar (máx. 2 ciclos). | Leer `context.md` antes de analizar si existe. Contrastar con la UI solo en modo lectura. Mantener cada hallazgo en la matriz que le corresponde. | Contrastar con una fuente de UI si el usuario la aporta. Usar el contexto para decidir qué flujos son principales. | Diseñar casos de prueba ni escribir código de automatización. Ejecutar pruebas. Modificar el documento analizado. Escribir en campos, enviar formularios, crear cuentas o activar acciones con efecto en la UI. Copiar credenciales ni datos personales reales. |
+| Clasificar solo con `references/taxonomia.md`. Dar evidencia a todo hallazgo (cita, sección, observación de UI leída o ID existente). Aplicar la precedencia del veredicto. Terminar cada recomendación en una acción concreta o una pregunta A)/B). Usar el vocabulario de la sección 6 para lo ausente. Verificar la lista de la sección 5 antes de guardar (máx. 2 ciclos). | Leer `context.md` antes de analizar si existe. Contrastar con la UI solo en modo lectura. Mantener cada hallazgo en la matriz que le corresponde. | Contrastar con una fuente de UI si el usuario la aporta. Usar el contexto para decidir qué flujos son principales. | Diseñar casos de prueba ni escribir código de automatización. Ejecutar pruebas. Modificar el documento analizado. Escribir en campos, enviar formularios, crear cuentas o activar acciones con efecto en la UI. Copiar credenciales ni datos personales reales. |
 
 ## 10. Definición de terminación (QA gate de la etapa)
 

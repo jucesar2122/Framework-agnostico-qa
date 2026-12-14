@@ -1,85 +1,134 @@
 {
-  "trace_id": "trz-20261210-agnostico-v2",
+  "trace_id": "trz-20261214-agnostico-v3",
   "reviewer": "QA Reviewer",
-  "assessment_status": "PASS",
-  "score": 86,
-  "risk_level": "LOW",
+  "assessment_status": "PARTIAL",
+  "score": 85,
+  "risk_level": "MEDIUM",
+  "agent_reviewer_name": "qa-reviewer",
   "findings": [
     {
       "severity": "INFO",
-      "category": "OUTPUT_CONTRACT",
-      "message": "La trazabilidad multi-origen quedó cerrada: el mapeo usa el array `casos_origen` (minItems 1, patrón CP-xxx) igual que el contrato de Diseño, de modo que un escenario con varios CP-xxx conserva todos sus orígenes en la salida de implementación.",
-      "evidence": "assets/implementacion-schema.json líneas 28 y 32 ('casos_origen': array con items '^CP-[0-9]{3}$' y descripción 'Todos los CP-xxx de origen del escenario.') frente a assets/diseno-schema.json línea 42 ('casos_origen': array minItems 1) y SKILL.md líneas 56, 80 ('referencia al `ESC-nnn` y a sus `CP-xxx` de origen').",
+      "category": "CONTEXT_QUALITY",
+      "message": "Fortaleza: las reglas del taller de automatización (sección 8 del estándar común) están respaldadas con contexto ejecutable («Por qué») en lugar de enunciados secos, lo que reduce la interpretación libre durante la ejecución.",
+      "evidence": "SKILL.md:47 «**Por qué (order Planner):** primero las reglas de negocio, después el código; si se lee la suite antes, lo que ella no cubre se vuelve el comportamiento esperado...»; SKILL.md:113 «Apagar un test no es arreglarlo... no verifica nada y aun así reporta cobertura»; SKILL.md:115 «Cuenta antes de cerrar... sin esos tres números, la cobertura es una afirmación sin evidencia».",
       "recommendations": [
-        "Sin cambios: conservar `casos_origen` como array en el mapeo para mantener la trazabilidad entre etapas."
+        "Mantener el patrón «regla + Por qué» en futuras versiones y no duplicar el mismo motivo en más secciones para evitar redundancia de tokens."
       ]
     },
     {
       "severity": "INFO",
-      "category": "OUTPUT_CONTRACT",
-      "message": "La ubicación del motivo de 'no implementado' quedó verificable por contrato: la condición allOf exige el campo `motivo` en la propia fila del mapeo cuando estado = 'no implementado', y la plantilla y la checklist reflejan la misma regla.",
-      "evidence": "assets/implementacion-schema.json líneas 37 y 39-44 ('if estado = no implementado then required motivo') frente a SKILL.md líneas 56, 81 y 116 y assets/implementacion-template.md línea 19 (columna 'Motivo (si no implementado)').",
+      "category": "PROGRESSIVE_DISCLOSURE",
+      "message": "Fortaleza: el material de apoyo voluminoso (plantilla y esquema del registro) vive fuera de SKILL.md con condición de carga explícita; SKILL.md se mantiene en 136 líneas, muy por debajo del límite de 500.",
+      "evidence": "SKILL.md:57 «Usa `assets/implementacion-template.md` y `assets/implementacion-schema.json`. Conserva sus secciones y campos.»; SKILL.md:133-136 sección «10. Recursos».",
       "recommendations": [
-        "Sin cambios: mantener la condición allOf del mapeo."
+        "Conservar esta estructura; si se añaden casos de referencia o reglas nuevas, colocarlos en `assets/` o `references/` con condición de carga, no en SKILL.md."
       ]
     },
     {
-      "severity": "INFO",
+      "severity": "WARNING",
       "category": "OUTPUT_CONTRACT",
-      "message": "La sección de convenciones ya tiene instrucción de población y punto de checklist, pero el esquema mantiene `convenciones` fuera de los campos obligatorios: un .json sin esa sección pasaría la validación del esquema aunque la checklist la exija.",
-      "evidence": "SKILL.md líneas 48 y 82 (registro obligatorio con evidencia o 'No disponible') frente a assets/implementacion-schema.json línea 5 (required sin 'convenciones') y líneas 72-83 (arreglo opcional).",
+      "message": "La regla «toda prueba silenciada sale con un ticket y su causa raíz» (sección 8 del estándar común) quedó respaldada solo como prohibición, no como salida: la skill prohíbe pruebas deshabilitadas/saltadas pero no define ticket, ni causa raíz, ni qué hacer si el inventario detecta pruebas ya silenciadas en la suite existente. El registro no tiene campo donde registrarlas.",
+      "evidence": "SKILL.md:88 «Ninguna prueba quedó deshabilitada, saltada (`skip`/`xfail`) ni sin aserción»; SKILL.md:113 prohíbe silenciar; SKILL.md:48 (paso 3, inventario) no contempla pruebas silenciadas preexistentes; `assets/implementacion-schema.json` no define ningún campo de ticket o causa raíz.",
       "recommendations": [
-        "Añadir `convenciones` a los required de la raíz del esquema para que el contrato automatice lo que la checklist ya exige."
+        "Añadir al registro una sección/campo `pruebas_silenciadas` con archivo, estado (`skip`/`xfail`/deshabilitada), ticket y causa raíz (o `No declarado`), visible en la plantilla y exigido por el esquema.",
+        "Definir en el paso 3 (inventario) el procedimiento si se detectan pruebas ya silenciadas en la suite: registrarlas con ticket y causa raíz en lugar de ignorarlas o prohibirlas sin salida."
       ]
     },
     {
-      "severity": "INFO",
+      "severity": "WARNING",
       "category": "OUTPUT_CONTRACT",
-      "message": "El campo `motivo` del mapeo admite cualquier string, incluido 'No declarado', por lo que la checklist 'tiene motivo de no implementado' puede cumplirse formalmente sin aportar una causa real; la misma tolerancia existe en `no_implementados`.",
-      "evidence": "assets/implementacion-schema.json línea 37 ('motivo': string con descripción 'Obligatorio si estado = 'no implementado'; 'No declarado' si no se informó') y línea 55 ('motivo': 'Motivo o 'No declarado'') frente a SKILL.md líneas 81 y 96.",
+      "message": "Inconsistencia entre las tres vías de decisión que declara la skill y el contrato de salida: la skill admite terminar en «una pregunta A)/B)», pero el esquema solo permite `implementado` y `no implementado`, y la definición de terminación (sección 9) solo contempla esos dos estados. Una ejecución que emita la pregunta quedaría sin representación en el contrato.",
+      "evidence": "SKILL.md:114 «falta una decisión: `implementado`, `no implementado` con motivo, o una pregunta A)/B)»; `assets/implementacion-schema.json:36` «\"estado\": { \"enum\": [\"implementado\", \"no implementado\"] }»; SKILL.md:117-127 (gate solo con implementado/no implementado).",
       "recommendations": [
-        "Recomendar el motivo explícito y reservar 'No declarado' solo para el caso en el que el usuario no lo informe tras preguntar una vez."
+        "Definir cuándo aplica la pregunta A)/B) en la etapa 05, si bloquea el guardado y cómo se registra (p. ej. estado `pregunta_pendiente` con campos `opciones`), o retirar esa vía de la skill si no corresponde a esta etapa.",
+        "Alinear la sección 9 (definición de terminación) con cualquier vía de decisión que se mantenga en la sección 8."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "OUTPUT_CONTRACT",
+      "message": "El esquema no exige `convenciones` aunque la plantilla y el checklist la declaran obligatoria: un `.json` puede ser válido según el esquema e incumplir la lista de verificación, dejando dos verdades de salida en conflicto.",
+      "evidence": "`assets/implementacion-schema.json:5` «required\": [\"etapa\", \"origen\", \"herramienta\", \"suite\", \"fecha\", \"resumen\", \"mapeo\", \"no_implementados\", \"secretos\", \"datos_ausentes\"] (sin `convenciones`); SKILL.md:82 «Las convenciones observadas quedaron registradas con su evidencia, o `No disponible`»; `assets/implementacion-template.md` sección 5.",
+      "recommendations": [
+        "Añadir `convenciones` a `required` (permitiendo array vacío cuando no haya convenciones observadas) o, alternativamente, suavizar el checklist para que coincida con el esquema."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "OVERALL_TESTABILITY",
+      "message": "Los puntos binarios del gate dependen de autocomprobación sin mecanismo de verificación especificado: «el `.json` es JSON válido», «el conteo cuadra» y «el `.md` coincide con el `.json`» no tienen procedimiento ni herramienta, y las `allowed-tools` no incluyen ejecución, por lo que el agente no puede correr un validador.",
+      "evidence": "SKILL.md:73 «comprueba que ambos archivos existen... y que el `.json` es JSON válido»; SKILL.md:87 y 124 (conteo N = M + X); SKILL.md:90 «El `.json` es válido y coincide con el `.md`»; SKILL.md:8 «allowed-tools: Read Write Glob Grep»; `gates/qa-gates.md:57` indica que `herramientas/check_skill.py` «no está en el material».",
+      "recommendations": [
+        "Incluir en la skill un validador en `scripts/` que compruebe JSON válido, igualdad aprobados = implementados + no implementados y correspondencia .md/.json, y referenciarlo en la sección 5.",
+        "Si no se añade script, detallar el procedimiento manual de verificación punto por punto con la salida observable que debe producir cada comprobación."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "EXECUTION_DETERMINISM",
+      "message": "No se define el orden de las filas del mapeo ni de los registros de salida, pese a que el estándar común (sección 4, Determinismo) exige «Orden de filas e IDs definido»: dos ejecuciones con la misma entrada pueden producir archivos distintos.",
+      "evidence": "SKILL.md:56 «Registrar el mapeo» (sin criterio de orden); `assets/implementacion-template.md:17-21` (tabla de mapeo sin orden especificado); `assets/implementacion-schema.json:24-45` (array `mapeo` sin orden). Estándar común:01-estandar-comun.md:39 «Orden de filas e IDs definido».",
+      "recommendations": [
+        "Especificar «filas ordenadas por `ESC-nnn` de forma ascendente» en la plantilla, el checklist de la sección 5 y la descripción del campo `mapeo` en el esquema."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "HALLUCINATION_PREVENTION",
+      "message": "Comportamiento no definido cuando un escenario aprobado no trae casos `CP-xxx` de origen: el esquema exige al menos un CP con patrón cerrado y el vocabulario de datos ausentes no contempla ese caso, lo que presiona al agente a inventar el identificador de caso de origen.",
+      "evidence": "SKILL.md:51 «precondiciones y pasos del caso de origen `CP-xxx`»; `assets/implementacion-schema.json:32` «casos_origen: { \"minItems\": 1, \"items\": { \"pattern\": \"^CP-[0-9]{3}$\" } }»; SKILL.md:93-100 (vocabulario sin entrada para «escenario sin CP-xxx»).",
+      "recommendations": [
+        "Añadir al vocabulario de la sección 6 la fila «Escenario sin `CP-xxx` declarado → `No declarado`» y permitir ese valor en el esquema de `casos_origen`.",
+        "Indicar explícitamente en el paso 4: si el escenario no referencia CP, registrar `No declarado` y no inventar el identificador."
       ]
     },
     {
       "severity": "INFO",
       "category": "HALLUCINATION_PREVENTION",
-      "message": "Mecanismos de prevención de alucinación sólidos: prohibición de inferir la herramienta, datos siempre sintéticos, sustitución de secretos por '[dato omitido]' con registro como hallazgo, vocabulario 'No declarado'/'No disponible' y prohibición de simular pruebas pasadas.",
-      "evidence": "SKILL.md línea 36 ('No la infieras de los archivos del proyecto'), líneas 39 y 55 (datos sintéticos; secretos → '[dato omitido]'), línea 109 ('no se simula como prueba pasada') y sección 6 (líneas 90-97).",
+      "message": "El `motivo` de los escenarios `no implementado` es texto libre sin exigencia de fuente, mientras que el estándar común (sección 5) pide que toda observación cite su fuente; el motivo podría quedar como afirmación sin evidencia observable.",
+      "evidence": "`assets/implementacion-schema.json:37` «motivo: { \"type\": \"string\", \"description\": \"Obligatorio si estado = 'no implementado'; 'No declarado' si no se informó.\" }»; SKILL.md:56 (registro del mapeo con motivo); 01-estandar-comun.md:45 «Toda observación cita su fuente: sección del documento, elemento leído, o ID existente».",
       "recommendations": [
-        "Sin cambios: conservar las reglas anti-alucinación y el vocabulario de datos ausentes."
+        "Pedir que el motivo cite el elemento observado que lo respalda (archivo, dependencia o caso) o admitir `No declarado`, y reflejarlo en la descripción del esquema."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "No hay caso de referencia con entrada y salida esperada para el registro completo; la verificación depende de comparar la salida contra la plantilla sin un ejemplo canónico que sirva de acepción compartida.",
+      "evidence": "SKILL.md:133-136 (solo lista los recursos `assets/`); `assets/implementacion-template.md:21` (una única fila de ejemplo, sin registro completo ni escenario de entrada); 01-estandar-comun.md:51 «Al menos un caso de referencia con entrada y salida esperada».",
+      "recommendations": [
+        "Añadir un `assets/ejemplo-referencia.md` con un mini registro completo (entrada: 2-3 escenarios; salida: `.md` y `.json` coherentes) cargado bajo demanda en el paso 7."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "EVALUATION_METHODOLOGY",
+      "message": "La regla de orden negocio→suite es un criterio de proceso sin rastro verificable en la salida: un revisor externo no puede comprobarla a partir del registro, solo confiar en la autodeclaración del agente.",
+      "evidence": "SKILL.md:47 «**Leer los escenarios aprobados, antes que la suite.**»; el registro (`assets/implementacion-template.md`) no incluye ningún campo que evidencie el orden de lectura ni qué archivo se leyó primero.",
+      "recommendations": [
+        "Registrar evidencia observable del orden (p. ej. en «Convenciones observadas» o un campo `orden_lectura` con el archivo leído primero) para que el gate sea verificable por un tercero."
       ]
     },
     {
       "severity": "INFO",
       "category": "CONTEXT_QUALITY",
-      "message": "El contexto es eficiente: 126 líneas (<500), progressive disclosure hacia plantilla y esquema con rutas relativas explícitas y sin conocimiento genérico innecesario.",
-      "evidence": "SKILL.md líneas 57 ('Usa `assets/implementacion-template.md` y `assets/implementacion-schema.json`') y 123-126 (sección 10 Recursos); 126 líneas totales.",
+      "message": "Repetición deliberada de las reglas de conteo y de pruebas no deshabilitadas en cuatro puntos del documento; refuerza el gate, pero incrementa el consumo de tokens de una instrucción que ya está en el checklist.",
+      "evidence": "SKILL.md:87 y SKILL.md:106 y SKILL.md:115 y SKILL.md:124 (conteo aprobados = implementados + no implementados); SKILL.md:88, 106 y 125 (pruebas deshabilitadas/saltadas/sin aserción).",
       "recommendations": [
-        "Sin cambios: mantener la carga diferida de assets."
-      ]
-    },
-    {
-      "severity": "INFO",
-      "category": "TESTABILITY",
-      "message": "La testabilidad es alta: checklist de 12 puntos observables, contrato JSON estricto (required + additionalProperties=false + allOf condicional), identificadores estables verificables y definición de terminación objetiva; la ejecución de pruebas queda correctamente fuera del alcance de esta etapa.",
-      "evidence": "SKILL.md secciones 5 (líneas 75-88) y 9 (111-121); assets/implementacion-schema.json líneas 5-6 y 96 (additionalProperties=false).",
-      "recommendations": [
-        "Conservar la checklist y el contrato estricto como base de validación objetiva."
+        "Si la skill crece, consolidar las repeticiones referenciando la sección 5 desde las secciones 7-9, manteniendo el checklist como única fuente detallada."
       ]
     }
   ],
   "recommendations": [
-    "Añadir `convenciones` a los campos obligatorios del esquema para automatizar la exigencia de la checklist.",
-    "Reservar 'No declarado' como motivo de no implementación solo tras preguntar una vez, y preferir un motivo explícito.",
-    "Mantener el diseño actual de reglas anti-alucinación, contrato estricto y criterios de terminación."
+    "Respaldar la regla «toda prueba silenciada sale con un ticket y su causa raíz» con un campo en el registro (plantilla + esquema) y un procedimiento para pruebas silenciadas detectadas en el inventario de la suite existente.",
+    "Resolver la inconsistencia entre la «pregunta A)/B)» de la sección 8, el enum `estado` del esquema y la definición de terminación de la sección 9.",
+    "Añadir `convenciones` a `required` del esquema para alinear el contrato con el checklist de la sección 5.",
+    "Especificar el orden de las filas del mapeo (`ESC-nnn` ascendente) en plantilla, checklist y esquema, según el estándar común sección 4.",
+    "Definir el comportamiento ante escenarios sin `CP-xxx` (`No declarado`) en el vocabulario de datos ausentes y en el esquema, evitando la invención de identificadores.",
+    "Proveer un mecanismo de verificación mecánica (script en `scripts/`) o un procedimiento manual detallado para JSON válido, igualdad de conteos y coincidencia .md/.json.",
+    "Añadir un caso de referencia con entrada y salida esperada en `assets/` para el registro completo.",
+    "Exigir que el motivo de `no implementado` cite su fuente observable o admita `No declarado`."
   ],
-  "agent_reviewer_name": "qa-reviewer",
-  "score_breakdown": {
-    "clarity": 87,
-    "completeness": 84,
-    "testability": 87
-  },
   "resource_consumption": {
     "input_tokens": 0,
     "output_tokens": 0,

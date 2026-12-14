@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Registro de ejecución de la suite",
   "type": "object",
-  "required": ["etapa", "suite", "entorno", "alcance", "intento", "fecha", "resumen", "resultados", "datos_ausentes"],
+  "required": ["etapa", "suite", "entorno", "alcance", "intento", "fecha", "cambios", "resumen", "resultados", "datos_ausentes"],
   "additionalProperties": false,
   "properties": {
     "etapa": { "const": "ejecucion" },
@@ -28,6 +28,18 @@
         "error": { "type": "integer", "minimum": 0 },
         "blocked": { "type": "integer", "minimum": 0 },
         "duracion_total": { "type": "string", "description": "Valor medido o 'No declarado'." }
+      }
+    },
+    "cambios": {
+      "type": "object",
+      "required": ["estado", "codigo", "configuracion", "datos", "entorno"],
+      "additionalProperties": false,
+      "properties": {
+        "estado": { "enum": ["SIN_CAMBIOS", "CAMBIOS_REGISTRADOS", "SIN_EJECUCION_ANTERIOR"] },
+        "codigo": { "type": "string", "minLength": 1, "description": "Qué cambió en código; 'Sin cambios' o 'Sin ejecución anterior' si no aplica." },
+        "configuracion": { "type": "string", "minLength": 1, "description": "Qué cambió en configuración; 'Sin cambios' o 'Sin ejecución anterior' si no aplica." },
+        "datos": { "type": "string", "minLength": 1, "description": "Qué cambió en datos; 'Sin cambios' o 'Sin ejecución anterior' si no aplica." },
+        "entorno": { "type": "string", "minLength": 1, "description": "Qué cambió en entorno; 'Sin cambios' o 'Sin ejecución anterior' si no aplica." }
       }
     },
     "resultados": {

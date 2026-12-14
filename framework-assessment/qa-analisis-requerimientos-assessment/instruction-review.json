@@ -1,89 +1,62 @@
 {
-  "trace_id": "trz-20261210-agnostico-v2",
+  "trace_id": "trz-20261214-agnostico-v3",
   "reviewer": "Instruction Reviewer",
-  "skill": "qa-analisis-requerimientos",
-  "skill_path": "C:/Framework-Agnostico-QA/skills/qa-analisis-requerimientos/SKILL.md",
   "assessment_status": "PASS",
   "score": 85,
   "risk_level": "MEDIUM",
-  "agent_reviewer_name": {
-    "score_breakdown": {
-      "clarity": 86,
-      "completeness": 86,
-      "testability": 84
-    }
-  },
   "findings": [
     {
-      "severity": "WARNING",
-      "category": "INTERNAL_CONTRADICTION",
-      "message": "El flujo ordena «Abre la fuente» de UI, pero `allowed-tools` no incluye ninguna herramienta de navegación, aunque el cuerpo define el comportamiento de ausencia.",
-      "evidence": "SKILL.md §3 paso 4 «Observar la UI (opcional, solo lectura). Abre la fuente...» y §7 «Si no hay herramienta de navegación o la fuente es inaccesible, márcalo como `No disponible`», frente a frontmatter `allowed-tools: Read Write Glob Grep`.",
-      "recommendations": [
-        "Declarar la herramienta de navegación en `allowed-tools` o convertir la ausencia de permiso en el primer caso de `No disponible` del paso 4."
-      ]
-    },
-    {
-      "severity": "WARNING",
-      "category": "INSTRUCTION_CONFLICT",
-      "message": "La taxonomía permite una tercera opción `C)` en las preguntas, pero la plantilla obligatoria solo dispone de columnas Opción A) y Opción B).",
-      "evidence": "`references/taxonomia.md` §7: «Trae **al menos dos opciones**, marcadas `A)` y `B)`; puede añadir `C)`»; `assets/report-template.md` §6 define columnas «Opción A) | Opción B)» sin columna para `C)`.",
-      "recommendations": [
-        "Añadir una columna «Opción C)» opcional a la plantilla o prohibir explícitamente `C)` en la taxonomía."
-      ]
-    },
-    {
-      "severity": "WARNING",
-      "category": "INSTRUCTION_REDUNDANCY",
-      "message": "La §7 (gotchas) y la §8 (ejemplos) enuncian parcialmente las mismas reglas con dos redacciones distintas.",
-      "evidence": "§7 «No completes valores. Si el documento no indica formato, límite o mensaje de error, no lo asumas. Eso es un gap» frente a §8 fila 3: «El documento dice «Teléfono es obligatorio» sin formato, y no hay fuente de UI → Gap pendiente de verificación»; ambos explican la misma regla.",
-      "recommendations": [
-        "Consolidar cada regla en un solo lugar (gotchas) y dejar la §8 solo como calibración de clasificación con referencia al gotcha correspondiente."
-      ]
-    },
-    {
-      "severity": "WARNING",
-      "category": "FILE_REFERENCE",
-      "message": "La §10 cita el QA gate mediante una ruta absoluta específica de una máquina, en lugar de una ruta relativa al directorio de la skill.",
-      "evidence": "SKILL.md §10: «El QA gate de Análisis (`C:\\Framework-Agnostico-QA\\gates\\qa-gates.md`, sección 1) es...»; la especificación recomienda referencias de archivo relativas al root de la skill y un solo nivel de profundidad.",
-      "recommendations": [
-        "Referenciar el gate con una ruta relativa al directorio del proyecto o de la skill, o reproducir el enunciado del gate dentro de la §10 para que el criterio sea autocontenido."
-      ]
-    },
-    {
       "severity": "INFO",
+      "category": "FIX_VERIFICATION",
+      "message": "El hallazgo previo (ERROR: «toda salida termina en una decisión») quedó resuelto mediante la opción de acotar la regla sin tocar el contrato.",
+      "evidence": "SKILL.md §5 línea 93: la regla aplica a «Ninguna recomendación ni acción del informe ... cada una termina en una acción concreta o en una pregunta A)/B)» y añade «Las matrices de Riesgos y Ambigüedades solo clasifican: sus filas no son salida decisoria»; SKILL.md §7 línea 110 repite el mismo acotamiento («su conclusión pasa por las recomendaciones o por una pregunta que califique en references/taxonomia.md §7»). La plantilla (assets/report-template.md §4 y §5 sin columna de Acción) y el esquema (report-schema.json, additionalProperties false) no se modificaron. Un RSK/AMB de nivel Medio ya no incumple ninguna casilla de la checklist, porque sus filas no están sujetas a la regla y las únicas «acciones» del informe son la columna Acción de la matriz de Gaps. La revisión independiente de taxonomia.md §7 confirma que el criterio de preguntas sigue cubriendo solo gap Alta, riesgo Crítico, ambigüedad Alto y gap pendiente de verificación, sin contradecir la regla acotada."
+    },
+    {
+      "severity": "WARNING",
+      "category": "INSTRUCTION_CONSISTENCY",
+      "message": "La regla corregida sigue apuntando a «recomendaciones», un elemento de salida que no existe en la plantilla ni en el esquema, con lo que el canal de escape de la corrección apunta a un vehículo inexistente.",
+      "evidence": "SKILL.md aparece «recomendación» en 4 sitios (línea 93 checklist, línea 110 gotcha «su conclusión pasa por las recomendaciones», línea 117 «En recomendaciones usa datos sintéticos», línea 135 restricciones «Terminar cada recomendación ...»), pero assets/report-template.md solo tiene 8 secciones (Contexto, Resumen, Gaps, Riesgos, Ambigüedades, Preguntas, Síntesis, Datos ausentes) sin sección de Recomendaciones y assets/report-schema.json tiene additionalProperties:false sin campo de recomendaciones; además SKILL.md §3 paso 8 obliga a «Conserva exactamente sus secciones y campos». Resultado: la casilla sobre recomendaciones es vacua y una decisión que deba salir como recomendación no tiene dónde registrarse (solo queda la pregunta de taxonomia §7, que no califica un RSK/AMB Medio)."
+    },
+    {
+      "severity": "WARNING",
+      "category": "DESCRIPTION_ALIGNMENT",
+      "message": "El frontmatter allowed-tools impide la herramienta de navegación que el cuerpo, el campo compatibility y la descripción declaran como necesaria para contrastar la UI.",
+      "evidence": "SKILL.md línea 8: «allowed-tools: Read Write Glob Grep»; línea 7 compatibility: «Para contrastar con la UI se necesita una herramienta de navegación en modo lectura»; línea 54 paso 4: «Abre la fuente y lee contenido, campos, etiquetas y controles»; descripción (línea 3): «una fuente de UI ... son opcionales». Sin una herramienta de navegación en la lista de permitidos, el paso 4 nunca se ejecuta como está escrito y la capacidad que la descripción anuncia queda inalcanzable o se comporta de forma distinta según el cliente, lo que afecta a los criterios de «deterministic behavior» y «accurately represents the capabilities implemented by the skill»."
+    },
+    {
+      "severity": "WARNING",
       "category": "DETERMINISM",
-      "message": "Las decisiones de clasificación y veredicto están externalizadas con condición de carga explícita y precedencia única.",
-      "evidence": "SKILL.md línea 15 «Las reglas de clasificación, severidad, riesgo y veredicto están en `references/taxonomia.md`. Léelo antes de clasificar cualquier hallazgo»; §3 paso 7 «Aplica la regla de precedencia... Solo existen tres dictámenes».",
-      "recommendations": [
-        "Mantener la carga obligatoria de la taxonomía antes de clasificar."
-      ]
+      "message": "El orden de filas de la matriz de Riesgos no define dónde van las filas de nivel Bajo, un valor permitido por el esquema y producido por la matriz de probabilidad e impacto.",
+      "evidence": "references/taxonomia.md §6 línea 71: «Nivel Crítico primero, después Alto y Medio; dentro de cada nivel, orden de aparición» — omite Bajo; mientras assets/report-schema.json línea 57 permite el enum [Crítico, Alto, Medio, Bajo] y taxonomia.md §4 (líneas 50-52) genera nivel Bajo en combinaciones Baja×Bajo, Baja×Medio y Media×Bajo. Un informe con riesgos Bajo queda con el orden de esas filas sin instrucción explícita."
     },
     {
       "severity": "INFO",
-      "category": "CLARITY",
-      "message": "Las secciones añadidas de restricciones y terminación refuerzan la completitud sin duplicar la lista de verificación.",
-      "evidence": "SKILL.md §9 «Restricciones» (Debe/Debería/Podrá/No hará) y §10 «Definición de terminación», que referencia «la lista de la sección 5» en lugar de reescribirla.",
-      "recommendations": [
-        "Conservar el patrón de §10 que deriva de la §5 como fuente única de verificación."
-      ]
+      "category": "INSTRUCTION_CONSISTENCY",
+      "message": "La definición de terminación de §10 cita el QA gate, pero el gate remite la checklist a un archivo distinto (la copia de ejemplo) cuya sección 5 no incluye el punto corregido.",
+      "evidence": "SKILL.md §10 línea 139: «El QA gate de Análisis (C:\\Framework-Agnostico-QA\\gates\\qa-gates.md, sección 1) es: informe de Gaps y Riesgos generado y verificado con la lista de verificación de la skill (sección 5)»; gates\\qa-gates.md línea 20 dice literalmente «... verificado con la lista de verificación de la skill (sección 5 de ejemplos\\qa-analisis-requerimientos\\SKILL.md)». La sección 5 de ese archivo de ejemplo termina en la línea 94 y no contiene el punto «Ninguna recomendación ni acción ... Documentar el comportamiento observado» ni el punto del orden de lectura, de modo que una verificación contra el gate puede pasar con una checklist previa a la corrección."
+    },
+    {
+      "severity": "INFO",
+      "category": "COMPLETENESS",
+      "message": "Ninguna casilla exige que la columna «Acción» de la matriz de Gaps esté rellena, por lo que un gap puede quedar sin acción ni pregunta.",
+      "evidence": "assets/report-template.md línea 26 incluye la columna «Acción»; assets/report-schema.json línea 42 declara «accion» como propiedad opcional (no está en required, línea 32); SKILL.md §5 solo verifica que ninguna recomendación/acción termine en «Documentar el comportamiento observado» (línea 93), pero no exige acción presente. Un gap Media confirmado que no califica en taxonomia §7 puede quedar sin salida decisoria sin incumplir ninguna casilla."
     },
     {
       "severity": "INFO",
       "category": "DESCRIPTION_QUALITY",
-      "message": "La description usa formulación imperativa de activación y delimita el alcance negativo.",
-      "evidence": "description: «Usar cuando el usuario pida revisar, analizar o validar requerimientos... o aplicar shift-left en QA, aunque no use esos términos» y «No diseña casos de prueba ni ejecuta pruebas»; 691 caracteres < 1024.",
-      "recommendations": [
-        "Conservar los disparadores amplios y el límite negativo al reescribir la description."
-      ]
+      "message": "La descripción es extensa y duplica contenido que ya vive en el cuerpo de la instrucción.",
+      "evidence": "SKILL.md línea 3: ~115 palabras que reiteran entradas obligatorias/opcionales y exclusiones ya cubiertas en §2 (líneas 35-43) y §1 (líneas 25-29). Mantiene buenos disparadores («Usar cuando el usuario pida ... aunque no use esos términos») y coherencia con el cuerpo, pero excede lo necesario para ser concisa; conviene mover requisitos operativos al cuerpo y dejar en la descripción propósito, disparadores y límites."
     }
   ],
   "recommendations": [
-    "Resolver el conflicto entre el paso 4 (abrir la fuente de UI) y `allowed-tools`.",
-    "Sincronizar las opciones de pregunta (`C)`) entre `taxonomia.md` y la plantilla del informe.",
-    "Reducir la duplicación entre gotchas y ejemplos para disminuir el consumo de contexto.",
-    "Sustituir la ruta absoluta al QA gate de la §10 por una referencia relativa o autocontenida."
+    "Acota también el término, no solo la regla: al no existir sección de Recomendaciones, sustituye «recomendación» por «acción de la matriz de Gaps» en SKILL.md §5 (línea 93), §7 (línea 110), §7 datos sensibles (línea 117) y §9 (línea 135); o, si se toca el contrato, añade una sección «Recomendaciones» a assets/report-template.md y a assets/report-schema.json y declárala en §3 paso 8.",
+    "Resuelve la contradicción de herramientas: añade la herramienta de navegación en modo lectura a allowed-tools, o reescribe §3 paso 4, compatibility y la descripción para declarar que la UI no se abre desde esta skill y que el contraste es solo documental.",
+    "Completa el orden de filas de Riesgos en references/taxonomia.md §6: «Nivel Crítico primero, después Alto, Medio y Bajo» para cubrir todos los valores del enum del esquema.",
+    "Alinea la referencia del gate: actualiza gates\\qa-gates.md para que apunte a skills\\qa-analisis-requerimientos\\SKILL.md §5, o aclara en §10 que el gate cita la copia de ejemplo y que la checklist aplicable es la de esta skill.",
+    "Añade una casilla en §5 que exija que cada fila de la matriz de Gaps tenga «Acción» rellena con una acción concreta o una pregunta A)/B), y marca la propiedad «accion» como requerida en el esquema si se ajusta el contrato.",
+    "Reduce la descripción a propósito + disparadores + límites, dejando los requisitos de entrada en §2 para evitar redundancia descripción/cuerpo."
   ],
+  "agent_reviewer_name": "instruction-reviewer",
   "resource_consumption": {
     "input_tokens": 0,
     "output_tokens": 0,

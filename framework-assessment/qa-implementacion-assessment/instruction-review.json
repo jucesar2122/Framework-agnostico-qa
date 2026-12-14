@@ -1,72 +1,137 @@
 {
-  "trace_id": "trz-20261210-agnostico-v2",
+  "trace_id": "trz-20261214-agnostico-v3",
   "reviewer": "Instruction Reviewer",
+  "agent_reviewer_name": "instruction-reviewer",
   "assessment_status": "PASS",
-  "score": 87,
+  "score": 86,
   "risk_level": "MEDIUM",
   "findings": [
     {
       "severity": "WARNING",
-      "category": "INSTRUCTION_CLARITY",
-      "message": "El flujo sigue describiendo un único caso de origen por escenario: el paso 4 habla de 'precondiciones y pasos del caso de origen CP-xxx' en singular y no indica cómo combinar precondiciones, pasos y resultado esperado cuando el escenario cita varios CP-xxx, aunque el contrato ya admite la lista casos_origen.",
-      "evidence": "SKILL.md línea 51 ('precondiciones y pasos del caso de origen `CP-xxx`') y línea 56 ('Cada escenario cita los IDs `CP-xxx` de origen') frente a assets/implementacion-schema.json línea 32 ('casos_origen': array minItems 1) y assets/implementacion-template.md línea 19 (columna 'Casos origen'); no hay regla de fusión de criterios ni prioridad entre CP-xxx.",
+      "category": "VALIDATION",
+      "message": "La regla «toda salida termina en una decisión» está incorporada con la prohibición literal de «Documentar el comportamiento observado», pero la tercera opción que admite el gotcha («una pregunta A)/B)») no tiene instrucción de emisión ni está contemplada en el flujo (sección 3) ni en la definición de terminación (sección 9), y el checklist de la sección 5 solo admite los estados `implementado`/`no implementado`. Un agente no sabe cuándo emitir la pregunta, cómo formarla ni si la skill termina (o se detiene) mientras espera la respuesta; además el gotcha menciona «una recomendación» que quede en «Documentar...», pero la salida de la sección 4 no incluye recomendaciones.",
+      "evidence": "L114: «Documentar no es decidir. Si el mapeo o una recomendación terminan en «Documentar el comportamiento observado», falta una decisión: `implementado`, `no implementado` con motivo, o una pregunta A)/B).» | L89: «Ningún escenario quedó solo documentado: todos terminan en `implementado` o `no implementado` con motivo.» | L119-127 (sección 9): los criterios de terminación no contemplan un estado de «pregunta pendiente».",
       "recommendations": [
-        "Definir el comportamiento ante escenarios multi-origen: indicar que las precondiciones y pasos se consolidan desde todos los CP-xxx citados (o marcar el CP primario) y añadirlo a la checklist."
+        "Definir en la sección 3 cuándo se emite la pregunta A)/B), su formato y que la ejecución se detiene a espera de la respuesta (sin guardar).",
+        "Añadir en la sección 9 una condición de terminación para el caso «pregunta pendiente» y ajustar el ítem de L89 para que distinga «solo documentado» de «en espera de decisión A)/B)».",
+        "Aclarar si «una recomendación» aplica a alguna salida real de la sección 4 o eliminar esa mención."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "VALIDATION",
+      "message": "La regla «Apagar un test no es arreglarlo» se transcribió de forma incompleta respecto del estándar común: cubre pruebas deshabilitadas, saltadas (`skip`/`xfail`) y sin aserción, pero omite la variante «tolerancia ampliada» (y reintentos que ocultan el fallo) que el estándar lista explícitamente. Un gate que no detecta tolerancia ampliada aprueba una prueba debilitada que ya no verifica nada, justo el fallo que la regla pretende evitar.",
+      "evidence": "L88: «Ninguna prueba quedó deshabilitada, saltada (`skip`/`xfail`) ni sin aserción.» | L125: «ninguna prueba quedó deshabilitada, saltada ni sin aserción;» | 01-estandar-comun.md L69: «Una prueba deshabilitada, saltada, sin aserción o con tolerancia ampliada ya no verifica nada, pero sigue reportando como si verificara.»",
+      "recommendations": [
+        "Ampliar L88 (checklist) y L125 (terminación) con «ni con tolerancia ampliada o reintentos que oculten fallos» para igualar la redacción del estándar, sección 8.",
+        "Añadir el caso en la sección 7, columna «No hará», junto a «Dejar pruebas deshabilitadas, saltadas o sin aserción»."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "VALIDATION",
+      "message": "La regla «Toda prueba silenciada sale con un ticket y su causa raíz» quedó convertida en una prohibición absoluta con una salida alternativa («no implementado» con `motivo`), sin mecanismo de ticket y sin usar el vocabulario «causa raíz» del estándar. La prohibición es más estricta que el estándar, lo cual es aceptable, pero la divergencia no está declarada y «motivo» (que además puede quedar como `No declarado`) es más débil que «causa raíz»: no exige identificar por qué la prueba quedó sin cubrir.",
+      "evidence": "L113: «Apagar un test no es arreglarlo. ... Lo que no se puede automatizar va como `no implementado` con motivo.» | L99: «| Escenario sin implementar | `no implementado` + motivo |» | 01-estandar-comun.md L70: «Toda prueba silenciada sale con un ticket y su causa raíz.»",
+      "recommendations": [
+        "Exigir `motivo` = causa raíz (qué impide automatizarlo o silenciarlo, no solo «no automatizable») en L113, L56 y el checklist L81.",
+        "Declarar explícitamente en la sección 7 que la skill prohíbe por completo las pruebas silenciadas (más estricto que el estándar §8), o añadir el mecanismo de ticket cuando el usuario insista en silenciar una prueba."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "VALIDATION",
+      "message": "La regla de orden negocio→suite (recién incorporada) choca con otro camino instruccional: el paso 1 manda «Aplica la sección 2», y la sección 2 permite deducir el lenguaje «de los archivos existentes en la ruta de la suite», lo que obliga a leer la suite antes que los escenarios aprobados, justo lo que la regla de orden prohíbe. La instrucción de orden no aclara si la deducción del lenguaje cuenta como «leer la suite», por lo que dos agentes pueden ejecutar el flujo en orden distinto.",
+      "evidence": "L46: «**Validar entradas.** Aplica la sección 2. No inicies sin las tres entradas obligatorias.» | L38: «Si no se declara, se deduce solo de los archivos existentes en la ruta de la suite;» | L47: «**Leer los escenarios aprobados, antes que la suite.** ... si se lee la suite antes, lo que ella no cubre se vuelve el comportamiento esperado»",
+      "recommendations": [
+        "Mover la deducción del lenguaje al paso 2 (después de leer los escenarios) o aclarar en L38/L47 que listar archivos para deducir el lenguaje no constituye «inventariar la suite» y no está sujeto al orden Planner.",
+        "Especificar la secuencia exacta: validar ruta y herramienta → leer escenarios → deducir lenguaje/inventariar suite."
       ]
     },
     {
       "severity": "INFO",
-      "category": "INSTRUCTION_CONFLICT",
-      "message": "La ambigüedad de ubicación del motivo de 'no implementado' quedó resuelta: el paso 6, el esquema (condición allOf que exige motivo cuando estado = 'no implementado'), la columna de la plantilla y la checklist coinciden en registrarlo en la propia fila del mapeo.",
-      "evidence": "SKILL.md línea 56 ('estado (`implementado`, o `no implementado` con motivo)'), línea 81 ('Todo escenario con estado `no implementado` tiene motivo en el mapeo y aparece en la sección 3') frente a assets/implementacion-schema.json líneas 37 y 39-44 (motivo con allOf required) y assets/implementacion-template.md línea 19 (columna 'Motivo (si no implementado)').",
+      "category": "VALIDATION",
+      "message": "Referencia interna ambigua: el ítem del checklist dice «aparece en la sección 3» sin indicar de qué documento. La sección 3 de este SKILL.md es «Flujo de ejecución»; la sección 3 de la plantilla referenciada es «No implementados». Un agente puede buscar en el lugar equivocado y dar el ítem por cumplido sin verificar el registro.",
+      "evidence": "L81: «Todo escenario con estado `no implementado` tiene motivo en el mapeo y aparece en la sección 3.» | L44: «## 3. Flujo de ejecución» | assets/implementacion-template.md L25: «## 3. No implementados»",
       "recommendations": [
-        "Sin cambios: mantener el motivo en la fila del mapeo y su espejo en la sección 3."
+        "Reescribir L81 como «... y aparece en la sección 3 del registro (plantilla: No implementados)»."
       ]
     },
     {
       "severity": "INFO",
-      "category": "MISSING_OPERATIONAL_GUIDANCE",
-      "message": "La guía para poblar la sección de convenciones quedó incorporada: el paso 3 ordena registrar cada convención observada con el archivo que la evidencia (o 'No disponible') en la sección de la plantilla y en el campo convenciones, y la checklist lo verifica.",
-      "evidence": "SKILL.md línea 48 ('Deja constancia de cada convención observada en la sección «Convenciones observadas en la suite» / el campo `convenciones` de la salida, con el archivo que la evidencia; si no se pudo observar ninguna, registra `No disponible`') y línea 82 ('Las convenciones observadas quedaron registradas con su evidencia, o `No disponible`') frente a assets/implementacion-template.md líneas 41-47.",
+      "category": "VALIDATION",
+      "message": "Falta de trazabilidad: la skill cita explícitamente «Estándar común, sección 7» para la regla de agnosticismo, pero las reglas nuevas del taller de automatización (sección 8) se incorporan sin ninguna cita, pese a estar repartidas en los pasos 2 y 6 del flujo, el checklist, la sección 7 y los gotchas. Al actualizar el estándar será difícil localizar qué puntos dependen de esa sección y detectar desalineaciones futuras como las anteriores.",
+      "evidence": "L29: «Por qué: recibir la herramienta como entrada mantiene el framework agnóstico (Estándar común, sección 7)» | Reglas de la sección 8 presentes en L47, L87, L89, L113-L115 sin cita al estándar.",
       "recommendations": [
-        "Sin cambios: conservar la instrucción de registro con evidencia o 'No disponible'."
+        "Añadir «(Estándar común, sección 8)» en el primer punto donde aparece cada regla del taller: L47 (orden), L89/L114 (decisión), L87/L115 (conteo) y L113 (pruebas silenciadas)."
       ]
     },
     {
       "severity": "INFO",
-      "category": "DETERMINISM",
-      "message": "El flujo es determinista en lo esencial: una prueba por escenario con identificador único estable, descarte explícito de estados no aprobados, prohibición de inferir la herramienta, bucle de corrección acotado a 2 ciclos y vocabulario cerrado para datos ausentes.",
-      "evidence": "SKILL.md líneas 46-47 ('No la infieras de los archivos del proyecto'), 49-54 (una prueba por ESC-nnn, identificador estable e independencia), 58 ('Máximo 2 ciclos de corrección') y sección 6 (líneas 90-97).",
+      "category": "VALIDATION",
+      "message": "Determinismo parcial: se define el identificador de cada prueba y los IDs de origen, pero no se define el orden de las filas del mapeo (sección 2 del registro), pese a que el estándar común exige «Orden de filas e IDs definido». Dos ejecuciones pueden produir el mismo contenido con filas en distinto orden, lo que dificulta comparar versiones del registro.",
+      "evidence": "L56: «Cada escenario aprobado queda con: ID, sus `CP-xxx` de origen, archivo, identificador de la prueba, herramienta declarada y estado...» (sin orden de filas) | 01-estandar-comun.md L39: «Orden de filas e IDs definido.»",
       "recommendations": [
-        "Sin cambios: conservar las reglas fijas de identificación y validación de entradas."
+        "Especificar en L56 o en la sección 4 que las filas del mapeo van ordenadas por `ESC-nnn` ascendente, y añadir el punto al checklist de la sección 5."
       ]
     },
     {
       "severity": "INFO",
-      "category": "INSTRUCTION_CLARITY",
-      "message": "Los valores de datos ausentes están diferenciados sin contradicción: 'No declarado' para el dato de entrada no informado (lenguaje y convenciones) y 'No disponible' para la evidencia de una convención no observada en la suite; ambos casos tienen fila en la tabla de la sección 6.",
-      "evidence": "SKILL.md línea 38 ('si no hay, `No declarado` y se pregunta una sola vez') y línea 48 ('si no se pudo observar ninguna, registra `No disponible`') frente a líneas 94-95 (vocabulario: 'No declarado' y 'No disponible').",
+      "category": "VERIFICATION",
+      "message": "La description cumple los límites (668 caracteres < 1024), usa «Usar cuando...», lista cuatro frases de intención del usuario, declara las tres entradas obligatorias y acota lo que no hace; sin embargo abre describiendo mecanismos internos (framework, lenguaje y ruta recibidos como entrada, código, mapeo y registro producidos) antes que la intención del usuario, y su primera cláusula es más de implementación que de propósito.",
+      "evidence": "L3: «Implementa la automatización de los escenarios aprobados en el Gate humano, sin nombrar herramientas: el framework de automatización, el lenguaje y la ruta de la suite se reciben como entrada, y la skill produce el código, el mapeo escenario-archivo y el registro de datos sintéticos.»",
       "recommendations": [
-        "Sin cambios: mantener la diferenciación entre dato no declarado y evidencia no disponible."
+        "Reordenar la description: empezar por la intención del usuario («Usar cuando el usuario pida automatizar los escenarios aprobados...») y dejar los mecanismos y requisitos en la segunda parte, manteniendo el límite de 1024 caracteres."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "VALIDATION",
+      "message": "Alineación description↔cuerpo parcial: la description se ancla en «el Gate humano», término que no aparece en ningún punto del cuerpo; el cuerpo usa «etapa de Diseño» para la misma etapa. No es una contradicción funcional, pero obliga a interpretar sin definición y puede diluir la activación cuando el usuario evoque una u otra expresión.",
+      "evidence": "L3: «...los escenarios aprobados en el Gate humano...» | L25: «Aprobar o rechazar escenarios (etapa de Diseño).»",
+      "recommendations": [
+        "Usar el mismo término en ambos lugares, p. ej. «escenarios aprobados en el Gate humano (etapa de Diseño)» en L25, o repetir «etapa de Diseño» en la description."
       ]
     }
   ],
   "recommendations": [
-    "Definir en el flujo el tratamiento de escenarios con múltiples casos de origen CP-xxx al escribir precondiciones, pasos y resultado esperado.",
-    "Conservar el motivo de 'no implementado' en la propia fila del mapeo (allOf) y su espejo en la sección 3 de la plantilla.",
-    "Mantener la estructura actual de flujo numerado, restricciones, gotchas y bucle de corrección acotado."
+    "Integrar la opción «pregunta A)/B)» en el flujo (sección 3), en la terminación (sección 9) y en el checklist (sección 5) para que «toda salida termina en una decisión» sea determinista de punta a punta.",
+    "Completar la regla «apagar un test no es arreglarlo» con la variante «tolerancia ampliada/reintentos» del estándar común §8 en checklist y terminación.",
+    "Alinear el vocabulario de pruebas silenciadas con el estándar: exigir causa raíz (y declarar la ausencia o presencia de ticket) en lugar del solo `motivo`.",
+    "Resolver la contradicción de orden negocio→suite en la deducción del lenguaje (sección 2 vs paso 2), fijando la secuencia exacta de lecturas.",
+    "Sustituir la referencia ambigua «la sección 3» (L81) por «sección 3 del registro (plantilla)».",
+    "Citar «Estándar común, sección 8» en los puntos donde se aplican sus reglas y definir el orden de filas del mapeo por `ESC-nnn` ascendente.",
+    "Reordenar la description poniendo la intención del usuario primero y unificar el término «Gate humano» / «etapa de Diseño» entre description y cuerpo."
   ],
-  "agent_reviewer_name": "instruction-reviewer",
-  "score_breakdown": {
-    "clarity": 86,
-    "completeness": 87,
-    "testability": 88
-  },
   "resource_consumption": {
     "input_tokens": 0,
     "output_tokens": 0,
     "total_tokens": 0,
     "execution_time_seconds": 0
   },
-  "assessment_artifact": "framework-assessment/qa-implementacion-assessment/instruction-review.json"
+  "assessment_artifact": "framework-assessment/qa-implementacion-assessment/instruction-review.json",
+  "instruction_review": {
+    "scope": "Solo revisión de DISEÑO (sin eval.json; no se evalúa ejecución).",
+    "skill_version": "1.1.0",
+    "references_used": [
+      "sub-agents/instruction-reviewer/reference/skill_description.md",
+      "C:/Framework-Agnostico-QA/01-estandar-comun.md",
+      "skills/qa-implementacion/assets/implementacion-template.md",
+      "skills/qa-implementacion/assets/implementacion-schema.json"
+    ],
+    "workshop_rules_assessment": {
+      "orden_negocio_suite": "Incorporada (L47) con motivo, pero en conflicto parcial con la deducción del lenguaje del paso 1.",
+      "toda_salida_termina_en_decision": "Incorporada con la prohibición literal (L114, L89); incompleta: la opción pregunta A)/B) no está en flujo ni terminación.",
+      "conteo_aprobados": "Incorporada de forma consistente y determinista en cuatro puntos (L87, L106, L115, L124) y respaldada por la plantilla y el esquema.",
+      "apagar_test_no_es_arreglarlo": "Incorporada (L113, L88, L125, L106) pero incompleta: omite «tolerancia ampliada».",
+      "pruebas_silenciadas_causa_raiz": "Parcial: prohibición absoluta con `motivo`, sin ticket ni «causa raíz»; divergencia no declarada con el estándar §8."
+    },
+    "score_breakdown": {
+      "clarity": 84,
+      "determinism": 83,
+      "internal_consistency": 85,
+      "description_quality": 90,
+      "spec_compliance": 92
+    },
+    "missing_prerequisites": []
+  }
 }

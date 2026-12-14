@@ -25,7 +25,9 @@ Los tres dictámenes, los niveles y los umbrales de este archivo salen de las de
 | Nivel | Criterio operativo (comprobable) | Efecto |
 |---|---|---|
 | **Alta** | Gap confirmado que contradice lo observado en la UI o impide una aserción determinista (ej.: «obligatorio» y el campo sin marca de obligatorio). | Alcanza el umbral de bloqueo. |
-| **Media** | Requisito incompleto sin contradicción observada (falta formato, límite o mensaje), incluido el pendiente de verificación por falta de fuente de UI. | No bloquea; se informa y genera pregunta. |
+| **Media** | Requisito incompleto que **no impide una aserción determinista** y sin contradicción observada (falta formato, límite o mensaje), incluido el pendiente de verificación por falta de fuente de UI. | No bloquea; se informa y genera pregunta. |
+
+**Precedencia entre niveles:** si un gap cumple los criterios de ambos niveles, aplica **Alta**: impedir una aserción determinista prevalece sobre estar incompleto. Media es solo para lo que no bloquea la aserción.
 
 Los ejemplos del `SKILL.md` solo evidencian los niveles Alta y Media. Un hallazgo que no encaje en ninguno se registra como `Media` con la nota `No declarado: nivel no definido`.
 

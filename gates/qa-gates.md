@@ -22,8 +22,8 @@ El README del material define que cada ficha de etapa tiene un criterio de salid
 | 03 | Refinamiento | No declarado | Solo captura | Pendiente |
 | 04 | Diseño | Escenarios a automatizar definidos con human in the loop | Instrucción | Definido |
 | 04 | Gate humano | Validación humana completada. Quién aprueba, cómo se registra y qué formato tiene: No declarado | Captura + instrucción | Parcial |
-| 05 | Implementación | No declarado (la instrucción indica que aquí se automatizan los escenarios de Diseño) | Instrucción | Pendiente |
-| 06 | Ejecución | No declarado | Instrucción (solo nombra la etapa) | Pendiente |
+| 05 | Implementación | Escenarios aprobados implementados con trazabilidad (`ESC-nnn` → `CP-xxx` → archivo → identificador); todo escenario aprobado tiene prueba o `no implementado` con motivo; conteo N = M + X; ninguna prueba deshabilitada, saltada o sin aserción. | Instrucción + Taller de automatización (Planner/Generator) | Definido |
+| 06 | Ejecución | Registro `.md` y `.json` con resultado y evidencia por escenario; lo que cambió revisado antes de interpretar el resultado; toda prueba omitida o deshabilitada de la suite registrada en Incidencias con su causa raíz. | Instrucción + Taller de automatización (Healer) | Definido |
 | 07 | Reporte | No declarado | Instrucción (solo nombra la etapa) | Pendiente |
 | 08 | Retro | No declarado | Instrucción (solo nombra la etapa) | Pendiente |
 | 09 | Mantenimiento | No declarado | Instrucción (solo nombra la etapa) | Pendiente |

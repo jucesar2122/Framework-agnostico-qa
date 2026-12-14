@@ -1,58 +1,114 @@
 {
-  "trace_id": "trz-20261210-agnostico-v2",
+  "trace_id": "trz-20261214-agnostico-v3",
   "reviewer": "Intent Reviewer",
-  "assessment_status": "PASS",
-  "score": 86,
+  "agent_reviewer_name": "intent-reviewer",
+  "assessment_status": "PARTIAL",
+  "score": 78,
   "risk_level": "MEDIUM",
   "findings": [
     {
       "severity": "INFO",
-      "category": "OBJECTIVE_CLARITY",
-      "message": "El propósito es explícito y agnóstico: convertir escenarios aprobados en pruebas dentro de la suite indicada, recibiendo herramienta, lenguaje y ruta como entrada, sin nombrar ni elegir frameworks.",
-      "evidence": "SKILL.md línea 3 (description: 'Implementa la automatización de los escenarios aprobados... sin nombrar herramientas... el framework de automatización, el lenguaje y la ruta de la suite se reciben como entrada') y líneas 17-22 (alcance dentro).",
+      "category": "STRUCTURE",
+      "message": "La skill cumple la estructura mínima: frontmatter con name, description y metadata, y las 10 secciones del cuerpo están presentes y referencian recursos que existen en disco.",
+      "evidence": "Líneas 1-9 (frontmatter: name: qa-implementacion, metadata.version \"1.1.0\") y líneas 135-136 (\"assets/implementacion-template.md\", \"assets/implementacion-schema.json\", ambos verificados en el repositorio).",
       "recommendations": [
-        "Sin cambios: el propósito agnóstico está claro y es consistente con la description."
+        "Mantener la estructura actual; es consistente con el estándar común (sección 1)."
       ]
     },
     {
       "severity": "INFO",
-      "category": "SUCCESS_CRITERIA",
-      "message": "Los criterios de éxito son observables: archivos de registro existentes y legibles, JSON válido, cobertura total de escenarios aprobados y ausencia de secretos en la salida.",
-      "evidence": "SKILL.md líneas 111-121 ('La skill termina cuando: ... no queda ningún secreto o dato real en la salida ...').",
+      "category": "DESCRIPTION_QUALITY",
+      "message": "La descripción del frontmatter declara propósito, cuándo usar la skill, entradas obligatorias y límites explícitos, y coincide con el cuerpo (alcance y fuera de alcance).",
+      "evidence": "Línea 3: \"Implementa la automatización de los escenarios aprobados en el Gate humano, sin nombrar herramientas... Requiere la ruta de los escenarios aprobados (.json), el nombre de la herramienta de automatización y la ruta absoluta de la suite. No ejecuta pruebas ni aprueba escenarios.\" Coincide con líneas 23-27.",
       "recommendations": [
-        "Sin cambios: los criterios de terminación son verificables."
+        "Sin cambios: la descripción es completa y consistente con el alcance declarado."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "OBJECTIVE_CLARITY",
+      "message": "La regla de conteo «aprobados = implementados + no implementados» está completa y es testeable: aparece en el flujo, en la checklist, en las restricciones, en los gotchas y en los criterios de terminación, con los tres números exigidos en el registro.",
+      "evidence": "Línea 87: \"El conteo cuadra: escenarios aprobados = implementados + no implementados, y los tres números están en el registro.\"; línea 106 (Restricciones/Debe); línea 115 (gotcha «Cuenta antes de cerrar»); línea 124 (sección 9).",
+      "recommendations": [
+        "Sin cambios: esta regla del taller de automatización quedó bien incorporada."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "OBJECTIVE_CLARITY",
+      "message": "La regla «apagar un test no es arreglarlo» está clara y testeable en tres puntos independientes: checklist de guardado, restricción «No hará» y criterio de terminación.",
+      "evidence": "Línea 88: \"Ninguna prueba quedó deshabilitada, saltada (`skip`/`xfail`) ni sin aserción.\"; línea 106: \"Dejar pruebas deshabilitadas, saltadas o sin aserción\" (No hará); línea 125: \"ninguna prueba quedó deshabilitada, saltada ni sin aserción\".",
+      "recommendations": [
+        "Completar con la variante de tolerancia ampliada (ver finding de severidad WARNING sobre consistencia con el estándar)."
       ]
     },
     {
       "severity": "WARNING",
-      "category": "SCOPE_DEFINITION",
-      "message": "La justificación del alcance apela a un documento externo no incluido ('Estándar común, sección 7'), por lo que la premisa del framework agnóstico no es autocontenida en la skill.",
-      "evidence": "SKILL.md línea 29 ('mantener el framework agnóstico (Estándar común, sección 7): el mismo proceso sirve con cualquier herramienta'); el directorio solo contiene SKILL.md, assets/ y evals/ (sin references/).",
+      "category": "OBJECTIVE_CLARITY",
+      "message": "La regla de orden negocio→suite (leer escenarios aprobados antes que la suite) solo está en el paso 2 del flujo: no aparece en la lista de verificación de la sección 5 ni en los criterios de terminación de la sección 9, por lo que un ciclo de verificación puede cerrar (y guardar) sin comprobarla. La regla no queda testeable en el QA gate de la etapa.",
+      "evidence": "Línea 47: \"**Leer los escenarios aprobados, antes que la suite.**... **Por qué (orden Planner):** primero las reglas de negocio, después el código...\". Las secciones 5 (líneas 75-91) y 9 (líneas 117-127) no contienen ningún punto sobre el orden de lectura.",
       "recommendations": [
-        "Reformular para que la regla quede autocontenida en la skill o adjuntar el Estándar común con su condición de carga."
+        "Añadir un punto en la sección 5: «Los escenarios aprobados se leyeron antes que la suite (sección 3.2)».",
+        "Añadir el mismo criterio a la definición de terminación de la sección 9."
       ]
     },
     {
       "severity": "WARNING",
-      "category": "METADATA_CONSISTENCY",
-      "message": "La description promete un 'registro de datos sintéticos' como producto de la skill, pero el cuerpo solo produce código, mapeo escenario-archivo y registro de implementación; los datos sintéticos se declaran dentro de cada prueba, no en un registro aparte.",
-      "evidence": "SKILL.md línea 3 ('la skill produce el código, el mapeo escenario-archivo y el registro de datos sintéticos') frente a líneas 13 y 61-68 (salida: código + mapeo .md + .json) y línea 53 ('datos sintéticos, declarados en la propia prueba').",
+      "category": "OBJECTIVE_CLARITY",
+      "message": "La regla «toda salida termina en una decisión» está solo parcialmente testeable: la checklist la aplica únicamente a los escenarios, no al resto de la salida (resumen, recomendaciones, hallazgos). Además, el gotcha exige «una pregunta A)/B)» como alternativa válida, pero ni la plantilla ni el flujo definen dónde se emite esa pregunta ni cómo se espera (el estándar exige emitirla y esperar).",
+      "evidence": "Línea 114: \"Si el mapeo o una recomendación terminan en «Documentar el comportamiento observado», falta una decisión: `implementado`, `no implementado` con motivo, o una pregunta A)/B).\"; línea 89 solo cubre escenarios: \"Ningún escenario quedó solo documentado...\". Plantilla (assets/implementacion-template.md) no tiene sección de recomendaciones ni de preguntas A)/B). Estándar común línea 66: \"Ante una salida que no decide, emite una pregunta con opciones A) y B) y espera.\"",
       "recommendations": [
-        "Ajustar la description para describir los productos reales: código, mapeo .md/.json y declaraciones de datos sintéticos dentro de las pruebas."
+        "Ampliar el punto de la sección 5 a toda la salida: «Ninguna salida (mapeo, resumen, recomendaciones) termina en «Documentar el comportamiento observado»; toda decisión es implementado, no implementado con motivo o pregunta A)/B)».",
+        "Explicitar en el flujo qué hacer cuando falta una decisión: emitir la pregunta A)/B) al usuario y esperar antes de guardar."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "CONSISTENCY",
+      "message": "La regla «toda prueba silenciada sale con un ticket y su causa raíz» no quedó incorporada de forma verificable: ni la checklist ni la plantilla/schema exigen ticket ni causa raíz, y el `motivo` de un escenario no implementado puede ser `No declarado`, lo que permite registrar deuda sin causa raíz —justamente lo que la regla busca evitar.",
+      "evidence": "Línea 99: \"| Escenario sin implementar | `no implementado` + motivo |\" y línea 56 (\"estado (`implementado`, o `no implementado` con motivo)\") no exigen causa raíz; assets/implementacion-template.md línea 29: \"| `<motivo>` o `No declarado` |\"; assets/implementacion-schema.json línea 37: \"motivo\": \"Obligatorio si estado = 'no implementado'; 'No declarado' si no se informó.\". Estándar común línea 70: \"Toda prueba silenciada sale con un ticket y su causa raíz.\"",
+      "recommendations": [
+        "Exigir en el schema y en la checklist que el motivo de `no implementado` describa la causa raíz (no aceptar `No declarado` como motivo efectivo, o marcarlo como hallazgo en la sección de hallazgos).",
+        "Añadir un campo opcional `ticket` en el schema para rastrear la deuda cuando una prueba no pueda automatizarse."
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "category": "CONSISTENCY",
+      "message": "El estándar común considera «tolerancia ampliada» como forma de silenciar una prueba, y la skill no la menciona en ninguna de sus prohibiciones: solo cubre deshabilitadas, saltadas y sin aserción. Una prueba con tolerancia ampliada (p. ej. umbral de flaky ampliado) pasaría todas las verificaciones de la sección 5 y de la sección 9.",
+      "evidence": "SKILL.md líneas 88, 113 y 125 solo nombran «deshabilitada, saltada (`skip`/`xfail`) ni sin aserción». 01-estandar-comun.md línea 69: \"Una prueba deshabilitada, saltada, sin aserción o con tolerancia ampliada ya no verifica nada, pero sigue reportando como si verificara.\"",
+      "recommendations": [
+        "Añadir «ni con tolerancia ampliada» a la línea 88 (sección 5), a la restricción «No hará» de la sección 7 y al criterio de terminación de la sección 9.",
+        "Reflejarlo también en el gotcha «Apagar un test no es arreglarlo» (línea 113)."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "CONSISTENCY",
+      "message": "La regla «al diagnosticar un fallo, revisa primero todo lo que cambió y después el resultado» (estándar común, sección 8) no aparece en la skill. Probablemente sea aceptable porque la etapa 05 no diagnostica fallos (la ejecución es otra etapa), pero la omisión no está declarada, lo que deja una ambigüedad sobre si la skill debe aplicarla.",
+      "evidence": "01-estandar-comun.md línea 68: \"Al diagnosticar un fallo, revisa primero todo lo que cambió y después el resultado.\"; ninguna coincidencia en SKILL.md.",
+      "recommendations": [
+        "Declarar explícitamente en la sección 1 (Fuera del alcance) o en la sección 7 que la regla de diagnóstico aplica a las etapas de ejecución/reparación, no a la de implementación."
+      ]
+    },
+    {
+      "severity": "INFO",
+      "category": "AMBIGUITY",
+      "message": "Inconsistencia menor interna: el gotcha «Documentar no es decidir» menciona «una recomendación» como posible salida de la skill, pero la plantilla y el schema no contienen sección alguna de recomendaciones, por lo que la regla aplica a un elemento que esta skill no produce.",
+      "evidence": "Línea 114: \"Si el mapeo o una recomendación terminan en «Documentar el comportamiento observado»...\"; assets/implementacion-template.md solo define las secciones 1-6 (Resumen, Mapeo, No implementados, Hallazgos, Convenciones, Datos ausentes).",
+      "recommendations": [
+        "Ajustar el gotcha para que referencie salidas reales de esta skill (mapeo, resumen, hallazgos) o eliminar la mención a «recomendación»."
       ]
     }
   ],
   "recommendations": [
-    "Hacer autocontenida la regla del framework agnóstico o referenciar el Estándar común con su condición de carga.",
-    "Ajustar la description: los datos sintéticos se declaran en las pruebas, no como un registro de salida independiente.",
-    "Conservar la estructura actual de alcance, criterios de terminación y coherencia metadata/cuerpo."
+    "Añadir el orden negocio→suite a la checklist de la sección 5 y a los criterios de terminación de la sección 9 para que sea testeable en el QA gate.",
+    "Ampliar «toda salida termina en una decisión» más allá de los escenarios y definir en el flujo el mecanismo de «pregunta A)/B) y espera» que exige el estándar común.",
+    "Exigir causa raíz (y ticket opcional) en el motivo de `no implementado`; no aceptar `No declarado` como motivo efectivo sin registrarlo como hallazgo.",
+    "Incluir «tolerancia ampliada» entre las formas prohibidas de silenciar una prueba en las secciones 5, 7, 8 y 9.",
+    "Declarar la no aplicación (o incorporación) de la regla de diagnóstico «cambios primero» en la etapa de implementación.",
+    "Coherencia menor: alinear el gotcha «Documentar no es decidir» con las salidas que esta skill realmente produce."
   ],
-  "agent_reviewer_name": "intent-reviewer",
-  "score_breakdown": {
-    "clarity": 87,
-    "completeness": 85,
-    "testability": 86
-  },
   "resource_consumption": {
     "input_tokens": 0,
     "output_tokens": 0,

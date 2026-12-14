@@ -89,6 +89,21 @@ C:\Framework-Agnostico-QA\
 - Toda regla importante lleva su motivo.
 - Cada salida que ya existe no se sobrescribe sin confirmación.
 
+## Reglas del taller de automatización
+
+Vienen del taller de automatización y sus roles **Planner**, **Generator** y **Healer**. Están en `01-estandar-comun.md`, sección 8, y son criterio de salida (QA gate) en las etapas 05 y 06.
+
+| # | Regla | Rol | Etapas |
+|---|---|---|---|
+| 1 | Primero las reglas de negocio, después la página o la suite. | Planner | 05 |
+| 2 | Toda salida termina en una decisión. Si es «Documentar el comportamiento observado», falta una decisión. | Planner | 01, 05 |
+| 3 | Cuenta lo pedido frente a lo entregado: N pedidos = M entregados + X faltantes. | Generator | 05 |
+| 4 | Al diagnosticar, revisa primero todo lo que cambió y después el resultado. | Healer | 06 |
+| 5 | Apagar un test no es arreglarlo. | Healer | 05, 06 |
+| 6 | Toda prueba silenciada sale con un ticket y su causa raíz. | Healer | 06 |
+
+**Por qué existen:** sin ellas el ciclo puede reportar cobertura que no existe (pruebas apagadas), decisiones que nadie tomó (salidas que solo documentan) y fallos parcheados en lugar de diagnosticados.
+
 ## Flujo de trabajo
 
 ### Paso 1. Lee la arquitectura
@@ -164,6 +179,7 @@ Reglas:
 - Arquitectura, QA gates y plan de certificación: documentados.
 - Fichas de etapa: creadas; las que el material no define quedan con `No declarado`.
 - Skills de las etapas: **10 creadas** en `skills\`, cada una con su plantilla y esquema en `assets\`. Verificación mecánica sobre las 10: `name` igual a la carpeta, descripción ≤ 1024 caracteres, menos de 500 líneas y JSON de esquema válido (resultado: todo OK).
-- **Certificación SQAF: ejecutada (2 rondas).** Ronda 2 (`trace_id: trz-20261210-agnostico-v2`): 0 ERROR/CRITICAL en las 10 skills, APPROVED en 8 y APPROVED WITH IMPROVEMENTS en `qa-refinamiento` y `qa-diseno` (mejoras ya aplicadas); ronda 1 archivada en `framework-assessment-v1-precorrecciones\`.
+- **Certificación SQAF: ejecutada (3 rondas).** Ronda 3 (`trace_id: trz-20261214-agnostico-v3`): re-certificación de `qa-implementacion`, `qa-ejecucion` y `qa-analisis-requerimientos` tras incorporar las reglas del taller de automatización (v1.1.0) — 0 ERROR/CRITICAL, scores de diseño 83/86/89 (APPROVED WITH IMPROVEMENTS, APPROVED, APPROVED) y 157/157 comprobaciones del validador; ronda 2 archivada en `framework-assessment-v2-precorrecciones\`. Ronda 2 (`trace_id: trz-20261210-agnostico-v2`): 0 ERROR/CRITICAL en las 10 skills, APPROVED en 8 y APPROVED WITH IMPROVEMENTS en `qa-refinamiento` y `qa-diseno` (mejoras ya aplicadas); ronda 1 archivada en `framework-assessment-v1-precorrecciones\`.
+- **Reglas del taller de automatización (Planner/Generator/Healer): integradas.** Están en `01-estandar-comun.md` §8, en las fichas 05 y 06, en `gates/qa-gates.md` (filas 05 y 06: *Definido*) y en las 3 skills certificadas en la ronda 3.
 - **Piloto de ciclo completo (Sauce Demo, etapas 00–09): ejecutado y cerrado.** Ciclo 1: 5 etapas PASS y 5 detenidas por entradas obligatorias ausentes (sin suite de pruebas) — demostró que los gates frenan de verdad. Ciclo 2 con suite E2E real (Playwright, 15/15 PASS en Chromium/Firefox/WebKit): **10/10 etapas PASS**, +400 comprobaciones, 0 datos inventados. El piloto detectó 7 hallazgos en las skills, todos corregidos y re-validados (28/28). Ver `CIERRE-PROYECTO.md`.
 - Agentes principales y sub-agentes: **creados** (`agentes\`, orquestador + 10 sub-agentes) con contratos, permisos por mínimo privilegio, escalamiento humano, prevención de falsos verdes y métricas en `agentes\contratos-y-permisos-agentes.md` (según el análisis del taller). La arquitectura §8 los sigue marcando como `No declarado` en el material de origen.

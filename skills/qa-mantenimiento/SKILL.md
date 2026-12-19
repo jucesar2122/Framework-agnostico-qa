@@ -2,7 +2,7 @@
 name: qa-mantenimiento
 description: Mantiene la suite de automatización tras la retrospectiva: detecta pruebas inestables (flaky) con una regla fija sobre el historial de ejecuciones, propone actualizaciones cuando cambian los requisitos y marca pruebas obsoletas, siempre con evidencia de ejecución o de documento de cambio. Usar cuando el usuario pida mantener, estabilizar, actualizar o limpiar la suite de automatización, revisar pruebas flaky o aplicar los cambios de la retrospectiva. Requiere la ruta de la suite y una carpeta con registros de ejecución (.json); los documentos de cambio son opcionales. No ejecuta la suite ni borra pruebas: propone y registra.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   stage: "mantenimiento"
 compatibility: Requiere lectura y escritura de archivos locales.
 allowed-tools: Read Write Glob Grep
@@ -22,7 +22,7 @@ Esta skill revisa el historial de ejecuciones y los cambios declarados para prop
 
 **Fuera del alcance.** Si el usuario lo pide, indícalo y continúa solo con la propuesta:
 - Ejecutar la suite (etapa de Ejecución).
-- Borrar o modificar pruebas: la skill propone; el cambio lo aplica el usuario.
+- Borrar o modificar pruebas: la skill propone; el cambio lo aplica el usuario, o el agente solo después de una confirmación explícita (`contratos\ciclo.md` §12).
 - Cambiar requisitos o escenarios aprobados.
 
 **Por qué:** una suite que nadie mantiene pierde confianza; una suite que se limpia sin evidencia pierde cobertura.
@@ -31,12 +31,12 @@ Esta skill revisa el historial de ejecuciones y los cambios declarados para prop
 
 | Entrada | Obligatoria | Si falta o falla |
 |---|---|---|
-| Carpeta con registros de ejecución `.json` | Sí | Si el usuario no indicó ruta, busca `ejecucion_*.json` en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay ninguno, detén la ejecución e informa que se necesita historial de ejecuciones. |
+| Carpeta con registros de ejecución `.json` | Sí | Si el usuario no indicó ruta, busca `ejecucion_*.json` en `directorio_salida` y en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay ninguno, detén la ejecución e informa que se necesita historial de ejecuciones. |
 | Ruta de la suite | Sí | Si no se declara o la ruta no existe, detén la ejecución e informa qué se esperaba. |
 | Documentos de cambio (requisitos, informe de análisis actualizado) | No | Si se aportan, se usan para detectar requisitos modificados o retirados. Si no, ese tipo de ítems queda `No declarado`. |
 | Prioridad de los escenarios (del plan o del diseño) | No | Si no se declara, la prioridad del ítem queda `Media` con la nota `No declarado: prioridad de origen`. |
 | Retrospectiva (acciones `ACC-nnn`) | No | Si se aporta, cada acción se cruza con su ítem de mantenimiento. |
-| Directorio de salida | No | Usa `qa-mantenimiento/` en el directorio de trabajo y créalo si no existe. |
+| Directorio de salida | No | Usa el `directorio_salida` de la configuración. Si no hay configuración, usa `qa-outputs/` en el directorio de trabajo y créalo si no existe. |
 
 - La fecha es la fecha actual del entorno. Si no está disponible, pídela.
 

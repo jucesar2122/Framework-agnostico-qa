@@ -28,7 +28,7 @@ Léala por completo antes de actuar.
 | Escenarios aprobados (`.json`, ruta absoluta) | Sí | Deténgase e informe al orquestador: `No declarado`. |
 | Herramienta de automatización (nombre y versión) | Sí | Solicítela. Nunca elija usted mismo una herramienta. |
 | Ruta de la suite (absoluta) | Sí | Deténgase e informe al orquestador si no existe. |
-| Directorio de salida (absoluta) | No | `qa-implementacion\` en el directorio de trabajo. |
+| Directorio de salida (absoluta) | No | `qa-outputs\` en el directorio de trabajo. |
 
 ## Salida
 

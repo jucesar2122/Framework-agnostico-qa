@@ -28,7 +28,8 @@ Léala por completo antes de actuar.
 | Registro de ejecución (`.json`, ruta absoluta) | Sí | Deténgase e informe al orquestador: `No declarado`. |
 | Plan de pruebas (ruta absoluta) | No | Sección de cobertura = `No declarado`. |
 | Informe de análisis (ruta absoluta) | No | Sección de hallazgos abiertos = `No declarado`. |
-| Directorio de salida (absoluta) | No | `qa-reporte\` en el directorio de trabajo. |
+| Directorio de salida (absoluta) | No | `qa-outputs\` en el directorio de trabajo. |
+| Umbrales de release | No | Si faltan, dictamen de release = `No declarado`. |
 
 ## Salida
 
@@ -48,6 +49,7 @@ Validados contra `assets/reporte-schema.json`.
 - ambos artefactos existen y el `.json` es válido;
 - cada métrica coincide con su archivo de origen;
 - la recomendación sigue la precedencia y declara la regla;
+- el dictamen de release es `GO`, `NO-GO` o `No declarado` y no se copia de la recomendación;
 - lo no proporcionado figura `No declarado`;
 - los nombres de archivo cumplen la sección 4 de la skill.
 

@@ -1,6 +1,6 @@
 # Arquitectura agnóstica del ciclo de QA
 
-Documento de análisis arquitectónico para discutir y luego construir.
+Documento de arquitectura del ciclo. El contrato operativo está en `contratos\ciclo.md`.
 
 **Fuentes utilizadas (las únicas):**
 
@@ -27,60 +27,55 @@ De la instrucción:
 - **Ejecución**, **Reporte**, **Retrospectiva** y **Mantenimiento**.
 - La captura añade: **Configuración del ciclo**, **Orquestador**, **Discovery**, **Refinamiento**, **Gate humano**, **Pipeline de fases** y **Estado del ciclo**.
 
-## 2. Diagrama (según la captura)
+## 2. Diagrama operativo
 
 ```mermaid
-flowchart LR
+flowchart TD
     CFG[Configuración del ciclo] --> ORQ[Orquestador]
-    ORQ --> DIS[Discovery]
-    ORQ --> ANA[Análisis]
-    ORQ --> REF[Refinamiento]
-    ORQ --> PIP[Pipeline de fases]
-    PIP --> GH{Gate humano}
-    PIP --> DIS2[Diseño]
-    PIP --> IMP[Implementación]
-    PIP --> EJE[Ejecución]
-    PIP --> REP[Reporte]
-    PIP --> RET[Retro]
-    DIS --> EST[Estado del ciclo]
-    ANA --> EST
-    REF --> EST
-    GH --> EST
-    DIS2 --> EST
-    IMP --> EST
-    EJE --> EST
-    REP --> EST
-    RET --> EST
+    ORQ --> D00[00 Discovery]
+    D00 --> D01[01 Análisis]
+    D01 --> D02[02 Planificación]
+    D02 --> D03[03 Refinamiento]
+    D03 --> D04[04 Diseño]
+    D04 --> GH{Gate humano}
+    GH --> D05[05 Implementación]
+    D05 --> D06[06 Ejecución]
+    D06 --> D07[07 Reporte]
+    D07 --> D08[08 Retro]
+    D08 --> D09[09 Mantenimiento]
+    D00 --> EST[Estado del ciclo]
+    D09 --> EST
 ```
 
-Nota: las conexiones entre `Orquestador`, `Pipeline de fases` y `Gate humano` se representan según lo que se distingue en la captura. Si el sentido de alguna flecha no coincide con tu diseño, corrígelo en este archivo.
+El orden completo y el Gate humano están en `contratos\ciclo.md` §2.
 
 ## 3. Componentes
 
 | Componente | Qué dice el material | Estado |
 |---|---|---|
-| Configuración del ciclo | Nodo inicial que alimenta al Orquestador (captura). Su contenido: No declarado. | Por definir |
-| Orquestador | Nodo que distribuye hacia las etapas del pipeline (captura). Su contenido: No declarado. | Por definir |
-| Pipeline de fases | Nodo que coordina el recorrido de las etapas (captura). Su contenido: No declarado. | Por definir |
+| Configuración del ciclo | Nodo inicial. Contenido operativo: `contratos\ciclo.md` §1 y `templates\cycle.config.template.yaml`. | Definido |
+| Orquestador | Valida, despacha, comprueba gates y reporta estado. | `agentes\orquestador-ciclo-qa.md` |
+| Pipeline de fases | Recorre las etapas 00–09 en el orden de `contratos\ciclo.md` §2. | Definido |
 | Etapas | Las 8 de la instrucción más Discovery y Refinamiento de la captura. | Fichas en `etapas\` |
-| Gate humano | Nodo de la captura. La instrucción exige human in the loop en la etapa de Diseño. | Ver `gates\qa-gates.md` |
-| Estado del ciclo | Nodo donde convergen todas las etapas (captura). Su contenido: No declarado. | Por definir |
+| Gate humano | Dentro de Diseño. Procedimiento: `contratos\ciclo.md` §5. | Definido |
+| Estado del ciclo | Tabla del orquestador en `<directorio_salida>\estado_ciclo.md`. | Definido |
 | Skills del ciclo | Una skill por etapa, siguiendo `01-estandar-comun.md` y el patrón de SQAF. | **10 creadas** en `skills\` |
 
 ## 4. Contratos entre etapas (entrada → salida)
 
 | Etapa | Entrada | Salida | Fuente |
 |---|---|---|---|
-| Discovery (QA-Discover) | No declarado | No declarado | Solo captura |
-| Análisis | Documento funcional | Reporte de Gaps y Riesgos | Instrucción |
-| Refinamiento | No declarado | No declarado | Solo captura |
-| Gate humano | No declarado | No declarado (condiciona Diseño) | Captura + instrucción |
-| Diseño | No declarado | Escenarios a automatizar, definidos con human in the loop | Instrucción |
-| Implementación | Escenarios a automatizar | No declarado | Instrucción |
-| Ejecución | No declarado | No declarado | Instrucción (solo nombra la etapa) |
-| Reporte | No declarado | No declarado | Instrucción (solo nombra la etapa) |
-| Retro | No declarado | No declarado | Instrucción (solo nombra la etapa) |
-| Mantenimiento | No declarado | No declarado | Instrucción (solo nombra la etapa) |
+| Discovery (QA-Discover) | Directorio de trabajo | `descubrimiento_*.md/.json` | Skill 00 |
+| Análisis | Documento funcional | `analisis_requerimientos_*.md/.json` | Instrucción + skill 01 |
+| Planificación | Informe de análisis | `plan_pruebas_*.md/.json` | Skill 02 |
+| Refinamiento | Plan de pruebas | `refinamiento_casos_*.md/.json` | Skill 03 |
+| Gate humano | Propuesta de escenarios | Decisión con nombre y fecha | `contratos\ciclo.md` §5 |
+| Diseño | Casos refinados | `escenarios_automatizar_*.md/.json` | Instrucción + skill 04 |
+| Implementación | Escenarios aprobados + herramienta + suite | Código + `implementacion_*.md/.json` | Skill 05 |
+| Ejecución | Suite + comando | `ejecucion_*.md/.json` | Skill 06 |
+| Reporte | Registro de ejecución | `reporte_qa_*.md/.json` | Skill 07 |
+| Retro | Reporte de QA | `retrospectiva_*.md/.json` | Skill 08 |
+| Mantenimiento | Historial + suite | `mantenimiento_*.md/.json` | Skill 09 |
 
 ## 5. Agnosticismo
 
@@ -110,24 +105,22 @@ Detalle en `C:\Framework-Agnostico-QA\certificacion\plan-certificacion-sqaf.md`.
 - Revisores de diseño: **Intent**, **Instruction**, **QA**. Revisor de ejecución: **Eval** (solo con `eval.json`).
 - Meta del curso (README): **90 % o más** en los tres revisores de diseño, **sin ERROR ni CRITICAL**.
 
-## 8. Agentes principales y sub-agentes (por crear después)
+## 8. Agentes principales y sub-agentes
 
-El usuario indicó que después se crearán los agentes principales y los sub agentes. El material no define cuáles:
+El material de origen no define los agentes: en esa fuente siguen `No declarado`. En este framework ya existen.
 
-- Agente principal: **No declarado** (el nodo `Orquestador` de la captura es el hueco previsto).
-- Sub-agentes: **No declarado**.
-- Referencia disponible para cuando se definan: el patrón de SQAF (`orchestrator.md` + `sub-agents\`: intent-reviewer, instruction-reviewer, qa-reviewer, eval-reviewer + la skill `assessment-summarizer`), que sirve de modelo, no de contenido.
-
-**Actualización (2026-12-11):** los agentes **sí se crearon** siguiendo ese hueco — `C:\Framework-Agnostico-QA\agentes\` (orquestador + 10 sub-agentes, uno por etapa, traducidos al español). Como el material no los define, su contenido operativo sigue sin ser material de origen; los contratos, permisos y escalamientos formalizados están en `C:\Framework-Agnostico-QA\agentes\contratos-y-permisos-agentes.md` (derivado del análisis del taller: `C:\Users\PC 2026\OneDrive\Documents\Carrer Center 2\analisis_y_mejoras_framework_qa_agentico.md`).
+- Orquestador y 10 sub-agentes, uno por etapa: `agentes\`.
+- Contratos, permisos y escalamiento: `agentes\contratos-y-permisos-agentes.md`.
+- El patrón de SQAF (`orchestrator.md` y sus revisores) sirvió de modelo, no de contenido de estas etapas.
 
 ## 9. Pendientes de construcción
 
-- Detalle de las etapas Discovery, Refinamiento, Implementación, Ejecución, Reporte, Retro y Mantenimiento (hoy `No declarado` en sus fichas).
-- `herramientas\check_skill.py` y `rubrica-autoevaluacion.md` (descritos en el README, archivos no disponibles en el material).
-- `referencias-etapas\02-planificacion\assets\` (plantilla y esquema, descritos en el README, archivos no disponibles).
-- `references\taxonomia.md`, `assets\report-template.md`, `assets\report-schema.json` de la skill de ejemplo (referenciados por la skill, no disponibles).
-- ~~Skills de cada etapa~~ — creadas: `C:\Framework-Agnostico-QA\skills\` (10 skills con el patrón de SQAF).
-- ~~Certificación SQAF de cada skill~~ — ejecutada (2 rondas; ronda 2 en `framework-assessment\`, ronda 1 archivada en `framework-assessment-v1-precorrecciones\`).
-- ~~Validación de punta a punta~~ — piloto completo del ciclo 00–09 con el proyecto Sauce Demo (`C:\Sauce-Demo`): ciclo 1 detenido en 05–09 por falta de suite (gates funcionando); ciclo 2 con suite E2E Playwright (15/15 PASS) → **10/10 etapas PASS**; 7 hallazgos de las skills corregidos tras el piloto. Detalle en `CIERRE-PROYECTO.md`.
-- ~~Agentes principales y sub-agentes~~ — creados: `C:\Framework-Agnostico-QA\agentes\` (orquestador + 10 sub-agentes), con contratos y permisos en `agentes\contratos-y-permisos-agentes.md`.
-- Pendiente: experimento comparativo con/sin capa agéntica (§12 del análisis del taller) y creación de `herramientas\check_skill.py` y `rubrica-autoevaluacion.md` si el material vuelve a estar disponible.
+- `rubrica-autoevaluacion.md`: descrita en el material de origen, archivo `No declarado`.
+- `referencias-etapas\02-planificacion\assets\` del material de origen: no disponibles. La skill `qa-planificacion` ya tiene plantilla y esquema propios en `skills\qa-planificacion\assets\`.
+- Recertificación SQAF de diseño tras el contrato de ciclo: pendiente. Esta edición no inventa scores nuevos.
+- Ejecución SQAF: las skills tienen `evals\evals.json`; SQAF pide `eval.json`. Sigue `NOT ASSESSED`.
+- Experimento comparativo con/sin capa agéntica (§12 del análisis del taller).
+- ~~Skills de cada etapa~~ — creadas en `skills\`.
+- ~~Agentes~~ — creados en `agentes\`.
+- ~~`herramientas\check_skill.py`~~ — creado para las comprobaciones binarias.
+- ~~Contrato único del ciclo~~ — `contratos\ciclo.md`.

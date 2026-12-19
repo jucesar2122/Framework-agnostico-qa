@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Reporte de QA",
   "type": "object",
-  "required": ["etapa", "fecha", "origen_ejecucion", "metricas", "cobertura", "hallazgos_abiertos", "recomendacion", "datos_ausentes"],
+  "required": ["etapa", "fecha", "origen_ejecucion", "metricas", "cobertura", "hallazgos_abiertos", "recomendacion", "dictamen_release", "datos_ausentes"],
   "additionalProperties": false,
   "properties": {
     "etapa": { "const": "reporte" },
@@ -58,6 +58,18 @@
         "regla_aplicada": { "type": "integer", "minimum": 1, "maximum": 4, "description": "Número de la regla de precedencia aplicada (sección 3.6 del SKILL.md)." }
       }
     },
+    "dictamen_release": {
+      "type": "object",
+      "required": ["valor", "motivo"],
+      "additionalProperties": false,
+      "properties": {
+        "valor": { "enum": ["GO", "NO-GO", "No declarado"] },
+        "motivo": { "type": "string", "minLength": 1 },
+        "pass_rate_min": { "type": ["number", "string"] },
+        "defectos_criticos_max": { "type": ["integer", "string"] },
+        "flakiness_max": { "type": ["number", "string"] }
+      }
+    },
     "detalle_escenarios": {
       "type": "array",
       "items": {
@@ -66,6 +78,7 @@
         "additionalProperties": false,
         "properties": {
           "escenario": { "type": "string", "pattern": "^ESC-[0-9]{3}$" },
+          "navegador": { "type": "string", "description": "Navegador de la fila o 'No declarado'." },
           "resultado": { "enum": ["PASS", "FAIL", "ERROR", "BLOCKED"] },
           "intento": { "type": "integer", "minimum": 1 },
           "evidencia": { "type": "string" },

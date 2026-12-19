@@ -2,7 +2,7 @@
 name: qa-planificacion
 description: Genera el plan de pruebas y los casos de prueba a partir del informe de análisis de gaps y riesgos de la etapa anterior, con trazabilidad desde cada caso hasta el requisito o hallazgo de origen. Usar cuando el usuario pida planificar pruebas, crear el plan de pruebas, derivar casos de prueba del análisis o preparar la etapa de planificación del ciclo de QA. Requiere la ruta del informe de análisis (.md o .json); context.md es opcional, pero si existe se lee antes de planificar. No diseña escenarios de automatización, no ejecuta pruebas ni modifica el informe de análisis.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   stage: "planificacion"
 compatibility: Requiere lectura y escritura de archivos locales.
 allowed-tools: Read Write Glob Grep
@@ -31,9 +31,10 @@ Esta skill convierte el informe de la etapa de Análisis en un plan de pruebas c
 
 | Entrada | Obligatoria | Si falta o falla |
 |---|---|---|
-| Informe de análisis `.md` o `.json` | Sí | Si el usuario no indicó ruta, busca `analisis_requerimientos_*.md` y `analisis_requerimientos_*.json` en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay, o el archivo no existe o no es un informe de análisis, detén la ejecución e informa qué se esperaba. |
-| `context.md` | No | Se busca en el directorio de trabajo y en la carpeta del informe, en ese orden. Si existe, léelo antes de planificar. Si no, continúa y registra `No declarado`. |
-| Directorio de salida | No | Usa `qa-planificacion/` en el directorio de trabajo y créalo si no existe. |
+| Informe de análisis `.md` o `.json` | Sí | Si el usuario no indicó ruta, busca `analisis_requerimientos_*.md` y `analisis_requerimientos_*.json` en `directorio_salida` y en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay, o el archivo no existe o no es un informe de análisis, detén la ejecución e informa qué se esperaba. |
+| `context.md` | No | Se busca en `directorio_salida`, en el directorio de trabajo y en la carpeta del informe, en ese orden. Si existe, léelo antes de planificar. Si no, continúa y registra `No declarado`. |
+| Directorio de salida | No | Usa el `directorio_salida` de la configuración. Si no hay configuración, usa `qa-outputs/` en el directorio de trabajo y créalo si no existe. |
+| Umbrales de release | No | Copia `pass_rate_min`, `flakiness_max` y `defectos_criticos_max` solo si el documento, el usuario o la configuración los declaran. Si no, `No declarado`. |
 
 - La fecha es la fecha actual del entorno. Si no está disponible, pídela.
 - Si el informe trae un veredicto `Bloqueado por Gaps Críticos`, el plan se emite igual, marcando los bloqueos en la sección de pendientes. **Por qué:** el plan documenta el estado real; ocultar el bloqueo no lo resuelve.

@@ -4,7 +4,7 @@ Este framework define la arquitectura de un ciclo de QA automatizado: agnóstico
 
 No contiene datos de ningún proyecto concreto. Los datos entran como entrada.
 
-**Piloto completo (etapas 00–09) ejecutado con este framework:** [jucesar2122/SauceDemo-](https://github.com/jucesar2122/SauceDemo-)
+Un ciclo completo de las etapas 00–09 se ejecutó sobre un proyecto externo. Ese registro histórico está en `CIERRE-PROYECTO.md` y no fija el dominio ni el stack de este framework.
 
 ## Autor
 
@@ -38,6 +38,12 @@ C:\Framework-Agnostico-QA\
 │   ├── README-material.md
 │   ├── instruccion-crear-un-framework.txt
 │   └── arquitectura-ciclo-qa.PNG
+├── contratos\
+│   └── ciclo.md                             contrato único: configuración, IDs, gates, release
+├── templates\
+│   └── cycle.config.template.yaml           plantilla de configuración del proyecto
+├── herramientas\
+│   └── check_skill.py                       comprobador mecánico de skills
 ├── arquitectura\
 │   └── arquitectura-agnostica.md            análisis arquitectónico del ciclo
 ├── gates\
@@ -71,6 +77,8 @@ C:\Framework-Agnostico-QA\
 | Parte | Quién la usa | Para qué |
 |---|---|---|
 | `01-estandar-comun.md` | Tú | Reglas que toda skill debe cumplir, con su motivo. |
+| `contratos/ciclo.md` | Tú y el agente | Contrato único del ciclo: configuración, salida, IDs, Gate humano, ejecución y dictamen de release. |
+| `templates/cycle.config.template.yaml` | Tú | Plantilla para copiar al proyecto. Lo no declarado queda `No declarado`. |
 | `arquitectura/arquitectura-agnostica.md` | Tú y el agente | Cómo funciona el ciclo: configuración, orquestador, pipeline, etapas, gate humano y estado del ciclo. |
 | `etapas/*.md` | Tú | Ficha de tu etapa: entradas, salidas, reglas y criterio de salida (QA gate). |
 | `gates/qa-gates.md` | Tú | Todos los QA gates consolidados. |
@@ -83,7 +91,7 @@ C:\Framework-Agnostico-QA\
 
 ## Reglas de este framework
 
-- Todas las rutas deben ser **absolutas**, empezando por la unidad (`C:\...`). Las rutas relativas no funcionan con SQAF.
+- La skill no fija rutas de un proyecto anterior. Si el agente o SQAF necesitan una ruta, la reciben como entrada del proyecto en curso.
 - La skill es agnóstica: no menciona un proyecto, una herramienta ni una ruta concreta. Si necesita una ruta, la recibe como entrada (Estándar común, sección 7).
 - Si un dato no está declarado, se escribe `No declarado`. No se inventa.
 - Toda regla importante lleva su motivo.
@@ -100,7 +108,9 @@ Vienen del taller de automatización y sus roles **Planner**, **Generator** y **
 | 3 | Cuenta lo pedido frente a lo entregado: N pedidos = M entregados + X faltantes. | Generator | 05 |
 | 4 | Al diagnosticar, revisa primero todo lo que cambió y después el resultado. | Healer | 06 |
 | 5 | Apagar un test no es arreglarlo. | Healer | 05, 06 |
-| 6 | Toda prueba silenciada sale con un ticket y su causa raíz. | Healer | 06 |
+| 6 | Toda prueba silenciada sale con un ticket y su causa raíz. Ese ticket no autoriza el verde. | Healer | 06 |
+| 7 | Dos fuentes completas en conflicto no se eligen: cuál prevalece queda `No declarado`. | Planner | 04, 07 |
+| 8 | Un parche se contrasta con los vecinos. Localizador o espera, con la regla igual, es `selector/sincronización`. Cambiar el valor esperado no es un arreglo. | Healer | 05, 06 |
 
 **Por qué existen:** sin ellas el ciclo puede reportar cobertura que no existe (pruebas apagadas), decisiones que nadie tomó (salidas que solo documentan) y fallos parcheados en lugar de diagnosticados.
 
@@ -167,19 +177,18 @@ Reglas:
 
 ## Qué falta (no está en el material)
 
-- `herramientas\check_skill.py` (comprobador mecánico): el README lo describe, pero el archivo no está en la carpeta de origen.
-- `rubrica-autoevaluacion.md`: descrita en el README, archivo no disponible.
-- `referencias-etapas\02-planificacion\assets\` (plantilla y esquema del plan): descritos en el README, archivos no disponibles.
-- `references\taxonomia.md`, `assets\report-template.md`, `assets\report-schema.json` de la skill de ejemplo: referenciados por la skill, no disponibles.
-- El material de origen detalla Análisis, Planificación, Diseño y los contratos de Implementación; las fichas reflejan eso. La definición operativa de las 10 etapas está en `skills\` (creada siguiendo el patrón de SQAF).
-- **Agentes principales y sub-agentes:** los crearás después (ver `arquitectura\arquitectura-agnostica.md`, sección 8).
+- `rubrica-autoevaluacion.md`: descrita en el README del material, archivo no disponible. Queda `No declarado`.
+- `referencias-etapas\02-planificacion\assets\` del material de origen: no disponibles. La skill de planificación ya tiene plantilla y esquema propios.
+- El material de origen detalla Análisis, Planificación, Diseño y los contratos de Implementación. Las fichas de `etapas\` recogen ahora el contrato operativo de `contratos\ciclo.md` y de cada skill.
+- Los agentes ya existen en `agentes\`. El material de origen los dejó `No declarado`; la arquitectura §8 registra esa diferencia.
 
 ## Estado actual del framework
 
 - Arquitectura, QA gates y plan de certificación: documentados.
-- Fichas de etapa: creadas; las que el material no define quedan con `No declarado`.
-- Skills de las etapas: **10 creadas** en `skills\`, cada una con su plantilla y esquema en `assets\`. Verificación mecánica sobre las 10: `name` igual a la carpeta, descripción ≤ 1024 caracteres, menos de 500 líneas y JSON de esquema válido (resultado: todo OK).
-- **Certificación SQAF: ejecutada (3 rondas).** Ronda 3 (`trace_id: trz-20261214-agnostico-v3`): re-certificación de `qa-implementacion`, `qa-ejecucion` y `qa-analisis-requerimientos` tras incorporar las reglas del taller de automatización (v1.1.0) — 0 ERROR/CRITICAL, scores de diseño 83/86/89 (APPROVED WITH IMPROVEMENTS, APPROVED, APPROVED) y 157/157 comprobaciones del validador; ronda 2 archivada en `framework-assessment-v2-precorrecciones\`. Ronda 2 (`trace_id: trz-20261210-agnostico-v2`): 0 ERROR/CRITICAL en las 10 skills, APPROVED en 8 y APPROVED WITH IMPROVEMENTS en `qa-refinamiento` y `qa-diseno` (mejoras ya aplicadas); ronda 1 archivada en `framework-assessment-v1-precorrecciones\`.
-- **Reglas del taller de automatización (Planner/Generator/Healer): integradas.** Están en `01-estandar-comun.md` §8, en las fichas 05 y 06, en `gates/qa-gates.md` (filas 05 y 06: *Definido*) y en las 3 skills certificadas en la ronda 3.
-- **Piloto de ciclo completo (Sauce Demo, etapas 00–09): ejecutado y cerrado.** Ciclo 1: 5 etapas PASS y 5 detenidas por entradas obligatorias ausentes (sin suite de pruebas) — demostró que los gates frenan de verdad. Ciclo 2 con suite E2E real (Playwright, 15/15 PASS en Chromium/Firefox/WebKit): **10/10 etapas PASS**, +400 comprobaciones, 0 datos inventados. El piloto detectó 7 hallazgos en las skills, todos corregidos y re-validados (28/28). Ver `CIERRE-PROYECTO.md`.
-- Agentes principales y sub-agentes: **creados** (`agentes\`, orquestador + 10 sub-agentes) con contratos, permisos por mínimo privilegio, escalamiento humano, prevención de falsos verdes y métricas en `agentes\contratos-y-permisos-agentes.md` (según el análisis del taller). La arquitectura §8 los sigue marcando como `No declarado` en el material de origen.
+- Fichas de etapa: alineadas con `contratos\ciclo.md` y con la skill de cada etapa.
+- Contrato único del ciclo: `contratos\ciclo.md`. Configuración de proyecto: `templates\cycle.config.template.yaml`.
+- Skills de las etapas: **10 creadas** en `skills\`, cada una con su plantilla y esquema en `assets\`.
+- **Certificación SQAF de diseño: ejecutada en rondas anteriores.** La ejecución de las skills sigue en `NOT ASSESSED`: SQAF pide `eval.json` y las skills tienen `evals\evals.json`. Los scores vigentes en `framework-assessment\` son los de esas rondas. Esta edición del contrato de ciclo **no reejecuta SQAF** y no declara scores nuevos.
+- **Ajuste posterior a la evaluación del ejercicio:** un solo directorio de salida, Gate humano con nombre y fecha, gates de las 10 etapas, multi-navegador, clasificación timeout/`ERROR`, y dictamen de release separado de la salud del ciclo.
+- **Piloto de ciclo completo sobre un proyecto externo: ejecutado.** El ciclo 1 se detuvo al faltar la suite. El ciclo 2 recorrió las 10 etapas. El nombre del proyecto y la herramienta usada están solo en `CIERRE-PROYECTO.md`; no son el stack de este framework. La cobertura de ese piloto no certifica la ejecución de las skills.
+- Agentes principales y sub-agentes: **creados** (`agentes\`, orquestador + 10 sub-agentes) con contratos, permisos por mínimo privilegio, escalamiento humano, prevención de falsos verdes y métricas en `agentes\contratos-y-permisos-agentes.md`. El material de origen no los definía.

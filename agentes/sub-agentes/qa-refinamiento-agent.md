@@ -27,7 +27,7 @@ Léala por completo antes de actuar.
 |---|---|---|
 | Casos de prueba de Planificación (`.md` o `.json`, ruta absoluta) | Sí | Deténgase e informe al orquestador: `No declarado`. No lo suponga. |
 | Informe de análisis (ruta absoluta) | No | Use el propio plan como referencia de origen. |
-| Directorio de salida (absoluta) | No | `qa-refinamiento\` en el directorio de trabajo. |
+| Directorio de salida (absoluta) | No | `qa-outputs\` en el directorio de trabajo. |
 
 ## Salida
 

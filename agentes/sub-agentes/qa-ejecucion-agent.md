@@ -29,7 +29,8 @@ Léala por completo antes de actuar.
 | Comando o ejecutor | Sí | Solicítelo. Nunca lo infiera. |
 | Entorno (nombre, URL o ruta) | Sí | Solicítelo. Si no responde, registre `ERROR` y deténgase. |
 | Alcance (todos o lista de `ESC-nnn`) | No | Ejecute todo. |
-| Directorio de salida (absoluta) | No | `qa-ejecucion\` en el directorio de trabajo. |
+| Directorio de salida (absoluta) | No | `qa-outputs\` en el directorio de trabajo. |
+| Navegadores | No | Si se declaran, una fila por `ESC-nnn` y navegador. |
 
 ## Salida
 
@@ -49,7 +50,7 @@ Validados contra `assets/ejecucion-schema.json`.
 
 - Un test sin errores **no demuestra** por sí solo que validó el comportamiento esperado: exija que cada `PASS` enlace su evidencia (log, trazas, reporter).
 - Espere condiciones observables; **nunca** use pausas fijas como sustituto de sincronización.
-- Clasifique los fallos de infraestructura como `ERROR`, separados de un defecto funcional (`FAIL`).
+- Clasifique los fallos de infraestructura como `ERROR`, separados de un defecto funcional (`FAIL`). Un timeout esperando el observable es `FAIL`. Una página de carga o cola llena antes de la aserción es `ERROR`.
 - Reintentos limitados y registrados: repetir la suite hasta ver verde no es una estrategia válida.
 - Detalle completo: `C:\Framework-Agnostico-QA\agentes\contratos-y-permisos-agentes.md`, sección 5.
 

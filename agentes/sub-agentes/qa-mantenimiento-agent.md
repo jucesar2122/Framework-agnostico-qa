@@ -29,7 +29,7 @@ Léala por completo antes de actuar.
 | Ruta de la suite (absoluta) | Sí | Deténgase e informe al orquestador: `No declarado`. |
 | Documentos de cambio (rutas absolutas) | No | Ítems de actualización = `No declarado`. |
 | Retrospectiva (ruta absoluta) | No | Sin vínculo con `ACC-nnn`. |
-| Directorio de salida (absoluta) | No | `qa-mantenimiento\` en el directorio de trabajo. |
+| Directorio de salida (absoluta) | No | `qa-outputs\` en el directorio de trabajo. |
 
 ## Salida
 

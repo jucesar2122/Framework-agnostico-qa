@@ -28,7 +28,7 @@ Léala por completo antes de actuar. Esta etapa carga el **human in the loop** e
 | Casos refinados (`.md` o `.json`, ruta absoluta) | Sí | Deténgase e informe al orquestador: `No declarado`. |
 | Informe de análisis (ruta absoluta) | No | Use la prioridad de los casos. |
 | Decisión humana (nombre del decisor, fecha, decisión por escenario) | Sí, para aprobar | Los escenarios quedan `pendiente`. Nunca rellene usted mismo esos campos. |
-| Directorio de salida (absoluta) | No | `qa-diseno\` en el directorio de trabajo. |
+| Directorio de salida (absoluta) | No | `qa-outputs\` en el directorio de trabajo. |
 
 ## Salida
 

@@ -1,42 +1,34 @@
 # QA gates del framework
 
-Un **QA gate** es el criterio que debe cumplirse para declarar terminada una etapa o una verificación. Este archivo reúne todos los gates del framework.
+Un **QA gate** es el criterio que debe cumplirse para declarar terminada una etapa o una verificación. El contrato operativo del ciclo está en `contratos\ciclo.md`.
 
-**Fuentes:**
-
-- `fuente\README-material.md`: criterio de salida por etapa, checklist del paso 4, `check_skill.py` (salida 0/1) y rúbrica.
-- `fuente\instruccion-crear-un-framework.txt` y `fuente\arquitectura-ciclo-qa.PNG`: etapas y nodo Gate humano.
-- `C:\Users\PC 2026\Skill-Quality-Assurance-Framework-SQAF\orchestrator.md`: gates de SQAF.
-
-Donde el material no define el criterio, figura `No declarado`.
+Donde un umbral de negocio no está declarado, figura `No declarado`. No se inventa.
 
 ## 1. Gate por etapa (criterio de salida)
 
-El README del material define que cada ficha de etapa tiene un criterio de salida: «Su criterio de salida es lo que tu skill debe cumplir».
-
-| # | Etapa | Criterio de salida (QA gate) | Fuente | Estado |
-|---|---|---|---|---|
-| 00 | Discovery (QA-Discover) | No declarado | Solo captura | Pendiente |
-| 01 | Análisis | Informe de Gaps y Riesgos generado y verificado con la lista de verificación de la skill (sección 5 de `ejemplos\qa-analisis-requerimientos\SKILL.md`) | Instrucción + skill de ejemplo | Definido |
-| 02 | Planificación | Plan de pruebas generado y casos de prueba generados | Instrucción | Definido |
-| 03 | Refinamiento | No declarado | Solo captura | Pendiente |
-| 04 | Diseño | Escenarios a automatizar definidos con human in the loop | Instrucción | Definido |
-| 04 | Gate humano | Validación humana completada. Quién aprueba, cómo se registra y qué formato tiene: No declarado | Captura + instrucción | Parcial |
-| 05 | Implementación | Escenarios aprobados implementados con trazabilidad (`ESC-nnn` → `CP-xxx` → archivo → identificador); todo escenario aprobado tiene prueba o `no implementado` con motivo; conteo N = M + X; ninguna prueba deshabilitada, saltada o sin aserción. | Instrucción + Taller de automatización (Planner/Generator) | Definido |
-| 06 | Ejecución | Registro `.md` y `.json` con resultado y evidencia por escenario; lo que cambió revisado antes de interpretar el resultado; toda prueba omitida o deshabilitada de la suite registrada en Incidencias con su causa raíz. | Instrucción + Taller de automatización (Healer) | Definido |
-| 07 | Reporte | No declarado | Instrucción (solo nombra la etapa) | Pendiente |
-| 08 | Retro | No declarado | Instrucción (solo nombra la etapa) | Pendiente |
-| 09 | Mantenimiento | No declarado | Instrucción (solo nombra la etapa) | Pendiente |
+| # | Etapa | Criterio de salida (QA gate) | Estado |
+|---|---|---|---|
+| 00 | Discovery | Informe `.md` y `.json` con inventario leído, rutas como evidencia y conteos coincidentes. | Definido |
+| 01 | Análisis | Informe de Gaps y Riesgos generado y verificado con la lista de verificación de `skills\qa-analisis-requerimientos\SKILL.md`. Preguntas A)/B) cuando la taxonomía las exige. | Definido |
+| 02 | Planificación | Plan y casos `CP-nnn` generados; cada requisito en alcance tiene caso o pendiente con motivo. | Definido |
+| 03 | Refinamiento | Casos con estado; cambios con acción, motivo y origen; sin IDs nuevos. | Definido |
+| 04 | Diseño | Escenarios `ESC-nnn` definidos. Cada valor esperado cita su regla; si falta, `No declarado` y el escenario sigue `pendiente`. | Definido |
+| 04 | Gate humano | Decisión por escenario con decisor y fecha `AAAA-MM-DD`. Procedimiento: `contratos\ciclo.md` §5. | Definido |
+| 05 | Implementación | Escenarios aprobados con trazabilidad `ESC-nnn` → `CP-xxx` → archivo → identificador; N = M + X; ninguna prueba deshabilitada, saltada o sin aserción. | Definido |
+| 06 | Ejecución | Registro `.md` y `.json` con resultado y evidencia por fila (`ESC-nnn` × navegador, si hay navegadores). Clasificación según `contratos\ciclo.md` §10. Un ticket no autoriza `PASS`. | Definido |
+| 07 | Reporte | Métricas trazadas al registro; recomendación por precedencia; dictamen de release según `contratos\ciclo.md` §11. | Definido |
+| 08 | Retro | Retrospectiva con evidencia, acciones `ACC-nnn` y responsable/fecha o `No declarado`. | Definido |
+| 09 | Mantenimiento | Propuesta con evidencia; regla de 3 ejecuciones; la skill no modifica la suite. | Definido |
 
 ## 2. Gate humano
 
-- Nodo de la captura, entre Refinamiento y Diseño.
-- Instrucción: «la etapa de Diseño donde se tiene que cumplir el human in the loop para definir los escenarios que se van a automatizar».
-- Estado: la existencia del gate está definida; su procedimiento (quién aprueba, formato, registro): **No declarado**.
+- Ocurre dentro de Diseño, después de la propuesta y antes de Implementación.
+- Decide una persona. El orquestador no rellena nombre, fecha ni decisión.
+- Formato: por escenario, `aprobado` o `rechazado`, `decisor`, `fecha_decision`.
+- Gate `completado` solo con decisiones, nombres y fechas reales.
+- Detalle: `contratos\ciclo.md` §5.
 
 ## 3. Gates de verificación de la skill (antes de certificar)
-
-Checklist del paso 4 del README del material:
 
 - [ ] La carpeta contiene `SKILL.md`.
 - [ ] El campo `name` del frontmatter es igual al nombre de la carpeta.
@@ -45,35 +37,40 @@ Checklist del paso 4 del README del material:
 - [ ] La salida tiene plantilla en `assets/`, y esquema JSON si aplica.
 - [ ] No hay datos inventados ni datos reales.
 
-**Gate mecánico (paso 5 del README):**
+**Gate mecánico:**
 
 ```
 python <ruta-del-framework>\herramientas\check_skill.py <ruta-absoluta-de-la-skill>
 ```
 
 - Código de salida **0:** todas las comprobaciones pasaron.
-- Código de salida **1:** hay al menos un FAIL; corregir y volver a ejecutar.
+- Código de salida **1:** hay al menos un FAIL.
 
-Estado: la herramienta descrita en el README **no está en el material** → pendiente de incorporar (`No declarado` en cuanto a su implementación).
+`herramientas\check_skill.py` comprueba lo binario: `name` igual a la carpeta, `description` ≤ 1024 caracteres, menos de 500 líneas, JSON de esquemas válido y presencia de `SKILL.md`.
 
-**Gate de rúbrica (paso 6 del README):** `rubrica-autoevaluacion.md`. Estado: archivo **no disponible** en el material → pendiente.
+**Gate de rúbrica:** `rubrica-autoevaluacion.md` sigue `No declarado`: el archivo no está en el material de origen.
 
 ## 4. Gates de SQAF (certificación)
 
-De `orchestrator.md`:
+De `orchestrator.md` de SQAF:
 
 | Gate | Qué comprueba | Acción si falla |
 |---|---|---|
-| Hook fase 1 — SKILL.md | Ruta absoluta única, termina en `/SKILL.md`, existe en disco, ≤ 500 KB | Bloquea: `execute_workflow: false` |
+| Hook fase 1 — SKILL.md | Ruta absoluta única, termina en `/SKILL.md`, existe en disco, ≤ 500 KB | Bloquea |
 | Hook fase 2 — eval.json | Ruta absoluta, existe, JSON válido, ≤ 5 MB (solo si se referencia) | Bloquea |
-| Hook fase 3 — seguridad / tamaño | Prompt ≤ 50 KB, sin patrones de inyección, sin extensiones bloqueadas | Bloquea |
-| Hook fase 4 — idioma | Detecta el idioma del usuario y lo inyecta en el contexto | No bloquea |
-| Re-Assessment Guard | Si `framework-assessment/<SKILL-NAME>-assessment/` ya existe | Detiene: `CONFIRM OVERWRITE`, `ARCHIVE AND REASSESS` o `ABORT` (por defecto, ABORT) |
-| Validación de artefactos | Cada salida de revisor existe, es JSON válido y cumple su esquema | Fixing Loop, máximo 2 intentos; si persiste → assessment fallido |
-| Workflow health | Estados permitidos: PASS, INCOMPLETE, FAIL | Se informa en el reporte final |
+| Hook fase 3 — seguridad / tamaño | Prompt ≤ 50 KB, sin patrones de inyección | Bloquea |
+| Hook fase 4 — idioma | Detecta el idioma del usuario | No bloquea |
+| Re-Assessment Guard | Si la carpeta de assessment ya existe | Detiene y pide confirmación |
+| Validación de artefactos | Cada salida de revisor existe y cumple su esquema | Fixing Loop, máximo 2 intentos |
+| Workflow health | PASS, INCOMPLETE, FAIL | Se informa |
 | Meta del curso | 90 % o más en los tres revisores de diseño, sin ERROR ni CRITICAL | README del material |
+
+Las skills tienen `evals\evals.json`. SQAF exige el nombre `eval.json`. Mientras ese archivo no exista, la ejecución sigue `NOT ASSESSED`.
 
 ## 5. Regla de avance
 
-- El material define el criterio de salida de cada etapa y los gates de SQAF.
-- Qué hacer cuando un gate **del ciclo** falla (reabrir la etapa, escalar, detener el pipeline): **No declarado**. Para SQAF sí está definido (Fixing Loop, máximo 2 intentos).
+- Gate de etapa en `pass` → se despacha la etapa siguiente.
+- Gate de etapa en `fail` → el mismo sub-agente corrige, máximo 2 intentos. Si sigue fallando, el ciclo se detiene, la salud queda `INCOMPLETE` y no se continúa.
+- Gate humano `pendiente` → el ciclo se detiene y espera al usuario.
+- Veredicto de Análisis distinto de `Listo para Desarrollo` → el ciclo se detiene, salvo autorización humana con nombre y fecha.
+- Detalle: `contratos\ciclo.md` §§6 y 7.

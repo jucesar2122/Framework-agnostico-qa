@@ -9,7 +9,9 @@
 
 - **Recomendación:** `<una de las cuatro>`
 - **Regla aplicada:** `<número de la sección 3.6 del SKILL.md>`
-- Síntesis en tres frases como máximo: estado de ejecución, estado de hallazgos, principal obstáculo.
+- **Dictamen de release:** `GO` | `NO-GO` | `No declarado`
+- **Motivo del dictamen:** `<regla de contratos\ciclo.md §11>`
+- Síntesis en tres frases como máximo: estado de ejecución, estado de hallazgos, principal obstáculo. `Apto para continuar` no equivale a `GO`.
 
 ## 2. Métricas de ejecución
 

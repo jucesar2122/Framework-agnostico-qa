@@ -2,7 +2,7 @@
 name: qa-diseno
 description: Define los escenarios de automatización a partir de los casos refinados, aplicando criterios fijos de selección y sometiendo cada escenario a la decisión humana (human in the loop) antes de darlo por aprobado. Usar cuando el usuario pida decidir qué se automatiza, definir los escenarios de automatización, priorizar la automatización o pasar el gate humano de diseño. Requiere la ruta de los casos refinados (.md o .json); el informe de análisis es opcional. La skill propone: nunca marca un escenario como aprobado sin la decisión explícita del usuario con nombre y fecha.
 metadata:
-  version: "1.0.0"
+  version: "1.2.0"
   stage: "diseno"
 compatibility: Requiere lectura y escritura de archivos locales. No requiere herramienta de navegación.
 allowed-tools: Read Write Glob Grep
@@ -34,10 +34,10 @@ Es la etapa donde se cumple el **human in the loop** exigido por la instrucción
 
 | Entrada | Obligatoria | Si falta o falla |
 |---|---|---|
-| Casos refinados `.md` o `.json` | Sí | Si el usuario no indicó ruta, busca `refinamiento_casos_*.md` y `refinamiento_casos_*.json` en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay, o el archivo no existe o no contiene casos, detén la ejecución e informa qué se esperaba. |
+| Casos refinados `.md` o `.json` | Sí | Si el usuario no indicó ruta, busca `refinamiento_casos_*.md` y `refinamiento_casos_*.json` en `directorio_salida` y en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay, o el archivo no existe o no contiene casos, detén la ejecución e informa qué se esperaba. |
 | Informe de análisis `.md` o `.json` | No | Si se aporta, se usa para consultar severidad y prioridad. Si no, la prioridad sale de los casos. |
 | Decisión humana por escenario | Sí, para aprobar | Mientras no se reciba, el escenario queda en estado `pendiente`. La skill no la sustituye. |
-| Directorio de salida | No | Usa `qa-diseno/` en el directorio de trabajo y créalo si no existe. |
+| Directorio de salida | No | Usa el `directorio_salida` de la configuración. Si no hay configuración, usa `qa-outputs/` en el directorio de trabajo y créalo si no existe. |
 
 - La fecha es la fecha actual del entorno. Si no está disponible, pídela.
 - La fecha de la decisión es la fecha en que el usuario la da, no la fecha de la skill.
@@ -51,9 +51,11 @@ Es la etapa donde se cumple el **human in the loop** exigido por la instrucción
    - su resultado esperado es observable y determinista;
    - no requiere datos reales ni credenciales;
    - no depende de un hallazgo abierto (`GAP-xxx`, `AMB-xxx`);
-   - pertenece a un flujo declarado, o el usuario lo declara explícitamente al responder.
+   - pertenece a un flujo declarado, o el usuario lo declara explícitamente al responder. Si ni el documento ni `context.md` declaran flujos, el caso no entra solo: queda no elegible hasta esa declaración (`contratos\ciclo.md` §8).
    Cada escenario propuesto registra el criterio cumplido. Los casos que no cumplen se listan con el criterio incumplido.
 5. **Proponer los escenarios.** Asigna IDs `ESC-001`, `ESC-002`, … en orden de prioridad y después de ID de caso. Cada escenario cita los IDs `CP-xxx` de origen.
+   - **Origen trazable del resultado esperado.** Cada aserción y cada valor esperado cita la regla o el criterio del que sale. Si esa cita no está, el valor se escribe `No declarado`, el escenario permanece en `pendiente` y no pasa a `aprobado`. No se inventa el valor.
+   - **Juicio mixto.** Si una parte del resultado se verifica sin interpretación y otra exige juicio humano, se anota ese juicio en el escenario. No se crea un valor nuevo de `estado`. Permanece en `pendiente` hasta la decisión humana. La skill no escribe `aprobado` ni `rechazado` por su cuenta ni parte el caso en un `ESC-nnn` nuevo.
 6. **Detenerse para el Gate humano.** Presenta la lista de escenarios propuestos con su justificación y espera la decisión. La skill **no** continúa aprobando por su cuenta.
    - **Motivo:** el human in the loop es una condición de la etapa, no un paso opcional.
 7. **Registrar la decisión.** Para cada respuesta del usuario: `estado` = `aprobado` o `rechazado`, `decisor` = nombre informado, `fecha_decision` = fecha de la respuesta. Si el usuario no da nombre o fecha, registra `No declarado` en ese campo y advierte que el gate queda incompleto.
@@ -85,6 +87,8 @@ Se generan dos archivos en el directorio de salida:
 - [ ] Todo rechazo tiene motivo.
 - [ ] Los casos bloqueados aparecen como no elegibles con su hallazgo origen.
 - [ ] Los conteos del resumen coinciden con la lista de escenarios.
+- [ ] Cada valor esperado cita su regla o criterio; si la cita falta, el valor es `No declarado` y el escenario sigue `pendiente`.
+- [ ] Un juicio mixto no crea un `estado` nuevo ni un `ESC-nnn` nuevo.
 - [ ] Ningún dato inventado: los ausentes usan `No declarado`.
 - [ ] El `.json` es válido y coincide con el `.md`.
 - [ ] Los nombres de archivo siguen la sección 4.

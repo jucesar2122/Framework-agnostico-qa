@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Registro de ejecución de la suite",
   "type": "object",
-  "required": ["etapa", "suite", "entorno", "alcance", "intento", "fecha", "cambios", "resumen", "resultados", "datos_ausentes"],
+  "required": ["etapa", "suite", "entorno", "alcance", "navegadores", "reintentos", "intento", "fecha", "cambios", "resumen", "resultados", "datos_ausentes"],
   "additionalProperties": false,
   "properties": {
     "etapa": { "const": "ejecucion" },
@@ -14,6 +14,13 @@
         { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^ESC-[0-9]{3}$" } }
       ]
     },
+    "navegadores": {
+      "oneOf": [
+        { "const": "No declarado" },
+        { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      ]
+    },
+    "reintentos": { "type": "integer", "minimum": 0 },
     "intento": { "type": "integer", "minimum": 1 },
     "fecha": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
     "log": { "type": "string", "description": "Ruta de la evidencia completa de la ejecución." },
@@ -46,10 +53,11 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["escenario", "resultado", "intento", "evidencia"],
+        "required": ["escenario", "navegador", "resultado", "intento", "evidencia"],
         "additionalProperties": false,
         "properties": {
           "escenario": { "type": "string", "pattern": "^ESC-[0-9]{3}$" },
+          "navegador": { "type": "string", "minLength": 1, "description": "Navegador de la fila o 'No declarado'." },
           "prueba": { "type": "string", "description": "Identificador en la suite o 'No disponible: sin implementación'." },
           "resultado": { "enum": ["PASS", "FAIL", "ERROR", "BLOCKED"] },
           "intento": { "type": "integer", "minimum": 1 },

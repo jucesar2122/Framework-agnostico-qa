@@ -1,9 +1,9 @@
 # Etapa 06 — Ejecución
 
-**Posición en el ciclo:** después de Implementación.
+**Posición en el ciclo:** después de Implementación, antes de Reporte. Contrato: `contratos\ciclo.md` §§9 y 10.
 **Fuente:** `fuente\instruccion-crear-un-framework.txt` («seguido de la etapa de ejecución»).
 **Reglas del taller:** `01-estandar-comun.md`, sección 8 (rol Healer).
-**Definición operativa:** `C:\Framework-Agnostico-QA\skills\qa-ejecucion\SKILL.md`.
+**Definición operativa:** `skills\qa-ejecucion\SKILL.md`.
 
 ## Entradas
 
@@ -25,7 +25,8 @@
 - **Apagar un test no es arreglarlo.** La skill no modifica pruebas ni código; si la suite llega con una prueba deshabilitada o saltada, se reporta con causa raíz, no se ignora ni se cuenta como PASS. Por qué: una prueba que no corre sigue ocupando lugar en el reporte sin aportar cobertura.
 - **Toda prueba silenciada sale con su causa raíz en Incidencias**, y su conteo queda en el registro. Por qué: sin causa raíz no se puede decidir si se repara, se rediseña o se acepta el riesgo.
 - **Los reintentos se limitan y se cuentan; repetir hasta obtener verde no es recuperación.** Por qué: reintentar hasta que pase convierte un fallo real en un éxito aparente y borra la señal de inestabilidad.
-- **Distingue el fallo de infraestructura (`ERROR`) del defecto funcional (`FAIL`).** Por qué: un entorno caído no es un bug del producto; mezclarlos destruye la métrica de defectos.
+- **Distingue el fallo de infraestructura (`ERROR`) del defecto funcional (`FAIL`).** Un timeout esperando el observable de la regla es `FAIL`. Un entorno caído, un navegador que no lanza o una página de carga o cola antes de la aserción es `ERROR`. Por qué: mezclarlos destruye la métrica de defectos.
+- **Si hay varios navegadores declarados, cada escenario deja una fila por navegador.** `alcance_total` cuenta esas filas. Por qué: un `PASS` en un navegador no cubre el fallo del otro.
 - **Sin evidencia, sin resultado.** Un escenario sin ruta de log se registra `BLOCKED` con motivo, nunca como `PASS`.
 
 ## QA gate (criterio de salida)

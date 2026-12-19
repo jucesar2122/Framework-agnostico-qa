@@ -2,7 +2,7 @@
 name: qa-discovery
 description: QA-Discover: inventaría las entradas disponibles del ciclo de QA antes del análisis en un directorio indicado —documentos funcionales, context.md y artefactos de QA existentes— y emite un informe de descubrimiento en Markdown y JSON con rutas verificadas y huecos. Usar cuando el usuario pida iniciar el ciclo de QA, descubrir o inventariar los archivos de entrada, preparar el análisis de un proyecto o preguntar qué documentos hay disponibles antes de analizar. Requiere la ruta absoluta de un directorio; context.md es opcional, pero si existe se lee antes de inventariar. Solo lectura: no modifica archivos ni diseña casos de prueba.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   stage: "discovery"
 compatibility: Requiere lectura y escritura de archivos locales.
 allowed-tools: Read Write Glob Grep
@@ -36,8 +36,8 @@ Es la primera etapa del pipeline (nodo «Discovery» de la captura de arquitectu
 | Entrada | Obligatoria | Si falta o falla |
 |---|---|---|
 | Ruta absoluta de un directorio | Sí | Si el usuario no indicó ruta, pide la ruta exacta. Si la ruta no existe, no es un directorio o no se puede leer, detén la ejecución e informa qué se esperaba. |
-| `context.md` | No | Se busca en el directorio indicado y en su carpeta padre. Si existe, es obligatorio leerlo antes de inventariar. Si no, continúa y registra `No declarado`. |
-| Directorio de salida | No | Usa `qa-discovery/` en el directorio de trabajo y créalo si no existe. |
+| `context.md` | No | Se busca en `directorio_salida`, en el directorio de trabajo y en su carpeta padre, en ese orden (`contratos\ciclo.md` §4). Si existe, es obligatorio leerlo antes de inventariar. Si no, continúa y registra `No declarado`. |
+| Directorio de salida | No | Usa el `directorio_salida` de la configuración. Si no hay configuración, usa `qa-outputs/` en el directorio de trabajo y créalo si no existe. |
 
 - La fecha del informe es la fecha actual del entorno. Si no está disponible, pídela. No uses fechas de los archivos.
 - Si el usuario aporta varias rutas, usa solo la primera e indica que las demás se ignoraron.

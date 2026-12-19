@@ -1,9 +1,9 @@
 # Etapa 05 — Implementación
 
-**Posición en el ciclo:** después de Diseño y del Gate humano.
+**Posición en el ciclo:** después de Diseño y del Gate humano, antes de Ejecución. Contrato: `contratos/ciclo.md`.
 **Fuente:** `fuente\instruccion-crear-un-framework.txt` («los escenarios que se van a automatizar en la etapa de implementación»).
 **Reglas del taller:** `01-estandar-comun.md`, sección 8 (roles Planner y Generator).
-**Definición operativa:** `C:\Framework-Agnostico-QA\skills\qa-implementacion\SKILL.md`.
+**Definición operativa:** `skills\qa-implementacion\SKILL.md`.
 
 ## Entradas
 

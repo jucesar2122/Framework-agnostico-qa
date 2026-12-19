@@ -1,0 +1,26 @@
+# Plantilla de configuración del ciclo.
+# Copiar al proyecto. Completar solo con datos declarados.
+# Lo que no se declare queda No declarado. No inventar umbrales.
+
+directorio_trabajo: "<ruta absoluta del proyecto>"
+documento_funcional: "<ruta absoluta del .md>"
+directorio_salida: "<ruta absoluta; si se omite, <directorio_trabajo>/qa-outputs>"
+
+herramienta: "No declarado"
+version_herramienta: "No declarado"
+ruta_suite: "No declarado"
+comando: "No declarado"
+entorno: "No declarado"
+
+navegadores: "No declarado"
+reintentos: 0
+timeout_ms: "No declarado"
+
+pass_rate_min: "No declarado"
+defectos_criticos_max: "No declarado"
+flakiness_max: "No declarado"
+
+autorizacion_continuar_analisis:
+  autorizada: false
+  nombre: "No declarado"
+  fecha: "No declarado"

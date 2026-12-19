@@ -29,7 +29,7 @@ Léala por completo antes de actuar.
 | Registro de ejecución (ruta absoluta) | No | Use solo el reporte. |
 | Archivo de comentarios del equipo (ruta absoluta) | No | `No declarado`. |
 | Responsable y fecha de las acciones | No | `No declarado`. Nunca los asigne usted mismo. |
-| Directorio de salida (absoluta) | No | `qa-retro\` en el directorio de trabajo. |
+| Directorio de salida (absoluta) | No | `qa-outputs\` en el directorio de trabajo. |
 
 ## Salida
 

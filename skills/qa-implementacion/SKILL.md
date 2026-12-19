@@ -2,7 +2,7 @@
 name: qa-implementacion
 description: Implementa la automatización de los escenarios aprobados en el Gate humano, sin nombrar herramientas: el framework de automatización, el lenguaje y la ruta de la suite se reciben como entrada, y la skill produce el código, el mapeo escenario-archivo y el registro de datos sintéticos. Usar cuando el usuario pida automatizar los escenarios aprobados, crear la suite de automatización, implementar los casos automatizados o escribir las pruebas de la etapa de implementación. Requiere la ruta de los escenarios aprobados (.json), el nombre de la herramienta de automatización y la ruta absoluta de la suite. No ejecuta pruebas ni aprueba escenarios.
 metadata:
-  version: "1.1.0"
+  version: "1.3.0"
   stage: "implementacion"
 compatibility: Requiere lectura y escritura de archivos locales y ejecución del agente en la ruta de la suite.
 allowed-tools: Read Write Glob Grep
@@ -32,12 +32,12 @@ Esta skill convierte los escenarios aprobados en pruebas automatizadas dentro de
 
 | Entrada | Obligatoria | Si falta o falla |
 |---|---|---|
-| Escenarios aprobados `.json` | Sí | Si el usuario no indicó ruta, busca `escenarios_automatizar_*.json` en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay, o el archivo no existe o no contiene escenarios con `estado: aprobado`, detén la ejecución e informa qué se esperaba. |
+| Escenarios aprobados `.json` | Sí | Si el usuario no indicó ruta, busca `escenarios_automatizar_*.json` en `directorio_salida` y en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay, o el archivo no existe o no contiene escenarios con `estado: aprobado`, detén la ejecución e informa qué se esperaba. |
 | Herramienta de automatización (nombre y versión) | Sí | Si no se declara, pídela. No la infieras de los archivos del proyecto. Si el usuario no la declara tras el aviso, la etapa queda **BLOQUEADA** (sección 9): no se guarda nada. |
 | Ruta absoluta de la suite o del proyecto | Sí | Si no se declara o la ruta no existe, detén la ejecución e informa qué se esperaba. |
 | Lenguaje y convenciones | No | Si no se declara, se deduce solo de los archivos existentes en la ruta de la suite; si no hay, `No declarado` y se pregunta una sola vez. |
 | Datos de prueba | No | Si no se aportan, se generan sintéticos. Nunca se usan datos reales. |
-| Directorio de salida del registro | No | Usa `qa-implementacion/` en el directorio de trabajo y créalo si no existe. |
+| Directorio de salida del registro | No | Usa el `directorio_salida` de la configuración. Si no hay configuración, usa `qa-outputs/` en el directorio de trabajo y créalo si no existe. |
 
 - La fecha es la fecha actual del entorno. Si no está disponible, pídela.
 
@@ -54,6 +54,8 @@ Esta skill convierte los escenarios aprobados en pruebas automatizadas dentro de
    - independiente: no depende del resultado de otra prueba.
 5. **Datos y secretos.** Si aparece una credencial, token o dato personal en cualquier archivo, sustitúyelo por `[dato omitido]` y regístralo como hallazgo. **Por qué:** una suite con secretos reales no se puede compartir ni certificar.
 6. **Registrar el mapeo.** Cada escenario aprobado queda con: ID, sus `CP-xxx` de origen, archivo, identificador de la prueba, herramienta declarada y estado (`implementado`, o `no implementado` con motivo).
+   - **Registro de causa, sin alterar el conteo.** Cada cambio se anota como `selector/sincronización` si es de localizador o de espera y la regla de negocio queda igual, o como `regla de negocio` si el valor esperado deja de ser el de la regla declarada. Ese rótulo no entra en el conteo. La ecuación sigue siendo aprobados = implementados + no implementados.
+   - **Revisión de vecinos.** Para cada cambio, se miran los casos de la misma regla. Si un vecino queda roto o silenciado, se anota en el registro. Esa nota no suma un entero nuevo y no convierte un `skip` en `implementado`. Un ticket no autoriza a dar el escenario por implementado.
 7. **Redactar el registro.** Usa `assets/implementacion-template.md` y `assets/implementacion-schema.json`. Conserva sus secciones y campos.
 8. **Verificar.** Recorre la sección 5. Corrige todo lo que falle y vuelve a verificar la lista completa. Máximo 2 ciclos de corrección. Si tras el segundo sigue fallando algo, no guardes nada e informa qué puntos fallan.
 9. **Guardar.** Aplica la sección 4.
@@ -85,6 +87,8 @@ La salida incluye el código escrito en la ruta de la suite y dos archivos de re
 - [ ] La herramienta declarada en el mapeo es la recibida como entrada.
 - [ ] Los conteos del resumen coinciden con el mapeo.
 - [ ] El conteo cuadra: escenarios aprobados = implementados + no implementados, y los tres números están en el registro.
+- [ ] Cada cambio anota `selector/sincronización` o `regla de negocio`. Ese rótulo no entra en el conteo.
+- [ ] Un vecino roto o silenciado queda anotado y no se cuenta como `implementado`.
 - [ ] Ninguna prueba quedó deshabilitada, saltada (`skip`/`xfail`) ni sin aserción.
 - [ ] Ningún escenario quedó solo documentado: todos terminan en `implementado` o `no implementado` con motivo.
 - [ ] El `.json` es válido y coincide con el `.md`.

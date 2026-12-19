@@ -2,7 +2,7 @@
 name: qa-retro
 description: Prepara la retrospectiva del ciclo de QA a partir del reporte y la evidencia de ejecución: qué funcionó, qué no, causas respaldadas por evidencia y acciones medibles con responsable y fecha, o No declarado si no se informan. Usar cuando el usuario pida hacer la retrospectiva, el retro, la lección aprendida o el cierre del ciclo de QA. Requiere la ruta del reporte de QA (.md o .json); el registro de ejecución y los comentarios del equipo son opcionales. No modifica el reporte ni asigna responsables que el usuario no haya dado.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   stage: "retro"
 compatibility: Requiere lectura y escritura de archivos locales.
 allowed-tools: Read Write Glob Grep
@@ -31,11 +31,11 @@ Esta skill consolida la evidencia del ciclo en una retrospectiva: puntos que fun
 
 | Entrada | Obligatoria | Si falta o falla |
 |---|---|---|
-| Reporte de QA `.md` o `.json` | Sí | Si el usuario no indicó ruta, busca `reporte_qa_*.md` y `reporte_qa_*.json` en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay, o el archivo no existe o no contiene métricas, detén la ejecución e informa qué se esperaba. |
+| Reporte de QA `.md` o `.json` | Sí | Si el usuario no indicó ruta, busca `reporte_qa_*.md` y `reporte_qa_*.json` en `directorio_salida` y en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay, o el archivo no existe o no contiene métricas, detén la ejecución e informa qué se esperaba. |
 | Registro de ejecución `.json` | No | Si se aporta, aporta detalle por escenario. Si no, se usa solo el reporte. |
 | Comentarios del equipo (archivo `.md` o `.txt`) | No | Si se aporta, se leen y se citan. Si no, se registra `No declarado`. |
 | Responsable y fecha de las acciones | No | Si el usuario no los informa, se registran `No declarado`. No se asignan. |
-| Directorio de salida | No | Usa `qa-retro/` en el directorio de trabajo y créalo si no existe. |
+| Directorio de salida | No | Usa el `directorio_salida` de la configuración. Si no hay configuración, usa `qa-outputs/` en el directorio de trabajo y créalo si no existe. |
 
 - La fecha es la fecha actual del entorno. Si no está disponible, pídela.
 

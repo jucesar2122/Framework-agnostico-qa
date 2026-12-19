@@ -26,7 +26,7 @@ Léala por completo antes de actuar.
 | Entrada | Obligatoria | Si falta |
 |---|---|---|
 | Informe de análisis (`.md` o `.json`, ruta absoluta) | Sí | Deténgase e informe al orquestador: `No declarado`. No lo suponga. |
-| Directorio de salida (absoluta) | No | `qa-planificacion\` en el directorio de trabajo. |
+| Directorio de salida (absoluta) | No | `qa-outputs\` en el directorio de trabajo. |
 
 La skill lee `context.md` y el informe de análisis como entradas opcionales cuando están presentes.
 

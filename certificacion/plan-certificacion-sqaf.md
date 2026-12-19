@@ -88,8 +88,11 @@ framework-assessment/
 ## 7. Estado de la certificación
 
 - Skills de las etapas: **creadas** (10 en `C:\Framework-Agnostico-QA\skills\`).
-- **Certificación ejecutada: sí — 2 rondas.**
-  - Ronda 1: archivo en `framework-assessment-v1-precorrecciones\` (con ERROR/CRITICAL posteriores corregidos).
-  - Ronda 2 (`trace_id: trz-20261210-agnostico-v2`): **0 ERROR/CRITICAL en las 10 skills**; 8 APPROVED y 2 APPROVED WITH IMPROVEMENTS (`qa-refinamiento`, `qa-diseno`, mejoras ya aplicadas); Execution Quality = NOT ASSESSED; validaciones de 24+652+235+103 checks sin fallos.
-- Validación posterior al piloto (Sauce Demo, ciclo 00–09): 7 hallazgos de las skills corregidos y re-validados con 28/28 comprobaciones.
-- `eval.json`: opcional; la evaluación de ejecución queda pendiente (se hace «en una etapa posterior» según el README del material).
+- **Certificación de diseño ejecutada.** Execution Quality = NOT ASSESSED en las diez skills: no hay `eval.json`.
+  - Ronda 1: archivo en `framework-assessment-v1-precorrecciones\`.
+  - Ronda 2 (`trace_id: trz-20261210-agnostico-v2`): 0 ERROR/CRITICAL en las 10 skills.
+  - Ronda 3 (`trace_id: trz-20261214-agnostico-v3`): volvió a certificar diseño de `qa-implementacion`, `qa-ejecucion` y `qa-analisis-requerimientos`.
+- Siguen en APPROVED WITH IMPROVEMENTS: `qa-diseno` (81), `qa-refinamiento` (83) y `qa-implementacion` (83). El resto está APPROVED en diseño.
+- El piloto de un proyecto externo corrigió 7 hallazgos de las skills (28/28). El nombre de ese proyecto está solo en `CIERRE-PROYECTO.md`.
+- `eval.json`: opcional; la evaluación de ejecución queda pendiente (se hace «en una etapa posterior» según el README del material). Las skills tienen `evals\evals.json`; SQAF exige el nombre `eval.json`.
+- El ajuste del contrato de ciclo (configuración, salida única, multi-navegador, dictamen de release) no reejecuta SQAF. Los scores de `framework-assessment\` siguen siendo los de las rondas ya corridas.

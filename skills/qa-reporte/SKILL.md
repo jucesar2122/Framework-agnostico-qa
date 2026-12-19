@@ -1,8 +1,8 @@
 ---
 name: qa-reporte
-description: Consolida los resultados de ejecución y el estado de los hallazgos de análisis en un reporte de QA con métricas calculadas desde los archivos de origen, trazabilidad de cada número y una recomendación determinista. Usar cuando el usuario pida generar el reporte de QA, resumir los resultados de la ejecución, informar el estado del ciclo o preparar el reporte para las partes interesadas. Requiere la ruta del registro de ejecución (.json); el informe de análisis y el plan de pruebas son opcionales pero si existen se usan para cobertura y hallazgos abiertos. No ejecuta pruebas ni corrige resultados.
+description: Consolida los resultados de ejecución y el estado de los hallazgos de análisis en un reporte de QA con métricas calculadas desde los archivos de origen, trazabilidad de cada número, una recomendación determinista y un dictamen de release separado. Usar cuando el usuario pida generar el reporte de QA, resumir los resultados de la ejecución, informar el estado del ciclo o preparar el reporte para las partes interesadas. Requiere la ruta del registro de ejecución (.json); el informe de análisis y el plan de pruebas son opcionales pero si existen se usan para cobertura y hallazgos abiertos. No ejecuta pruebas ni corrige resultados.
 metadata:
-  version: "1.0.0"
+  version: "1.2.0"
   stage: "reporte"
 compatibility: Requiere lectura y escritura de archivos locales.
 allowed-tools: Read Write Glob Grep
@@ -19,6 +19,7 @@ Esta skill consolida lo que el ciclo produjo: resultados de ejecución, cobertur
 - Calcular cobertura frente al plan, si se aporta.
 - Listar hallazgos de análisis abiertos, si se aporta el informe.
 - Emitir la recomendación con la regla de precedencia fija.
+- Emitir el dictamen de release (`GO` / `NO-GO` / `No declarado`) por separado, según `contratos\ciclo.md` §11.
 
 **Fuera del alcance.** Si el usuario lo pide, indícalo y continúa solo con el reporte:
 - Ejecutar pruebas o repetir la ejecución.
@@ -31,11 +32,12 @@ Esta skill consolida lo que el ciclo produjo: resultados de ejecución, cobertur
 
 | Entrada | Obligatoria | Si falta o falla |
 |---|---|---|
-| Registro de ejecución `.json` (o `.md`) | Sí | Si el usuario no indicó ruta, busca `ejecucion_*.json` y `ejecucion_*.md` en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay, o el archivo no existe o no contiene resultados, detén la ejecución e informa qué se esperaba. |
+| Registro de ejecución `.json` (o `.md`) | Sí | Si el usuario no indicó ruta, busca `ejecucion_*.json` y `ejecucion_*.md` en `directorio_salida` y en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay, o el archivo no existe o no contiene resultados, detén la ejecución e informa qué se esperaba. |
 | Mapeo de implementación `.json` | No | Si se aporta, permite calcular la cobertura caso → escenario. Si no, o si el archivo no existe, la cobertura es `No declarado`. |
 | Informe de análisis `.md` o `.json` | No | Si se aporta, se listan los hallazgos abiertos. Si no, esa sección figura `No declarado`. |
 | Plan de pruebas `.md` o `.json` | No | Si se aporta, se calcula la cobertura. Si no, la cobertura figura `No declarado`. |
-| Directorio de salida | No | Usa `qa-reporte/` en el directorio de trabajo y créalo si no existe. |
+| Umbrales de release (`pass_rate_min`, `defectos_criticos_max`, `flakiness_max`) | No | Si no están en el plan ni en la configuración, el dictamen de release es `No declarado`. No se inventa un umbral. |
+| Directorio de salida | No | Usa el `directorio_salida` de la configuración. Si no hay configuración, usa `qa-outputs/` en el directorio de trabajo y créalo si no existe. |
 
 - La fecha es la fecha actual del entorno. Si no está disponible, pídela.
 
@@ -52,9 +54,12 @@ Esta skill consolida lo que el ciclo produjo: resultados de ejecución, cobertur
    3. Ejecución con `FAIL` mayor que 0 → **`Requiere corrección`**.
    4. En cualquier otro caso → **`Apto para continuar`**.
    - **Motivo:** sin precedencia, el mismo informe puede recomendar dos cosas según quién lo resuma.
-7. **Redactar el reporte.** Usa `assets/reporte-template.md` y `assets/reporte-schema.json`. Conserva sus secciones y campos.
-8. **Verificar.** Recorre la sección 5. Corrige todo lo que falle y vuelve a verificar la lista completa. Máximo 2 ciclos de corrección. Si tras el segundo sigue fallando algo, no guardes nada e informa qué puntos fallan.
-9. **Guardar.** Aplica la sección 4.
+   - **Conflicto de oráculos.** Si dos fuentes completas contradicen el resultado esperado, se escribe `Conflicto de oráculos` en el Markdown, con las dos fuentes. No se elige la fuente ganadora y no se crea un valor nuevo de `recomendacion.valor`. Si ninguna regla 1, 2 o 3 ya se cumple por el registro, no se aplica la regla 4 y no se guarda el JSON: el dato queda en `datos_ausentes` solo cuando el archivo sí se guarda por otra regla, con valor `No declarado`.
+   - **Custodia.** El Markdown cierra con una línea: las reglas que el registro cita como cubiertas, y los bloqueos o silencios (`skip`, `xfail`, o una etapa que no se guardó). No se inventan reglas que el registro no cite. Esa línea no añade un campo al JSON.
+7. **Dictamen de release, distinto de la recomendación.** Aplica `contratos\ciclo.md` §11, en este orden: sin `pass_rate_min` declarado → `No declarado`; `ERROR` o `BLOCKED` > 0 → `NO-GO`; `porcentaje_pass` < `pass_rate_min` → `NO-GO`; defectos críticos abiertos por encima de `defectos_criticos_max` si ese umbral está declarado → `NO-GO`; flakiness por encima de `flakiness_max` si está declarado → `NO-GO`; en otro caso con umbral declarado → `GO`. `Apto para continuar` no equivale a `GO`. **Por qué:** un ciclo puede recorrer sus gates y el producto seguir sin cumplir el umbral declarado.
+8. **Redactar el reporte.** Usa `assets/reporte-template.md` y `assets/reporte-schema.json`. Conserva sus secciones y campos.
+9. **Verificar.** Recorre la sección 5. Corrige todo lo que falle y vuelve a verificar la lista completa. Máximo 2 ciclos de corrección. Si tras el segundo sigue fallando algo, no guardes nada e informa qué puntos fallan.
+10. **Guardar.** Aplica la sección 4.
 
 ## 4. Salida y nomenclatura
 
@@ -79,6 +84,9 @@ Se generan dos archivos en el directorio de salida:
 - [ ] Los hallazgos abiertos citan su `GAP-xxx`, `RSK-xxx` o `AMB-xxx`.
 - [ ] `pass + fail + error + blocked` es igual a `alcance_total`; si no, no se guardó nada.
 - [ ] La recomendación sigue la precedencia de la sección 3.6 y muestra la regla aplicada.
+- [ ] El dictamen de release es `GO`, `NO-GO` o `No declarado` según `contratos\ciclo.md` §11, y no se copia de la recomendación.
+- [ ] Un conflicto de oráculos no elige fuente ni crea un valor nuevo de `recomendacion.valor`.
+- [ ] El Markdown cierra con la línea de custodia y esa línea no añade un campo al JSON.
 - [ ] Los campos sin entrada figuran `No declarado`, no vacíos ni en cero.
 - [ ] El `.json` es válido y coincide con el `.md`.
 - [ ] Los nombres de archivo siguen la sección 4.
@@ -111,6 +119,7 @@ La skill termina cuando:
 - el reporte `.md` y el `.json` existen, se leen y el `.json` es válido;
 - cada métrica coincide con su archivo de origen;
 - la recomendación aplica la precedencia y muestra la regla aplicada;
+- el dictamen de release aplica `contratos\ciclo.md` §11;
 - lo no proporcionado figura `No declarado`;
 - los nombres de archivo cumplen la sección 4.
 

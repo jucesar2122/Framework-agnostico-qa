@@ -43,7 +43,7 @@ El análisis advierte sobre el riesgo de mantener 11 agentes con instrucciones p
 |---|---|---|---|
 | Orquestador | Skills, fichas, gates, artefactos del ciclo | Solo su tabla de estado y resumen final | No ejecuta etapas |
 | Sub-agentes 00–04 y 07–09 | Su skill y sus entradas declaradas | Solo sus artefactos de salida en el directorio de trabajo | No ejecutan suites |
-| `qa-implementacion-agent` | Escenarios aprobados y proyecto | Sus artefactos (el código de prueba está fuera del alcance de su skill) | No corre suites |
+| `qa-implementacion-agent` | Escenarios aprobados y proyecto | El código de la suite y sus artefactos de mapeo | No corre suites |
 | `qa-ejecucion-agent` | Suite, comando y entorno declarados | Sus artefactos + log de evidencia | **Solo** el comando declarado |
 
 > Estos permisos son una política; para hacerlos efectivos hay que reflejarlos en los permisos reales de la herramienta que ejecute los agentes (carpeta, repositorio, entorno). Un prompt por sí solo no impone restricciones (§4.6 del análisis).
@@ -117,4 +117,4 @@ No optimizar una métrica aislada (p. ej. bajar el tiempo perdiendo cobertura no
 | 4.5 Burocracia para cambios pequeños | Flujo proporcional al riesgo (sección 6) |
 | 4.6 Falsa sensación de seguridad | Controles deterministas: esquemas JSON, checklists §5, validación mecánica, QA gates |
 | 4.7 Supervisión humana insuficiente | Gate humano, veredicto `Requiere Aclaración del Negocio`, recomendación del reporte con regla mostrada |
-| 4.8 Falta de evidencia experimental | Piloto completo Sauce Demo (10/10 etapas, +400 comprobaciones); el experimento comparativo (§12 del análisis) queda como paso futuro |
+| 4.8 Falta de evidencia experimental | Piloto de ciclo completo sobre un proyecto externo, registrado en `CIERRE-PROYECTO.md`. Ese piloto no fija el stack. El experimento comparativo (§12 del análisis) queda como paso futuro |

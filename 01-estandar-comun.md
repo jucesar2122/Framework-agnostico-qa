@@ -67,4 +67,12 @@ Vienen del taller de automatización y sus roles **Planner**, **Generator** y **
 | Antes de dar por terminado, cuenta lo pedido frente a lo entregado: N pedidos, M entregados, X faltantes, con N = M + X. | Sin conteo, la cobertura se afirma y no se comprueba. Los faltantes entran como hallazgo con causa, no como silencio. |
 | Al diagnosticar un fallo, revisa primero todo lo que cambió y después el resultado. | Mirar primero «si pasó» invita a parchear el síntoma. El cambio de código, configuración, datos o entorno explica la causa antes que el estado final. |
 | Apagar un test no es arreglarlo. | Una prueba deshabilitada, saltada, sin aserción o con tolerancia ampliada ya no verifica nada, pero sigue reportando como si verificara. |
-| Toda prueba silenciada sale con un ticket y su causa raíz. | Una prueba silenciada sin causa raíz es deuda invisible: nadie sabe qué quedó sin cubrir ni cuándo volverá a correr. |
+| Toda prueba silenciada sale con un ticket y su causa raíz. Ese ticket no autoriza a reportar la corrida como verde. | Una prueba silenciada sin causa raíz es deuda invisible: nadie sabe qué quedó sin cubrir ni cuándo volverá a correr. |
+| Si dos fuentes completas fijan resultados distintos, se registra el conflicto y no se elige una. Cuál prevalece queda `No declarado` y la etapa se detiene o queda pendiente. | Elegir una fuente por inferencia fabrica un oráculo. |
+| Un parche que cierra un fallo se contrasta con los casos vecinos de la misma regla. No se da por bueno si un vecino queda roto o silenciado. Un cambio de localizador o de espera, con la regla igual, se anota como `selector/sincronización`. Un cambio del valor esperado es un defecto, no un arreglo. | Cerrar en verde un silencio o un vecino roto convierte la cobertura en una afirmación. |
+
+## 9. Contrato del ciclo
+
+La configuración, la carpeta de salida, los IDs, el Gate humano, la clasificación de ejecución y el dictamen de release están en `contratos\ciclo.md`. Toda skill del ciclo aplica ese contrato. Si una skill necesita una ruta, la recibe de la configuración del proyecto en curso.
+
+**Motivo:** sin un contrato único, cada etapa elige su carpeta, sus IDs y su criterio de cierre, y el ciclo deja de ser auditable.

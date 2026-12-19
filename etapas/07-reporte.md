@@ -1,25 +1,32 @@
 # Etapa 07 — Reporte
 
-**Posición en el ciclo:** después de Ejecución.
-**Fuente:** `fuente\instruccion-crear-un-framework.txt` («la etapa de reporte»).
-**Definición operativa:** `C:\Framework-Agnostico-QA\skills\qa-reporte\SKILL.md` — esta ficha refleja solo lo que declara el material; la operación de la etapa está en la skill.
+**Posición en el ciclo:** después de Ejecución, antes de Retro.  
+**Contrato operativo:** `contratos\ciclo.md` §11 y `skills\qa-reporte\SKILL.md`.
 
 ## Entradas
 
-No declarado.
+| Entrada | Obligatoria | Si falta |
+|---|---|---|
+| Registro de ejecución `.json` | Sí | Etapa BLOQUEADA. |
+| Plan, mapeo y análisis | No | Cobertura o hallazgos = `No declarado`. |
+| Umbrales de release | No | Dictamen de release = `No declarado`. |
 
 ## Salidas
 
-No declarado.
+- `reporte_qa_<nombre>_<AAAA-MM-DD>.md` y `.json`
+- Recomendación técnica y dictamen de release, por separado.
 
 ## Reglas específicas
 
-No declarado.
+- Las métricas salen del registro de ejecución.
+- `pass + fail + error + blocked = alcance_total`.
+- Un conflicto de oráculos no elige fuente.
+- `Apto para continuar` no equivale a `GO`.
+- Sin umbral declarado, el dictamen de release es `No declarado`.
 
 ## QA gate (criterio de salida)
 
-No declarado.
-
-## Nota
-
-La instrucción solo nombra esta etapa. Todo su contenido figura como `No declarado` para completarlo contigo. No se inventó nada.
+- [ ] Reporte `.md` y `.json` con métricas trazadas al registro.
+- [ ] Recomendación según la precedencia de la skill.
+- [ ] Dictamen de release según `contratos\ciclo.md` §11.
+- [ ] Lo no proporcionado figura `No declarado`.

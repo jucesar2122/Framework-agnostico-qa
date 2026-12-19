@@ -27,7 +27,7 @@ Léala por completo antes de actuar, junto con `references\taxonomia.md` (clasif
 |---|---|---|
 | Ruta del documento funcional (`.md`, absoluta) | Sí | Deténgase e informe al orquestador: `No declarado`. No lo suponga. |
 | Fuente de UI (URL, capturas, notas) | No | Continúe solo con el documento; marque `No disponible` / `No verificado`. |
-| Directorio de salida (absoluta) | No | `qa-analysis\` en el directorio de trabajo. |
+| Directorio de salida (absoluta) | No | `qa-outputs\` en el directorio de trabajo. |
 
 La skill busca `context.md`. Léalo si existe; si contradice el documento, registre una ambigüedad citando ambos.
 

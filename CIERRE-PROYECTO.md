@@ -30,7 +30,7 @@ proyecto real.
   8 APPROVED y 2 APPROVED WITH IMPROVEMENTS (`qa-refinamiento`, `qa-diseno`, mejoras aplicadas).
 - Validaciones de 24 + 652 + 235 + 103 checks sin fallos. Execution Quality: NOT ASSESSED.
 
-### Fase C — Piloto de ciclo completo (Sauce Demo, etapas 00–09)
+### Fase C — Piloto de ciclo completo (proyecto externo de la academia, etapas 00–09)
 
 **Ciclo 1 (bloqueado):** etapas 00–04 PASS; 05/06/07/08/09 se detuvieron por la regla
 «entrada obligatoria → detente e informa» al no existir suite de pruebas. Esas salidas se
@@ -42,18 +42,17 @@ conservan en `ciclo1-bloqueado/` (nada se borró). Demostró que los gates frena
 |---|---|
 | 00–04 | PASS (discovery, análisis, planificación, refinamiento, diseño con gate humano) |
 | 05 Implementación | 5 escenarios `implementado` con mapeo al código |
-| 06 Ejecución | **15/15 PASS** — `npx playwright test` en Chromium/Firefox/WebKit, 29.3 s, intento 1 |
+| 06 Ejecución | **15/15 PASS** en Chromium/Firefox/WebKit, 29.3 s, intento 1 |
 | 07 Reporte | `% PASS 100.0`, cobertura `71.4 %`, recomendación `Apto para continuar` (regla 4 calculada) |
 | 08 Retro | 3 a favor / 2 en contra / 3 acciones ACC-001..003, `reintentados = 0` derivado |
 | 09 Mantenimiento | completada — 1 intento → `No verificado: historial insuficiente` sin estimar |
 
 **Total del piloto: +400 comprobaciones · 0 datos inventados · 0 sobrescrituras.**
 
-### Fase D — Suite E2E (Playwright)
-- `C:\Sauce-Demo\tests\e2e.spec.ts`: 5 tests (`ESC-001`…`ESC-005` / `CP-001`…`CP-005`),
-  aserciones observables, mapeo de escenario → test en el título.
-- `playwright.config.ts` multi-browser (Chromium, Firefox, WebKit), reporter JSON + HTML.
-- @playwright/test 1.66.0 sobre Node v26.13.1. Ejecución real: **15/15 PASS**.
+### Fase D — Suite E2E del proyecto externo
+- La suite quedó en el repositorio de la academia, no en este framework: 5 tests (`ESC-001`…`ESC-005` / `CP-001`…`CP-005`), aserciones observables y mapeo de escenario → test en el título.
+- Configuración multi-navegador (Chromium, Firefox, WebKit), reporter JSON + HTML.
+- Ejecución real: **15/15 PASS**.
 - Dos fallos iniciales fueron de los propios tests (no de la app) y se corrigieron antes del
   registro; queda la evidencia de que el ciclo distingue defecto de prueba vs. defecto de producto.
 
@@ -74,7 +73,7 @@ re-validados con **28/28 comprobaciones**.
 | Repositorio | Contenido |
 |---|---|
 | `jucesar2122/Framework-agnostico-qa` | Framework completo (196 archivos) + este cierre |
-| `jucesar2122/SauceDemo-` | Evidencia de las 10 etapas + suite E2E Playwright + README del piloto (sitio de Sauce Labs excluido por copyright) |
+| Repositorio del proyecto pedido por la academia | Evidencia de las 10 etapas y la suite E2E. Se mantiene aparte y no forma parte de este framework. |
 | `jucesar2122/jucesar2122` (portafolio) | Enlaces a ambos repos, filas de proyectos y ficha de autor |
 
 Ambos README enlazados entre sí y con la ficha de autor.
@@ -113,5 +112,9 @@ Tras el cierre se aplicó el documento `C:\Users\PC 2026\OneDrive\Documents\Carr
 El framework quedó **completo, certificado, probado de punta a punta con un proyecto real,
 corregido, auditado y publicado** — y el ciclo se cerró con **suite E2E funcionando en los tres
 navegadores y las 10 etapas en verde**. Sin nada inventado y sin fallos conocidos.
+
+## 8. Ajuste posterior a la evaluación (2026-12-19)
+
+Tras un ejercicio posterior de evaluación se incorporó `contratos\ciclo.md`: configuración de proyecto, un solo directorio de salida, Gate humano con nombre y fecha, gates de las 10 etapas, ejecución multi-navegador, clasificación timeout/`ERROR` y dictamen de release separado de la salud del ciclo. Ese ajuste no reescribe el piloto histórico ni reejecuta SQAF. Los scores de certificación siguen siendo los de las rondas ya registradas.
 
 *Documento de cierre — el proyecto queda concluido.*

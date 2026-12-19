@@ -1,25 +1,31 @@
 # Etapa 08 — Retrospectiva (Retro)
 
-**Posición en el ciclo:** después de Reporte; es el último nodo del pipeline en la captura.
-**Fuente:** `fuente\instruccion-crear-un-framework.txt` («etapa de retrospectiva»); `fuente\arquitectura-ciclo-qa.PNG` (nodo «Retro»).
-**Definición operativa:** `C:\Framework-Agnostico-QA\skills\qa-retro\SKILL.md` — esta ficha refleja solo lo que declara el material; la operación de la etapa está en la skill.
+**Posición en el ciclo:** después de Reporte, antes de Mantenimiento.  
+**Contrato operativo:** `contratos\ciclo.md` y `skills\qa-retro\SKILL.md`.
 
 ## Entradas
 
-No declarado.
+| Entrada | Obligatoria | Si falta |
+|---|---|---|
+| Reporte de QA | Sí | Etapa BLOQUEADA. |
+| Registro de ejecución | No | Se usa solo el reporte. |
+| Comentarios del equipo | No | `No declarado`. |
+| Responsable y fecha de acciones | No | `No declarado`. La skill no los asigna. |
 
 ## Salidas
 
-No declarado.
+- `retrospectiva_<nombre>_<AAAA-MM-DD>.md` y `.json`
+- Acciones `ACC-nnn`
 
 ## Reglas específicas
 
-No declarado.
+- Cada punto cita evidencia.
+- Una causa sin evidencia queda `No declarado`.
+- El dictamen de release del reporte se conserva; la retro no lo cambia a `GO`.
 
 ## QA gate (criterio de salida)
 
-No declarado.
-
-## Nota
-
-La instrucción solo nombra esta etapa. Todo su contenido figura como `No declarado` para completarlo contigo. No se inventó nada.
+- [ ] Retrospectiva `.md` y `.json` válidos.
+- [ ] Todo punto tiene evidencia.
+- [ ] Toda acción traza a un `evidencia_id`.
+- [ ] Responsable y fecha informados o `No declarado`.

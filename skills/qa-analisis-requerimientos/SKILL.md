@@ -2,7 +2,7 @@
 name: qa-analisis-requerimientos
 description: Analiza un documento de requisitos funcionales en Markdown antes del diseño de pruebas o de la automatización para detectar gaps, ambigüedades y riesgos, y emite un veredicto de calidad con preguntas para el Product Owner. Usar cuando el usuario pida revisar, analizar o validar requerimientos, historias o especificaciones funcionales, hacer un análisis de gaps, evaluar si una especificación está lista para desarrollo o automatización, o aplicar shift-left en QA, aunque no use esos términos. Requiere la ruta de un archivo .md; una fuente de UI y un context.md del proyecto son opcionales, pero si existe context.md se lee antes de analizar. No diseña casos de prueba ni ejecuta pruebas.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   stage: "analisis"
 compatibility: Requiere lectura y escritura de archivos locales. Para contrastar con la UI se necesita una herramienta de navegación en modo lectura; si no existe, la skill continúa solo con el documento.
 allowed-tools: Read Write Glob Grep
@@ -36,8 +36,8 @@ Las reglas de clasificación, severidad, riesgo y veredicto están en `reference
 |---|---|---|
 | Ruta a un archivo `.md` con los requisitos | Sí | Si el usuario no indicó ruta, busca archivos `.md` en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay candidatos, o el archivo no existe, está vacío o no es `.md`, detén la ejecución e informa qué se esperaba. |
 | Fuente de UI (URL, capturas, wireframes, notas de inspección) | No | Si no se aporta o no se puede abrir, continúa solo con el documento. |
-| `context.md` del proyecto | No | Busca `context.md` en el directorio de trabajo y en la carpeta del documento, en ese orden. Si existe, es obligatorio leerlo antes de analizar. Si no existe, continúa y registra `No declarado` en el informe. |
-| Directorio de salida | No | Usa `qa-analysis/` en el directorio de trabajo y créalo si no existe. |
+| `context.md` del proyecto | No | Busca `context.md` en `directorio_salida`, en el directorio de trabajo y en la carpeta del documento, en ese orden (`contratos\ciclo.md` §4). Si existe, es obligatorio leerlo antes de analizar. Si no existe, continúa y registra `No declarado` en el informe. |
+| Directorio de salida | No | Usa el `directorio_salida` de la configuración. Si no hay configuración, usa `qa-outputs/` en el directorio de trabajo y créalo si no existe. |
 
 - Si el usuario aporta varias fuentes de UI, usa solo la primera e indica que las demás se ignoraron.
 - La fecha del análisis es la fecha actual del entorno. Si no está disponible, pídela. No uses fechas del documento.
@@ -113,6 +113,7 @@ Se generan dos archivos en el directorio de salida:
 - **No completes valores.** Si el documento no indica formato, límite o mensaje de error, no lo asumas. Eso es un gap.
 - **"Listo para Desarrollo" no significa sin hallazgos.** Solo indica que ningún hallazgo alcanza los umbrales de bloqueo o de aclaración.
 - **Los hallazgos bajo umbral se informan.** No cambian el veredicto, pero aparecen en las matrices.
+- **Aclaración o bloqueo detienen el ciclo.** Si el veredicto es `Requiere Aclaración del Negocio` o `Bloqueado por Gaps Críticos`, el orquestador no despacha Planificación salvo autorización humana con nombre y fecha (`contratos\ciclo.md` §7). Una ambigüedad de impacto Alto exige pregunta con A) y B).
 - **Solo observaciones reales.** No describas lo que la pantalla "debería" mostrar. Describe solo lo que leíste.
 - **Datos sensibles.** Si el documento contiene credenciales o datos reales, no los copies. Usa `[dato omitido]`. En recomendaciones usa datos sintéticos.
 - **Contexto ausente.** Sin `context.md` no se deduce el negocio del documento. Los flujos principales se deciden solo por lo que el documento declare como principal. Si no lo declara, marca la duda como `No declarado` en lugar de suponerla.

@@ -19,10 +19,10 @@
     "contexto": { "type": "string", "description": "Ruta de context.md o 'No declarado'." },
     "alcance": {
       "type": "object",
-      "required": ["includo", "excluido"],
+      "required": ["incluido", "excluido"],
       "additionalProperties": false,
       "properties": {
-        "includo": {
+        "incluido": {
           "type": "array",
           "items": {
             "type": "object",

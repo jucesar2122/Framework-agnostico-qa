@@ -2,7 +2,7 @@
 name: qa-refinamiento
 description: Refina los casos de prueba de la etapa de planificación antes del diseño: elimina duplicados, ajusta resultados esperados poco deterministas, reordena por prioridad y registra cada cambio con motivo y origen, sin crear requisitos nuevos. Usar cuando el usuario pida refinar, depurar, consolidar o revisar los casos de prueba antes de decidir qué se automatiza. Requiere la ruta del plan de pruebas o de los casos (.md o .json); el informe de análisis es opcional, pero si existe se usa como referencia de origen. No diseña escenarios de automatización ni ejecuta pruebas.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   stage: "refinamiento"
 compatibility: Requiere lectura y escritura de archivos locales.
 allowed-tools: Read Write Glob Grep
@@ -32,9 +32,9 @@ Esta skill toma los casos producidos en Planificación y los deja listos para la
 
 | Entrada | Obligatoria | Si falta o falla |
 |---|---|---|
-| Plan de pruebas `.md` o `.json` con los casos | Sí | Si el usuario no indicó ruta, busca `plan_pruebas_*.md` y `plan_pruebas_*.json` en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay, o el archivo no existe o no contiene casos, detén la ejecución e informa qué se esperaba. |
+| Plan de pruebas `.md` o `.json` con los casos | Sí | Si el usuario no indicó ruta, busca `plan_pruebas_*.md` y `plan_pruebas_*.json` en `directorio_salida` y en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay, o el archivo no existe o no contiene casos, detén la ejecución e informa qué se esperaba. |
 | Informe de análisis `.md` o `.json` | No | Si se aporta, se usa para validar el origen de cada caso. Si no, el origen es el propio plan. |
-| Directorio de salida | No | Usa `qa-refinamiento/` en el directorio de trabajo y créalo si no existe. |
+| Directorio de salida | No | Usa el `directorio_salida` de la configuración. Si no hay configuración, usa `qa-outputs/` en el directorio de trabajo y créalo si no existe. |
 
 - La fecha es la fecha actual del entorno. Si no está disponible, pídela.
 

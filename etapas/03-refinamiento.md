@@ -1,25 +1,30 @@
 # Etapa 03 — Refinamiento
 
-**Posición en el ciclo:** después de Análisis y antes del Gate humano.
-**Fuente:** `fuente\arquitectura-ciclo-qa.PNG` (nodo «Refinamiento»).
-**Definición operativa:** `C:\Framework-Agnostico-QA\skills\qa-refinamiento\SKILL.md` — esta ficha refleja solo lo que declara el material; la operación de la etapa está en la skill.
+**Posición en el ciclo:** después de Planificación, antes de Diseño.  
+**Contrato operativo:** `contratos\ciclo.md` y `skills\qa-refinamiento\SKILL.md`.
 
 ## Entradas
 
-No declarado.
+| Entrada | Obligatoria | Si falta |
+|---|---|---|
+| Plan de pruebas con casos `CP-nnn` | Sí | Se detiene y se solicita. |
+| Informe de análisis | No | El origen es el propio plan. |
+| Directorio de salida | No | El de la configuración del ciclo. |
 
 ## Salidas
 
-No declarado.
+- `refinamiento_casos_<nombre>_<AAAA-MM-DD>.md` y `.json`
+- Casos con estado `activo`, `fusionado` o `bloqueado`
 
 ## Reglas específicas
 
-No declarado.
+- No se crean casos nuevos ni se reasignan IDs.
+- Cada cambio lleva acción, motivo y origen.
+- Un resultado no observable se ajusta solo si el dato ya está declarado; si no, el caso queda `bloqueado`.
 
 ## QA gate (criterio de salida)
 
-No declarado.
-
-## Nota
-
-En el material esta etapa solo aparece como nodo en la captura; la instrucción no la describe. Todo su contenido figura como `No declarado` para completarlo contigo. No se inventó nada.
+- [ ] Todo caso de entrada tiene estado.
+- [ ] Todo cambio tiene acción, motivo y origen.
+- [ ] No hay IDs nuevos ni reasignados.
+- [ ] Los conteos coinciden con el registro de cambios.

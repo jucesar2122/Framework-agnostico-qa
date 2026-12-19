@@ -26,7 +26,7 @@ Léala por completo antes de actuar. Es el contrato: entradas, flujo, salida y Q
 | Entrada | Obligatoria | Si falta |
 |---|---|---|
 | Directorio a inventariar (ruta absoluta) | Sí | Deténgase e informe al orquestador: `No declarado`. No lo suponga. |
-| Directorio de salida (ruta absoluta) | No | `qa-discovery\` en el directorio de trabajo. |
+| Directorio de salida (ruta absoluta) | No | `qa-outputs\` en el directorio de trabajo. |
 
 La skill busca `context.md`. Léalo si existe.
 

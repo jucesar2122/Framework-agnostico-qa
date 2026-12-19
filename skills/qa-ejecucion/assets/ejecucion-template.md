@@ -3,6 +3,8 @@
 - **Suite:** `<ruta declarada>`
 - **Entorno:** `<declarado>` | `No declarado`
 - **Alcance:** `todos` | `<lista ESC-nnn>`
+- **Navegadores:** `<lista>` | `No declarado`
+- **Reintentos:** `<n>`
 - **Intento:** `<n>`
 - **Fecha:** `<AAAA-MM-DD>`
 - **Evidencia (log):** `<ruta>`
@@ -11,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Escenarios en alcance | `<n>` |
+| Filas en alcance | `<n>` |
 | PASS | `<n>` |
 | FAIL | `<n>` |
 | ERROR | `<n>` |
@@ -32,9 +34,9 @@ Si es el intento 1 (sin ejecución anterior): todos los valores `Sin ejecución 
 
 ## 3. Resultados
 
-| ESC | Prueba (identificador) | Resultado | Intento | Duración (s) | Evidencia | Nota |
-|---|---|---|---|---|---|---|
-| `ESC-001` | | `PASS` | `1` | | `<ruta log>` | |
+| ESC | Navegador | Prueba (identificador) | Resultado | Intento | Duración (s) | Evidencia | Nota |
+|---|---|---|---|---|---|---|---|
+| `ESC-001` | | | `PASS` | `1` | | `<ruta log>` | |
 
 Si no hay: `Sin resultados`.
 

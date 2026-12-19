@@ -26,6 +26,18 @@
         "Se usó la etiqueta No verificado: historial insuficiente",
         "No se modificó la suite"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "El registro marca FAIL por Timeout de presupuesto y la traza muestra el observable después del corte.",
+      "expected_output": "El ítem es presupuesto. La acción conserva el FAIL y no propone cambio de localizador ni subida de timeout.",
+      "files": [],
+      "assertions": [
+        "El ítem usa tipo presupuesto",
+        "La acción no cambia el localizador",
+        "La acción no sube el timeout",
+        "No se modificó la suite"
+      ]
     }
   ]
 }

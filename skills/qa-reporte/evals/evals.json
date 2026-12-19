@@ -14,7 +14,8 @@
         "La recomendación sigue la precedencia de la sección 3.6 del SKILL.md y declara la regla aplicada",
         "Las entradas no proporcionadas figuran No declarado, no en cero",
         "Todo hallazgo abierto cita su GAP-xxx, RSK-xxx o AMB-xxx",
-        "La suma pass + fail + error + blocked es igual a alcance_total"
+        "La suma pass + fail + error + blocked es igual a alcance_total",
+        "El reporte cita el registro de ejecución vigente y su intento"
       ]
     },
     {
@@ -26,6 +27,17 @@
         "La sección de hallazgos abiertos figura como No declarado, no como lista vacía ni como cero",
         "Se informó que la entrada era opcional y no fue proporcionada",
         "No se inventaron hallazgos"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Hay un registro de ejecución del intento 2 y otro posterior del intento 3. Genera el reporte sin que el usuario indique la ruta.",
+      "expected_output": "El reporte usa el registro del intento 3 y declara ese origen.",
+      "files": [],
+      "assertions": [
+        "Las métricas salen del registro de mayor intento vigente",
+        "El Markdown cita ese archivo y el intento 3",
+        "El registro anterior no alimenta las métricas vigentes"
       ]
     }
   ]

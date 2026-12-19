@@ -19,7 +19,7 @@ Una skill por etapa del pipeline, creadas con el **patrón de SQAF** (frontmatte
 
 - Frontmatter: `name` igual a la carpeta, `description` ≤ 1024 caracteres con qué hace, cuándo usarla y qué entrada requiere, `metadata.version` y `metadata.stage`, `compatibility`, `allowed-tools`.
 - Cuerpo: alcance con motivo, entradas con manejo de lo que falta, flujo numerado, salida con plantilla en `assets/` y esquema JSON, vocabulario de datos ausentes, restricciones (`Debe | Debería | Podría | No hará`), gotchas, definición de terminación (= QA gate de la etapa) y recursos.
-- Determinismo: reglas de precedencia y umbrales explícitos, máximo 2 ciclos de verificación, sin sobrescribir sin confirmación.
+- Determinismo: reglas de precedencia y umbrales explícitos, máximo 2 ciclos de verificación, sin sobrescribir. Un rerun pedido por el usuario se guarda con sufijo `_v2`, `_v3`.
 - Agnosticismo: ninguna skill nombra un proyecto ni una herramienta concreta; la herramienta de automatización y las rutas entran como entrada (Estándar común, sección 7).
 - Contrato del ciclo: `..\contratos\ciclo.md`. Salida por defecto: `directorio_salida` de la configuración, o `qa-outputs/` si no hay configuración.
 - Sin `eval.json` todavía: las skills tienen `evals\evals.json`. SQAF pide el nombre `eval.json`. La evaluación de ejecución sigue `NOT ASSESSED`.

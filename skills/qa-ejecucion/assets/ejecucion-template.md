@@ -6,6 +6,9 @@
 - **Navegadores:** `<lista>` | `No declarado`
 - **Reintentos:** `<n>`
 - **Intento:** `<n>`
+- **Cuenta para el cupo:** `sí` | `no`
+- **Timeout declarado:** `<ms>` | `No declarado`
+- **Timeout aplicado:** `<ms>` | `No declarado`
 - **Fecha:** `<AAAA-MM-DD>`
 - **Evidencia (log):** `<ruta>`
 
@@ -47,6 +50,14 @@ Si no hay: `Sin resultados`.
 | | | | |
 
 Si no hay: `Sin intentos previos`.
+
+### Intentos sin lanzamiento del navegador
+
+| Intento de corrida | Fecha | Motivo | Cuenta para el cupo |
+|---|---|---|---|
+| | | | `no` |
+
+Si no hay: `Sin intentos sin lanzamiento`.
 
 ## 5. Incidencias de ejecución
 

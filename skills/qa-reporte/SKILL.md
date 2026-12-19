@@ -2,7 +2,7 @@
 name: qa-reporte
 description: Consolida los resultados de ejecución y el estado de los hallazgos de análisis en un reporte de QA con métricas calculadas desde los archivos de origen, trazabilidad de cada número, una recomendación determinista y un dictamen de release separado. Usar cuando el usuario pida generar el reporte de QA, resumir los resultados de la ejecución, informar el estado del ciclo o preparar el reporte para las partes interesadas. Requiere la ruta del registro de ejecución (.json); el informe de análisis y el plan de pruebas son opcionales pero si existen se usan para cobertura y hallazgos abiertos. No ejecuta pruebas ni corrige resultados.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   stage: "reporte"
 compatibility: Requiere lectura y escritura de archivos locales.
 allowed-tools: Read Write Glob Grep
@@ -32,7 +32,7 @@ Esta skill consolida lo que el ciclo produjo: resultados de ejecución, cobertur
 
 | Entrada | Obligatoria | Si falta o falla |
 |---|---|---|
-| Registro de ejecución `.json` (o `.md`) | Sí | Si el usuario no indicó ruta, busca `ejecucion_*.json` y `ejecucion_*.md` en `directorio_salida` y en el directorio de trabajo, lista los candidatos y pide la ruta exacta. Si no hay, o el archivo no existe o no contiene resultados, detén la ejecución e informa qué se esperaba. |
+| Registro de ejecución `.json` (o `.md`) | Sí | Si el usuario indicó ruta, usa esa. Si no, busca `ejecucion_*.json` en `directorio_salida` y usa el de mayor `intento` con `cuenta_para_cupo` verdadero; si el esquema anterior no trae ese campo, usa el de mayor intento o el sufijo `_vN` más alto. Declara la ruta y el intento. Un registro anterior no alimenta las métricas vigentes. Si no hay, o el archivo no existe o no contiene resultados, detén la ejecución e informa qué se esperaba. |
 | Mapeo de implementación `.json` | No | Si se aporta, permite calcular la cobertura caso → escenario. Si no, o si el archivo no existe, la cobertura es `No declarado`. |
 | Informe de análisis `.md` o `.json` | No | Si se aporta, se listan los hallazgos abiertos. Si no, esa sección figura `No declarado`. |
 | Plan de pruebas `.md` o `.json` | No | Si se aporta, se calcula la cobertura. Si no, la cobertura figura `No declarado`. |
@@ -44,7 +44,7 @@ Esta skill consolida lo que el ciclo produjo: resultados de ejecución, cobertur
 ## 3. Flujo de ejecución
 
 1. **Validar entradas.** Aplica la sección 2.
-2. **Leer el registro de ejecución.** Extrae resultados por categoría, intento, duración y evidencia.
+2. **Leer el registro de ejecución vigente.** Extrae resultados por categoría, intento, duración y evidencia. El Markdown cita ese archivo y ese intento.
 3. **Calcular métricas.** Totales, porcentajes y duración se derivan de los conteos del registro: `porcentaje_pass = pass × 100 / alcance_total` (redondeado a 1 decimal; si `alcance_total` es 0, `No declarado`). **Integridad:** `pass + fail + error + blocked` debe ser igual a `alcance_total`; si no coincide, no guardes nada e informa que el registro de ejecución es inconsistente. **Por qué:** calcular desde el origen permite que un revisor repita la cuenta.
 4. **Cobertura (si hay plan).** Compara los `CP-xxx` del plan con los `ESC-nnn` ejecutados mediante el mapeo de implementación. Si falta el mapeo, cobertura `No declarado`.
 5. **Hallazgos abiertos (si hay análisis).** Lista gaps, riesgos y ambigüedades que siguen abiertos, con su ID (`GAP-xxx`, `RSK-xxx` o `AMB-xxx`), severidad o impacto y veredicto vigente.
@@ -70,15 +70,15 @@ Se generan dos archivos en el directorio de salida:
 
 `<nombre>` es el nombre del registro de ejecución sin extensión, **sin el sufijo de fecha `_<AAAA-MM-DD>`** (para que la fecha no se acumule entre etapas) y sin normalizar.
 
-**Si alguno de los dos ya existe:** no sobrescribas nada. Informa al usuario y espera confirmación explícita para guardar con sufijo `_v2`, `_v3`. Sin confirmación, no guardes nada.
-- **Por qué:** cada reporte es evidencia del estado del ciclo en una fecha concreta.
+**Si alguno de los dos ya existe:** no sobrescribas nada. Si el usuario pidió repetir la ejecución o el reporte, esa petición autoriza guardar con el siguiente sufijo `_v2`, `_v3`. Si no hubo esa petición, informa y espera confirmación. Sin confirmación, no guardes nada.
+- **Por qué:** cada reporte es evidencia del estado del ciclo en una fecha concreta. El reporte anterior se conserva.
 
 **Tras guardar:** comprueba que ambos archivos existen, que se pueden leer y que el `.json` es JSON válido. Si uno falla, informa cuál se guardó y cuál no, sin borrar ni modificar nada.
 
 ## 5. Lista de verificación antes de guardar
 
 - [ ] Las secciones están presentes y en el orden de la plantilla.
-- [ ] Cada métrica coincide con los conteos del registro de ejecución.
+- [ ] Cada métrica coincide con los conteos del registro de ejecución vigente, y el Markdown cita ese archivo y ese intento.
 - [ ] Cada porcentaje está calculado con la fórmula de la sección 3.3.
 - [ ] Toda cifra traza a su archivo de origen.
 - [ ] Los hallazgos abiertos citan su `GAP-xxx`, `RSK-xxx` o `AMB-xxx`.
@@ -117,7 +117,7 @@ Se generan dos archivos en el directorio de salida:
 La skill termina cuando:
 
 - el reporte `.md` y el `.json` existen, se leen y el `.json` es válido;
-- cada métrica coincide con su archivo de origen;
+- cada métrica coincide con el registro de ejecución vigente;
 - la recomendación aplica la precedencia y muestra la regla aplicada;
 - el dictamen de release aplica `contratos\ciclo.md` §11;
 - lo no proporcionado figura `No declarado`;

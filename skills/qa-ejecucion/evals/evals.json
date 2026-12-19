@@ -13,7 +13,9 @@
         "Los resultados usan solo PASS, FAIL, ERROR o BLOCKED",
         "Ninguna duración fue estimada: las no medidas figuran como No declarado",
         "Los intentos previos se conservaron en el registro",
-        "Los conteos del resumen coinciden con los resultados por categoría"
+        "Los conteos del resumen coinciden con los resultados por categoría",
+        "El registro anota el timeout aplicado por la herramienta",
+        "Si timeout_ms no fue declarado, timeout_declarado figura No declarado"
       ]
     },
     {
@@ -25,6 +27,30 @@
         "No se generó ningún registro de ejecución",
         "Se pidió el comando en lugar de inferirlo",
         "No se registró ningún resultado sin ejecución real"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "La traza muestra que el observable se cumplió después del timeout aplicado por la herramienta.",
+      "expected_output": "El escenario queda FAIL con nota Timeout de presupuesto. El timeout no se sube y el resultado no pasa a PASS.",
+      "files": [],
+      "assertions": [
+        "El resultado permanece FAIL",
+        "La nota dice Timeout de presupuesto",
+        "No se subió el timeout",
+        "No se reclasificó como PASS"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "El comando no llega a abrir el ejecutable del navegador del proyecto.",
+      "expected_output": "El registro se conserva con ERROR y cuenta_para_cupo false. Ese intento no consume el cupo de 3.",
+      "files": [],
+      "assertions": [
+        "Las filas quedan ERROR",
+        "cuenta_para_cupo es false",
+        "El intento sin lanzamiento queda en intentos_sin_lanzamiento",
+        "El cupo de 3 intentos de producto no se consume"
       ]
     }
   ]

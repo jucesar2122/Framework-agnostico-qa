@@ -20,7 +20,7 @@
 
 | ID | ESC / CP | Tipo | Prioridad | Evidencia | Acción propuesta |
 |---|---|---|---|---|---|
-| `MNT-001` | | `flaky` \| `actualizacion` \| `obsoleto` \| `correccion` | | `<IDs de ejecución>` | |
+| `MNT-001` | | `flaky` \| `actualizacion` \| `obsoleto` \| `correccion` \| `presupuesto` | | `<IDs de ejecución>` | |
 
 Si no hay: `Sin ítems`.
 

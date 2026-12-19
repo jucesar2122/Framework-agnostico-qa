@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Registro de ejecución de la suite",
   "type": "object",
-  "required": ["etapa", "suite", "entorno", "alcance", "navegadores", "reintentos", "intento", "fecha", "cambios", "resumen", "resultados", "datos_ausentes"],
+  "required": ["etapa", "suite", "entorno", "alcance", "navegadores", "reintentos", "intento", "cuenta_para_cupo", "timeout_declarado", "timeout_aplicado_ms", "fecha", "cambios", "resumen", "resultados", "intentos_sin_lanzamiento", "datos_ausentes"],
   "additionalProperties": false,
   "properties": {
     "etapa": { "const": "ejecucion" },
@@ -22,6 +22,21 @@
     },
     "reintentos": { "type": "integer", "minimum": 0 },
     "intento": { "type": "integer", "minimum": 1 },
+    "cuenta_para_cupo": { "type": "boolean", "description": "false si el comando no llegó a abrir el ejecutable del navegador del proyecto." },
+    "timeout_declarado": {
+      "oneOf": [
+        { "type": "integer", "minimum": 1 },
+        { "const": "No declarado" }
+      ],
+      "description": "Valor declarado o 'No declarado'."
+    },
+    "timeout_aplicado_ms": {
+      "oneOf": [
+        { "type": "integer", "minimum": 1 },
+        { "const": "No declarado" }
+      ],
+      "description": "Timeout que la herramienta aplicó, o 'No declarado' si no se pudo medir."
+    },
     "fecha": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
     "log": { "type": "string", "description": "Ruta de la evidencia completa de la ejecución." },
     "resumen": {
@@ -64,6 +79,20 @@
           "duracion_seg": { "type": ["number", "null"], "description": "Medida por la ejecución; null si no se midió." },
           "evidencia": { "type": "string", "minLength": 1, "description": "Ruta del log o 'No disponible'." },
           "nota": { "type": "string" }
+        }
+      }
+    },
+    "intentos_sin_lanzamiento": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["corrida", "fecha", "motivo", "cuenta_para_cupo"],
+        "additionalProperties": false,
+        "properties": {
+          "corrida": { "type": "integer", "minimum": 1 },
+          "fecha": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "motivo": { "type": "string", "minLength": 1 },
+          "cuenta_para_cupo": { "const": false }
         }
       }
     },

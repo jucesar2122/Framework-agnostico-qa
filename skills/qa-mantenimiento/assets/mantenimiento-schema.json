@@ -32,7 +32,7 @@
         "properties": {
           "id": { "type": "string", "pattern": "^MNT-[0-9]{3}$" },
           "escenario": { "type": "string", "pattern": "^ESC-[0-9]{3}$" },
-          "tipo": { "enum": ["flaky", "actualizacion", "obsoleto", "correccion"] },
+          "tipo": { "enum": ["flaky", "actualizacion", "obsoleto", "correccion", "presupuesto"] },
           "prioridad": { "enum": ["Alta", "Media", "Baja"] },
           "nota_prioridad": { "type": "string", "description": "'No declarado: prioridad de origen' cuando no hay prioridad disponible." },
           "evidencia": { "type": "string", "minLength": 1, "description": "IDs de ejecución, documento de cambio o ACC-nnn." },

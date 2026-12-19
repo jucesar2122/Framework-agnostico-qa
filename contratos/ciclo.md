@@ -19,7 +19,7 @@ La configuración vive en el proyecto, nunca dentro de este framework.
 | `entorno` | No | Se registra `No declarado`. |
 | `navegadores` | No | Se registra `No declarado`. La corrida usa solo lo que el comando declare. |
 | `reintentos` | No | `0`. Un reintento del runner no convierte un `FAIL` en `PASS` de primer intento. |
-| `timeout_ms` | No | `No declarado`. El framework no sube el timeout para forzar un verde. |
+| `timeout_ms` | No | `No declarado`. El framework no sube el timeout para forzar un verde. El registro anota el timeout que la herramienta aplicó. |
 | `pass_rate_min` | No | El dictamen de release queda `No declarado`. |
 | `defectos_criticos_max` | No | El dictamen de release queda `No declarado` si tampoco hay `pass_rate_min`. |
 | `flakiness_max` | No | La flakiness se informa; el dictamen no usa un umbral inventado. |
@@ -61,7 +61,7 @@ Los IDs no se reasignan. Un identificador de otro formato no entra en los esquem
 
 ## 4. Salida y nombres
 
-Todas las etapas escriben en `directorio_salida`. Los nombres de archivo siguen la skill de cada etapa. Una etapa no sobrescribe un archivo existente sin confirmación explícita.
+Todas las etapas escriben en `directorio_salida`. Los nombres de archivo siguen la skill de cada etapa. Una etapa no sobrescribe un archivo existente. Si el usuario pide repetir la etapa y el archivo del día ya existe, esa petición autoriza guardar con el siguiente sufijo `_v2`, `_v3`. El archivo anterior se conserva.
 
 `context.md` se busca, en este orden: `directorio_salida`, `directorio_trabajo`, carpeta del documento funcional. Si no aparece, se registra `No declarado`.
 
@@ -111,7 +111,13 @@ Si ni el documento ni `context.md` declaran flujos, el caso no entra solo a la p
 
 Un timeout no se reclasifica como `PASS` porque la traza muestre el flujo después del corte.
 
+Si `timeout_ms` está `No declarado`, el registro anota el timeout que la herramienta aplicó. Si la traza muestra que el observable se cumplió después de ese corte, la nota dice `Timeout de presupuesto` y el resultado permanece `FAIL`.
+
+El cupo es de 3 intentos por alcance que sí lanzaron el navegador del proyecto. Un intento que no llega a abrir ese ejecutable se conserva como evidencia, con `cuenta_para_cupo` = `false`, y no consume el cupo.
+
 ## 11. Dictamen de release
+
+El reporte cita el registro de ejecución vigente: el de mayor intento con `cuenta_para_cupo` verdadero, o la ruta que el usuario indique. Un registro anterior no alimenta las métricas vigentes.
 
 El reporte emite dos juicios distintos:
 
@@ -132,6 +138,8 @@ Reglas del dictamen, en este orden:
 ## 12. Mantenimiento
 
 La etapa 09 propone. El cambio de código lo aplica una persona, o el agente solo después de una confirmación explícita del usuario. Un parche de localizador o espera, con la regla igual, se anota `selector/sincronización`. Cambiar el valor esperado es un defecto, no un arreglo.
+
+Si la traza muestra que el observable se cumplió después del corte de timeout, el ítem es `presupuesto`: se conserva el `FAIL`, no se cambia el localizador y no se sube el timeout.
 
 ## 13. Artefactos
 

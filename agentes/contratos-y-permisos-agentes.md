@@ -68,7 +68,7 @@ Aplica sobre todo a `qa-implementacion-agent` y `qa-ejecucion-agent`:
 1. Assertions del **resultado observable de negocio**, no solo que un elemento exista.
 2. Validar errores esperados y que las acciones sensibles queden bloqueadas.
 3. Selectores estables (roles, labels, atributos) frente a contenedores genéricos.
-4. Esperar condiciones observables; **nunca pausas fijas** como sustituto de sincronización.
+4. Esperar condiciones observables; **nunca pausas fijas** como sustituto de sincronización. Tampoco acción forzada ni reintento no declarado. Si hay más de un navegador y la herramienta intercepta red, el setup base aísla anuncios y rastreadores de terceros.
 5. Aislamiento entre pruebas: ninguna depende del estado dejado por otra.
 6. Datos de prueba idempotentes.
 7. Pruebas negativas: el sistema debe rechazar entradas inválidas.

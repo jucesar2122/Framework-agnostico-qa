@@ -38,6 +38,21 @@
         "La acción no sube el timeout",
         "No se modificó la suite"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "El mismo escenario es PASS en un navegador y FAIL por timeout en otro. La traza muestra que el localizador resolvió y el elemento existía. Hay anuncios de terceros en la página.",
+      "expected_output": "No se propone cambio de localizador. La acción aísla anuncios y rastreadores de terceros en el setup base, sin pausa fija, sin acción forzada, sin reintento y sin subir el timeout.",
+      "files": [],
+      "assertions": [
+        "La acción no cambia el localizador",
+        "La acción no usa pausa fija",
+        "La acción no fuerza la acción",
+        "La acción no agrega reintento",
+        "La acción no sube el timeout",
+        "La acción propone aislar anuncios y rastreadores de terceros en el setup base",
+        "No se modificó la suite"
+      ]
     }
   ]
 }

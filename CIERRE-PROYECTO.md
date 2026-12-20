@@ -115,6 +115,6 @@ navegadores y las 10 etapas en verde**. Sin nada inventado y sin fallos conocido
 
 ## 8. Ajuste posterior a la evaluación (2026-12-19)
 
-Tras un ejercicio posterior de evaluación se incorporó `contratos\ciclo.md`: configuración de proyecto, un solo directorio de salida, Gate humano con nombre y fecha, gates de las 10 etapas, ejecución multi-navegador, clasificación timeout/`ERROR` y dictamen de release separado de la salud del ciclo. Ese ajuste no reescribe el piloto histórico ni reejecuta SQAF. Los scores de certificación siguen siendo los de las rondas ya registradas.
+Tras un ejercicio posterior de evaluación se incorporó `contratos\ciclo.md`: configuración de proyecto, un solo directorio de salida, Gate humano con nombre y fecha, gates de las 10 etapas, ejecución multi-navegador, clasificación timeout/`ERROR` y dictamen de release separado de la salud del ciclo. Un ajuste posterior de estabilidad multi-navegador pide aislar anuncios y rastreadores de terceros cuando un navegador pasa y otro agota el timeout con el elemento presente, sin cambiar el localizador, sin pausa fija, sin acción forzada, sin reintento y sin subir el timeout. Esos ajustes no reescriben el piloto histórico ni reejecutan SQAF. Los scores de certificación siguen siendo los de las rondas ya registradas.
 
 *Documento de cierre — el proyecto queda concluido.*

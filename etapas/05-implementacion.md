@@ -27,6 +27,7 @@
 - **Cuenta lo pedido frente a lo entregado antes de cerrar:** N aprobados, M implementados, X faltantes, con N = M + X. Por qué: sin conteo, la cobertura se afirma y no se comprueba.
 - **Ninguna prueba se escribe deshabilitada, saltada (`skip`/`xfail`), sin aserción ni con tolerancia más amplia que la que pide el negocio.** Apagar un test no es arreglarlo. Por qué: en esa condición pasa igual cuando el producto está roto y reporta cobertura que no existe.
 - **Un escenario que no se puede automatizar se declara `no implementado` con motivo**, nunca se simula como prueba pasada. Por qué: simularlo produce un falso verde en el mapeo.
+- **La sincronización espera una condición observable.** No se usa pausa fija, acción forzada ni reintento no declarado. Si hay más de un navegador declarado y la herramienta intercepta red, el setup base aísla anuncios y rastreadores de terceros. La navegación espera el contenido del documento cuando la herramienta permite elegir esa espera. Por qué: un recurso de terceros puede retrasar un navegador aunque el elemento exista y otro navegador ya haya pasado.
 
 ## QA gate (criterio de salida)
 
@@ -36,6 +37,7 @@ Definido en `gates\qa-gates.md`, sección 1 (etapa 05). La etapa termina cuando:
 - [ ] Todo escenario aprobado tiene prueba escrita o `no implementado` con motivo.
 - [ ] El conteo cuadra (N = M + X) y los tres números están en el registro.
 - [ ] Ninguna prueba quedó deshabilitada, saltada o sin aserción.
+- [ ] No hay pausas fijas, acciones forzadas ni reintentos no declarados.
 - [ ] El mapeo referencia `ESC-nnn`, `CP-xxx`, archivo e identificador.
 - [ ] No quedan credenciales ni datos reales; los datos de prueba son sintéticos.
 - [ ] Toda decisión pendiente figura como pregunta A)/B), o el registro dice `Sin preguntas abiertas`.

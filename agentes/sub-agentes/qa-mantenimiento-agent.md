@@ -49,6 +49,7 @@ Validados contra `assets/mantenimiento-schema.json`.
 - ambos artefactos existen y el `.json` es válido;
 - todo ítem tiene evidencia verificable;
 - la regla de inestabilidad se aplicó con su mínimo de 3 ejecuciones;
+- un timeout de presupuesto o de un solo navegador con el elemento presente no se propuso como cambio de localizador ni como subida de timeout;
 - no se modificó ni borró nada de la suite;
 - los nombres de archivo cumplen la sección 4 de la skill.
 

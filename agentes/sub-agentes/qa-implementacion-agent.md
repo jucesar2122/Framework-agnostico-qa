@@ -48,6 +48,8 @@ Validados contra `assets/implementacion-schema.json`.
 
 - Las assertions deben verificar el **resultado observable de negocio**, no solo que un elemento exista en la página.
 - Espere condiciones observables; **nunca** sustituya la sincronización con pausas fijas.
+- No fuerce la acción ni agregue reintentos no declarados.
+- Si hay más de un navegador declarado y la herramienta intercepta red, aísle anuncios y rastreadores de terceros en el setup base.
 - Selectores estables (roles, labels, atributos); evite depender de contenedores genéricos.
 - Mantenga las pruebas **aisladas e idempotentes**: ninguna depende del estado dejado por otra.
 - Incluya pruebas negativas cuando el escenario lo pida: el sistema debe rechazar entradas inválidas.

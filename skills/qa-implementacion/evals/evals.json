@@ -27,6 +27,19 @@
         "Se pidieron la herramienta y la ruta de suite",
         "No se eligió ninguna herramienta por cuenta propia"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Implementa la suite para más de un navegador declarado. Un navegador pasa y el otro agota el timeout aunque el elemento exista.",
+      "expected_output": "La sincronización espera una condición observable. El setup base aísla anuncios y rastreadores de terceros si la herramienta intercepta red. No hay pausa fija, acción forzada, reintento no declarado ni subida de timeout.",
+      "files": [],
+      "assertions": [
+        "No se agregó pausa fija",
+        "No se forzó la acción",
+        "No se agregó reintento no declarado",
+        "No se subió el timeout para forzar un verde",
+        "Si la herramienta intercepta red, el setup base aísla anuncios y rastreadores de terceros"
+      ]
     }
   ]
 }

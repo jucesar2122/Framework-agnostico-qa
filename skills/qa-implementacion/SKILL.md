@@ -2,7 +2,7 @@
 name: qa-implementacion
 description: Implementa la automatización de los escenarios aprobados en el Gate humano, sin nombrar herramientas: el framework de automatización, el lenguaje y la ruta de la suite se reciben como entrada, y la skill produce el código, el mapeo escenario-archivo y el registro de datos sintéticos. Usar cuando el usuario pida automatizar los escenarios aprobados, crear la suite de automatización, implementar los casos automatizados o escribir las pruebas de la etapa de implementación. Requiere la ruta de los escenarios aprobados (.json), el nombre de la herramienta de automatización y la ruta absoluta de la suite. No ejecuta pruebas ni aprueba escenarios.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   stage: "implementacion"
 compatibility: Requiere lectura y escritura de archivos locales y ejecución del agente en la ruta de la suite.
 allowed-tools: Read Write Glob Grep
@@ -51,7 +51,11 @@ Esta skill convierte los escenarios aprobados en pruebas automatizadas dentro de
    - precondiciones y pasos del caso de origen `CP-xxx`;
    - resultado esperado observable, tal como lo define el escenario;
    - datos sintéticos, declarados en la propia prueba;
-   - independiente: no depende del resultado de otra prueba.
+   - independiente: no depende del resultado de otra prueba;
+   - sincronización por condición observable: sin pausa fija, sin acción forzada y sin reintento no declarado;
+   - si el proyecto declara más de un navegador y la herramienta permite interceptar red, el fixture o setup base aborta peticiones de anuncios y rastreadores de terceros;
+   - la navegación espera el contenido del documento observable, no la carga completa ni la red inactiva, cuando la herramienta permite elegir esa espera.
+   - **Por qué:** un anuncio o rastreador de terceros puede retrasar la estabilidad en un navegador aunque el elemento exista y otro navegador ya haya pasado. Una pausa fija, un `force` o un reintento ocultan ese retraso y no lo corrigen.
 5. **Datos y secretos.** Si aparece una credencial, token o dato personal en cualquier archivo, sustitúyelo por `[dato omitido]` y regístralo como hallazgo. **Por qué:** una suite con secretos reales no se puede compartir ni certificar.
 6. **Registrar el mapeo.** Cada escenario aprobado queda con: ID, sus `CP-xxx` de origen, archivo, identificador de la prueba, herramienta declarada y estado (`implementado`, o `no implementado` con motivo).
    - **Registro de causa, sin alterar el conteo.** Cada cambio se anota como `selector/sincronización` si es de localizador o de espera y la regla de negocio queda igual, o como `regla de negocio` si el valor esperado deja de ser el de la regla declarada. Ese rótulo no entra en el conteo. La ecuación sigue siendo aprobados = implementados + no implementados.
@@ -90,6 +94,8 @@ La salida incluye el código escrito en la ruta de la suite y dos archivos de re
 - [ ] Cada cambio anota `selector/sincronización` o `regla de negocio`. Ese rótulo no entra en el conteo.
 - [ ] Un vecino roto o silenciado queda anotado y no se cuenta como `implementado`.
 - [ ] Ninguna prueba quedó deshabilitada, saltada (`skip`/`xfail`) ni sin aserción.
+- [ ] No hay pausas fijas, acciones forzadas ni reintentos no declarados.
+- [ ] Si hay más de un navegador declarado y la herramienta intercepta red, el setup base aísla anuncios y rastreadores de terceros.
 - [ ] Ningún escenario quedó solo documentado: todos terminan en `implementado` o `no implementado` con motivo.
 - [ ] El `.json` es válido y coincide con el `.md`.
 - [ ] Los nombres de archivo siguen la sección 4.
@@ -107,7 +113,7 @@ La salida incluye el código escrito en la ruta de la suite y dos archivos de re
 
 | Debe | Debería | Podría | No hará |
 |---|---|---|---|
-| Recibir la herramienta como entrada. Usar solo datos sintéticos. Toda prueba referencia `ESC-nnn` y `CP-xxx`. Contar aprobados = implementados + no implementados antes de guardar. Verificar la lista de la sección 5 antes de guardar. | Seguir las convenciones existentes de la suite. Mantener las pruebas independientes. | Reutilizar utilidades comunes ya existentes en la suite. | Nombrar o elegir una herramienta de automatización. Implementar escenarios no aprobados. Dejar pruebas deshabilitadas, saltadas o sin aserción. Usar credenciales o datos reales. Ejecutar la suite. Sobrescribir sin confirmación. |
+| Recibir la herramienta como entrada. Usar solo datos sintéticos. Toda prueba referencia `ESC-nnn` y `CP-xxx`. Contar aprobados = implementados + no implementados antes de guardar. Verificar la lista de la sección 5 antes de guardar. Sincronizar por condición observable. | Seguir las convenciones existentes de la suite. Mantener las pruebas independientes. Aislar anuncios y rastreadores de terceros cuando hay más de un navegador y la herramienta intercepta red. | Reutilizar utilidades comunes ya existentes en la suite. | Nombrar o elegir una herramienta de automatización. Implementar escenarios no aprobados. Dejar pruebas deshabilitadas, saltadas o sin aserción. Usar credenciales o datos reales. Ejecutar la suite. Sobrescribir sin confirmación. Usar pausa fija, acción forzada o reintento no declarado. Subir el timeout para forzar un verde. |
 
 ## 8. Gotchas
 
@@ -117,6 +123,7 @@ La salida incluye el código escrito en la ruta de la suite y dos archivos de re
 - **Apagar un test no es arreglarlo.** Una prueba deshabilitada, saltada o sin aserción no verifica nada y aun así reporta cobertura. Lo que no se puede automatizar va como `no implementado` con motivo.
 - **Documentar no es decidir.** Si el mapeo o una recomendación terminan en «Documentar el comportamiento observado», falta una decisión: `implementado`, `no implementado` con motivo, o una pregunta A)/B).
 - **Cuenta antes de cerrar.** Aprobados = implementados + no implementados; sin esos tres números, la cobertura es una afirmación sin evidencia.
+- **Timeout en un solo navegador.** Si otro navegador pasa y el localizador resolvió, el fallo no se trata como selector roto. Aislar anuncios y rastreadores de terceros es la acción de sincronización. Subir el timeout, pausar o forzar el click no lo es.
 
 ## 9. Definición de terminación (QA gate de la etapa)
 
@@ -127,6 +134,7 @@ La skill termina cuando:
 - el mapeo referencia `ESC-nnn`, `CP-xxx`, archivo e identificador;
 - el conteo de escenarios aprobados cuadra (implementados + no implementados = aprobados);
 - ninguna prueba quedó deshabilitada, saltada ni sin aserción;
+- no hay pausas fijas, acciones forzadas ni reintentos no declarados;
 - no queda ningún secreto o dato real en la salida;
 - los nombres de archivo cumplen la sección 4.
 

@@ -23,10 +23,13 @@
 - `flaky` exige 3 o más ejecuciones con `PASS` y `FAIL`, sin cambio declarado.
 - Menos de 3 ejecuciones: `No verificado: historial insuficiente`.
 - Un cambio de código posterior exige confirmación explícita del usuario.
+- Un timeout de presupuesto conserva el `FAIL`, no cambia el localizador y no sube el timeout.
+- Si un navegador pasa y otro agota el timeout con el elemento presente, no se propone cambio de localizador. Si anuncios o rastreadores de terceros retrasaron la estabilidad, se propone aislar esas peticiones en el setup base, sin pausa fija, sin acción forzada, sin reintento y sin subir el timeout.
 
 ## QA gate (criterio de salida)
 
 - [ ] Propuesta `.md` y `.json` válidos.
 - [ ] Todo ítem tiene evidencia.
 - [ ] La regla de inestabilidad se aplicó con su mínimo de 3 ejecuciones.
+- [ ] Un timeout de presupuesto o de un solo navegador con el elemento presente no se propuso como cambio de localizador ni como subida de timeout.
 - [ ] La skill no modificó ni borró la suite.

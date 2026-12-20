@@ -14,11 +14,11 @@ Donde un umbral de negocio no está declarado, figura `No declarado`. No se inve
 | 03 | Refinamiento | Casos con estado; cambios con acción, motivo y origen; sin IDs nuevos. | Definido |
 | 04 | Diseño | Escenarios `ESC-nnn` definidos. Cada valor esperado cita su regla; si falta, `No declarado` y el escenario sigue `pendiente`. | Definido |
 | 04 | Gate humano | Decisión por escenario con decisor y fecha `AAAA-MM-DD`. Procedimiento: `contratos\ciclo.md` §5. | Definido |
-| 05 | Implementación | Escenarios aprobados con trazabilidad `ESC-nnn` → `CP-xxx` → archivo → identificador; N = M + X; ninguna prueba deshabilitada, saltada o sin aserción. | Definido |
+| 05 | Implementación | Escenarios aprobados con trazabilidad `ESC-nnn` → `CP-xxx` → archivo → identificador; N = M + X; ninguna prueba deshabilitada, saltada o sin aserción; sin pausa fija, acción forzada ni reintento no declarado. | Definido |
 | 06 | Ejecución | Registro `.md` y `.json` con resultado y evidencia por fila (`ESC-nnn` × navegador, si hay navegadores). Clasificación según `contratos\ciclo.md` §10. Timeout aplicado anotado. Un ticket no autoriza `PASS`. | Definido |
 | 07 | Reporte | Métricas trazadas al registro vigente; recomendación por precedencia; dictamen de release según `contratos\ciclo.md` §11. | Definido |
 | 08 | Retro | Retrospectiva con evidencia, acciones `ACC-nnn` y responsable/fecha o `No declarado`. | Definido |
-| 09 | Mantenimiento | Propuesta con evidencia; regla de 3 ejecuciones; timeout de presupuesto sin cambio de localizador; la skill no modifica la suite. | Definido |
+| 09 | Mantenimiento | Propuesta con evidencia; regla de 3 ejecuciones; timeout de presupuesto sin cambio de localizador; timeout de un solo navegador con el elemento presente sin cambio de localizador ni subida de timeout; la skill no modifica la suite. | Definido |
 
 ## 2. Gate humano
 

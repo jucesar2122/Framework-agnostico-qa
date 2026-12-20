@@ -141,6 +141,8 @@ La etapa 09 propone. El cambio de código lo aplica una persona, o el agente sol
 
 Si la traza muestra que el observable se cumplió después del corte de timeout, el ítem es `presupuesto`: se conserva el `FAIL`, no se cambia el localizador y no se sube el timeout.
 
+Si el mismo `ESC-nnn` es `PASS` en un navegador declarado y `FAIL` por timeout en otro, y la traza muestra que el localizador resolvió y el elemento existía, no se propone cambio de localizador. Si la evidencia muestra anuncios o rastreadores de terceros retrasando la estabilidad, la acción propuesta aísla esas peticiones en el fixture o setup base. Esa acción no usa pausa fija, no fuerza la acción, no agrega reintentos y no sube el timeout.
+
 ## 13. Artefactos
 
 Los artefactos del ciclo quedan en el proyecto, en `directorio_salida`. Este framework no guarda resultados de un proyecto concreto.

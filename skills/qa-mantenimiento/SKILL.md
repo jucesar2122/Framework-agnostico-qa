@@ -2,7 +2,7 @@
 name: qa-mantenimiento
 description: Mantiene la suite de automatización tras la retrospectiva: detecta pruebas inestables (flaky) con una regla fija sobre el historial de ejecuciones, propone actualizaciones cuando cambian los requisitos y marca pruebas obsoletas, siempre con evidencia de ejecución o de documento de cambio. Usar cuando el usuario pida mantener, estabilizar, actualizar o limpiar la suite de automatización, revisar pruebas flaky o aplicar los cambios de la retrospectiva. Requiere la ruta de la suite y una carpeta con registros de ejecución (.json); los documentos de cambio son opcionales. No ejecuta la suite ni borra pruebas: propone y registra.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   stage: "mantenimiento"
 compatibility: Requiere lectura y escritura de archivos locales.
 allowed-tools: Read Write Glob Grep
@@ -52,6 +52,7 @@ Esta skill revisa el historial de ejecuciones y los cambios declarados para prop
    - Si tiene menos de 3 ejecuciones, el veredicto es `No verificado: historial insuficiente`.
    - Si solo tiene `FAIL` (ningún `PASS`), **no es inestable**: se registra como ítem `correccion` con la evidencia de esos `FAIL`. **Motivo:** sin esta categoría, un fallo real se confunde con inestabilidad o se ignora.
    - Si la traza o la nota del registro muestra `Timeout de presupuesto` y el observable se cumplió después del corte, el ítem es `presupuesto`, no `correccion` de localizador. La acción conserva el `FAIL`, no cambia el localizador y no sube el timeout. **Motivo:** el corte de duración no demuestra un selector roto.
+   - Si el mismo `ESC-nnn` es `PASS` en un navegador declarado y `FAIL` por timeout en otro, y la traza muestra que el localizador resolvió y el elemento existía, no se propone cambio de localizador. Si la evidencia muestra anuncios o rastreadores de terceros retrasando la estabilidad, la acción propuesta aísla esas peticiones en el fixture o setup base. Esa acción no usa pausa fija, no fuerza la acción, no agrega reintentos y no sube el timeout. **Motivo:** el elemento presente y el `PASS` del otro navegador descartan un selector roto; el retraso de terceros se aísla en red, no se tapa con espera ni con reintento.
    - **Motivo:** con un umbral fijo y un periodo definido, dos revisores coinciden en qué es inestable y qué es un fallo real.
 5. **Detectar cambios de requisito.** Si hay documento de cambio, lista los requisitos modificados o retirados y las pruebas que los referencian vía `ESC-nnn` → `CP-xxx` → requisito.
    - Requisito modificado → ítem `actualizacion`.
@@ -88,6 +89,7 @@ Se generan dos archivos en el directorio de salida:
 - [ ] Todo ítem tiene `MNT-nnn`, tipo, prioridad, evidencia y acción propuesta.
 - [ ] Todo ítem `flaky` cita una serie de 3 o más ejecuciones que contiene `PASS` y `FAIL`, sin cambio declarado.
 - [ ] Todo ítem `presupuesto` cita el timeout de presupuesto y no propone cambio de localizador ni subida de timeout.
+- [ ] Un `FAIL` por timeout en un solo navegador, con el localizador resuelto y el elemento presente, no propone cambio de localizador, pausa fija, acción forzada, reintento ni subida de timeout.
 - [ ] Todo ítem `obsoleto` lista la cobertura que se pierde.
 - [ ] Ninguna prueba fue borrada ni modificada: solo se propone.
 - [ ] Sin documento de cambio, los ítems de actualización figuran `No declarado`.
@@ -114,6 +116,7 @@ Se generan dos archivos en el directorio de salida:
 
 - **Inestable frente a roto.** `flaky` exige `PASS` y `FAIL` en una serie de 3 o más ejecuciones; un `FAIL` consistente es fallo real y se registra como `correccion`, nunca como inestabilidad.
 - **Presupuesto frente a localizador.** Si el observable se cumplió después del corte de timeout, el ítem es `presupuesto`. Cambiar el localizador o subir el timeout no es la acción.
+- **Un navegador pasa y el otro agota el timeout.** Si el localizador resolvió y el elemento existía, no se cambia el selector. Si anuncios o rastreadores de terceros retrasaron la estabilidad, se propone aislar esas peticiones en el setup base, sin pausa fija, sin `force`, sin reintento y sin subir el timeout.
 - **Propuesta frente a cambio.** El mantenimiento termina en una propuesta; el cambio de código lo aplica el usuario.
 - **Historial insuficiente.** Con menos de 3 ejecuciones de un escenario, el veredicto es `No verificado: historial insuficiente`, nunca `flaky`.
 
@@ -125,6 +128,7 @@ La skill termina cuando:
 - todo ítem tiene evidencia verificable;
 - la regla de inestabilidad se aplicó con sus 3 ejecuciones mínimas;
 - un timeout de presupuesto no se propuso como cambio de localizador;
+- un timeout de un solo navegador, con el elemento presente, no se propuso como cambio de localizador ni como subida de timeout;
 - no se modificó ni borró nada de la suite;
 - los nombres de archivo cumplen la sección 4.
 
